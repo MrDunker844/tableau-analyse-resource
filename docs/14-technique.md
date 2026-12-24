@@ -63,4 +63,4 @@ Clé `resources-compte-v1` du `localStorage`, en JSON : `f` usines, `m` mines, `
 
 ## Contrôles
 
-`node outils/controler.js`, dernier passage le 24/12/2026 : **1189 contrôles, 0 écart**. Ils comparent les marges des 24 usines à Miners' Toolkit, les payments à tes relevés, l'usure à une simulation par pas de 6 h, et plusieurs cas faits à la main. Ils vérifient aussi que la page, le CSV et la formule écrite dans la documentation sont à jour.
+`node outils/controler.js`, dernier passage le 24/12/2026 : **1190 contrôles, 0 écart**. Ils comparent les marges des 24 usines à Miners' Toolkit, les payments à tes relevés, l'usure à une simulation par pas de 6 h, et plusieurs cas faits à la main. Ils vérifient aussi que la page, le CSV et la formule écrite dans la documentation sont à jour.

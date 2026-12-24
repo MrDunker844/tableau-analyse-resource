@@ -14,6 +14,6 @@ La page affiche « Prix mis à jour » et la date change en haut.
 
 ## Pourquoi ce n'est pas automatique
 
-Le navigateur empêche une page locale de lire un autre site. L'API officielle du jeu demande des crédits payants, ce qui a été écarté.
+Le navigateur empêche la page de lire un autre site. L'API officielle du jeu demande des crédits payants, ce qui a été écarté.
 
 La page est livrée avec les prix du 22/12/2026. Le prix des améliorations (13,5 Md) ne se met pas à jour.

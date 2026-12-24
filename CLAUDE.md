@@ -51,7 +51,8 @@ Ne pas changer la clé `resources-compte-v1` ni le format enregistré sans repre
 ## Git et mise en ligne
 
 - Dépôt GitHub **privé**, branche `main`. Le garder privé : il contient les données de jeu de l'utilisateur.
-- **Un envoi sur `main` met la page en ligne** par Vercel, une fois le projet relié. `vercel.json` lance `controler.js`, puis publie seulement `resource.html` sous le nom `index.html`.
+- **Un envoi sur `main` met la page en ligne** par Vercel : https://tableau-analyse-resource.vercel.app. `vercel.json` lance `controler.js`, puis publie seulement `resource.html` sous le nom `index.html`.
+- Après un envoi, vérifier que la page en ligne est identique à `resource.html`.
 - Ne faire de commit ou d'envoi que si l'utilisateur le demande. Contrôles à 0 écart avant tout envoi.
 - La page en ligne et le fichier local n'ont pas la même saisie. Voir `docs/19-mise-en-ligne.md`.
 

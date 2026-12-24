@@ -1,6 +1,6 @@
 # Documentation
 
-Analyse d'un compte du jeu mobile **Resources**, avec une seule page à ouvrir : `resource.html`.
+Analyse d'un compte du jeu mobile **Resources**, avec une seule page à ouvrir : [en ligne](https://tableau-analyse-resource.vercel.app) ou avec le fichier `resource.html`.
 
 **Pour commencer :** lis [01-demarrage.md](01-demarrage.md). Le reste se consulte au besoin.
 

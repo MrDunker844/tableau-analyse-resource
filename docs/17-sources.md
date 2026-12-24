@@ -21,4 +21,9 @@
 - [Wiki : mines](https://resources-game.fandom.com/wiki/Mines)
 - [Wiki : centre technique](https://resources-game.fandom.com/wiki/Tech_Center), précision du scanner périmée
 
+## Le projet
+
+- [Page en ligne](https://tableau-analyse-resource.vercel.app)
+- [Dépôt GitHub, privé](https://github.com/MrDunker844/tableau-analyse-resource)
+
 En cas de désaccord, les notes de version officielles l'emportent.
