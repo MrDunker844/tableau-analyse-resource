@@ -1,0 +1,8 @@
+# fabriqué par Vercel
+public/
+.vercel/
+
+# sauvegardes personnelles de la page
+resources-sauvegarde-*.json
+
+.env*

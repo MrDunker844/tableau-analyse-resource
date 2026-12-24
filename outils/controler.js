@@ -1,0 +1,59 @@
+// Contrôle les calculs, puis que les fichiers livrés et la documentation sont à jour. Usage : node controler.js
+const fs=require('fs'),path=require('path'),{charge,lignes,page,RACINE}=require('./commun.js'),{D,calc,lirePrix,rentab,prixPay,semaine,optimal,parType,valeur,ordre,PA,CMES}=charge(),REF=require('./reference.json');
+const DP=D.prix;D.prix=REF.prix; // prix figés : actualiser les prix ne change pas les résultats attendus
+const K='Maintenance Kit';let bad=0,n=0;
+const eq=(k,a,b,t=1e-6)=>{n++;if(!(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)))){bad++;console.log('ECART',k,a,'attendu',b)}};
+// 1. recoupement avec la page « Factory profits » de Miners' Toolkit (niveau 1, quatre taux de transport)
+REF.taxes.forEach((tax,k)=>D.usines.forEach(u=>{const f=calc({f:{[u.en]:1},m:{},tax,prix:D.prix}).F.find(x=>x.en===u.en);eq(u.en+' taxe '+tax,f.marge,REF.marges[u.en][k],2e-3)}));
+// 2. cas calculé à la main
+const S={f:{'Brick Factory':5},m:{Clay:{n:4,p:2000},Limestone:{n:46}},tax:10,prix:{...D.prix,Clay:[10,10],Bricks:[50,40],Limestone:[8,8]}};let R=calc(S);
+const b=R.B.find(x=>x.en=='Clay'),u=R.F[0];eq('besoin',b.b,6000);eq('solde',b.s,-4000);eq('mines',b.aj,8);eq('marge',u.marge,4000*(50-16.5-5));eq('cout',u.cout,(5e5+200*11)*36);eq('prix mine',R.M[0].cout,2e6);eq('jours mine',R.M[0].jours,2e6/(500*10*24));
+eq('gain',R.gain,4000*50-4000*11-20000+46*510*8);eq('ecart prix',R.B.find(x=>x.en=='Bricks').ec,25);
+eq('texte quelconque',Object.keys(lirePrix('bonjour\nClay\nCoal 12')).length,0);
+// 3. seuils : comparés au calcul Python fait avant, puis un cas à la main
+{const S0={m:{},tax:0,prix:D.prix};const v=(o,e)=>rentab(S0,{n:5,cible:Infinity,qg:0,tu:0,rep:'kit',...o}).find(x=>x.en===e).seuil;
+[['Clay',158.8,31.4],['Coal',78.3,15.5],['Lithium Ore',57.2,11.3],['Gold Ore',51.9,10.3],['Rough Diamonds',20.7,4.1],['Wolframite',17.6,3.5],['Ilmenite',1018.7,201.7]].forEach(([e,a,b])=>{eq('seuil '+e,v({},e),a,3e-3);eq('seuil TU '+e,v({tu:1},e),b,2e-2)});
+eq('15 jours',v({n:15},'Clay'),68.1,2e-3);eq('QG10',v({qg:10},'Clay'),15.88,2e-3);eq('à pied',v({rep:'pied'},'Clay'),0);
+const x=rentab({m:{Clay:{n:50}},tax:10,prix:{...D.prix,Coal:[2000,1],[K]:[50e6,1]}},{n:5,cible:10,qg:1,tu:0,rep:'kit'}).find(x=>x.en=='Coal'),pl=510*24*2000*1.9*.9;
+eq('main cout',x.cout,1e8);eq('main gain',x.a(50).g,pl/2-11e6);eq('main delai',x.a(50).jours,1e8/(pl/2-11e6));eq('main seuil',x.a(x.seuil).jours,10)}
+// 4. relevés réels du joueur, puis seuils comparés à une recherche par dichotomie
+{lignes('releves.txt').forEach(l=>{const [e,q,tu,s,h,v]=l.split('\t');eq('relevé '+l,prixPay(D.mines.find(m=>m.en==e),+q,+tu,s/100,+h),+v,6e-3)});
+for(const rep of ['pied','pay','kit','moit'])for(const n of [1,5,15])for(const tu of [0,1])for(const qg of [0,5])for(const m of rentab({m:{Clay:{n:20}},tax:15,prix:D.prix},{n,cible:30,qg,tu,rep})){
+ let lo=0,hi=1e6;for(let i=0;i<200;i++){const x=(lo+hi)/2;m.a(x).jours<=30?hi=x:lo=x}eq(`seuil ${rep} ${m.en} ${n} ${tu} ${qg}`,m.seuil,hi,1e-6)}}
+// 5. une mine par semaine, cas à la main : cuivre 77 %, prix 1000, transport 10 %, réparée tous les 5 jours
+{const S5={m:{Clay:{n:50}},tax:10,prix:{...D.prix,Chalcopyrite:[1000,1]}},c={t:'Chalcopyrite',q:77,b:0,qg:0,rep:'pay',n:5},w=semaine(S5,c),pr=408*.77*.9*168,rp=(PA+CMES.Chalcopyrite[0]/(.77*.8))*7/5;
+eq('prod',w.prod,pr);eq('rep',w.rep,rp);eq('net vente',w.netV,pr*1000-rp);eq('net usage',w.netU,pr*1100-rp);eq('achat',w.achat,8e8);eq('boss',semaine(S5,{...c,rep:'pied'}).netV,pr*1000);eq('moitié',semaine(S5,{...c,rep:'moit'}).rep,rp/2);
+eq('seuil',semaine(S5,{...c,q:w.minV}).netV/1e6,0,1e-3);eq('seuil usage',semaine(S5,{...c,q:w.minU}).netU/1e6,0,1e-3);eq('ordre',+(w.minU<w.minV),1);
+const J=rentab({m:{},tax:0,prix:D.prix},{n:5,cible:365,qg:0,tu:0,rep:'pay'});J.forEach(x=>eq('cohérence '+x.en,semaine({m:{},tax:0,prix:D.prix},{t:x.en,q:80,b:0,qg:0,rep:'pay',n:5}).netV,x.a(80).g*7))}
+// 6. usure : simulation par pas de 6 h (-1 % à chaque pas), et mines estimées
+{for(const n of [1,5,10,19]){let s=0;for(let i=0;i<4*n;i++)s+=408*.77*6*(1-.01*(i+.5));eq('simulation '+n,semaine({m:{},tax:0,prix:D.prix},{t:'Chalcopyrite',q:77,b:0,qg:0,rep:'pied',n}).prod,s*7/n)}
+const a=calc({f:{},m:{Clay:{n:2}},tax:0,prix:D.prix,r:{n:5}}),b=calc({f:{},m:{Clay:{n:2,p:2000}},tax:0,prix:D.prix,r:{n:5}});
+eq('estimée',a.B.find(x=>x.en==='Clay').p,2*1530*.9);eq('saisie inchangée',b.B.find(x=>x.en==='Clay').p,2000);eq('achat',a.M.find(x=>x.en==='Coal').une,D.mines.find(x=>x.en==='Coal').max*.9)}
+// meilleur moment pour réparer : comparé à une simulation indépendante, pas de 6 h par pas de 6 h
+for(const [t,q,b,qg] of [['Wolframite',47,0,4],['Clay',85,0,0],['Clay',100,5.01,0],['Chalcopyrite',77,0,0],['Iron Ore',90,0,4],['Gravel',62,0,0]]){const S={m:{},tax:0,prix:D.prix},m=D.mines.find(x=>x.en===t),O=optimal(S,{t,q,b,qg,rep:'pay'}),B=b||1,bq=[1,1.9,2.8,3.7,4.6][qg];let best=-1/0,bk=0,bv=0,bp=0;
+ for(let k=1;k<80;k++){let v=0;for(let i=0;i<k;i++)v+=m.max*q/100*B*bq*6*(1-.01*(i+.5))*D.prix[t][0];const p=Math.min(PA+CMES[t][0]/(q/100*B*bq*bq*(1-.01*k)),D.prix[K][0]),g=(v-p)/k*28;if(g>best){best=g;bk=k;bv=v;bp=p}}
+ eq('état optimal '+t+q,O.etat,100-bk);eq('gain optimal '+t+q,O.net,best);eq('prix au bon moment '+t+q,O.prix,bp);eq('vente entre deux '+t+q,O.vente,bv);eq('production entre deux '+t+q,O.prod*D.prix[t][0],bv);eq('mieux que 5 jours '+t+q,+(O.net>=semaine(S,{t,q,b,qg,rep:'pay',n:5}).netV),1)}
+eq('boss sans moment optimal',+(optimal({m:{},tax:0,prix:D.prix},{t:'Clay',q:80,rep:'pied'})===null),1);
+{const S={m:{},tax:0,prix:D.prix},c={t:'Clay',q:85,b:0,qg:0},O=optimal(S,{...c,rep:'moit'});eq('moitié : prix entier',O.prix,PA+CMES.Clay[0]/(.85*O.etat/100));
+eq('kit moins cher',+optimal({...S,prix:{...D.prix,[K]:[1e6,1]}},{...c,rep:'pay'}).kit,1);eq('expert moins cher',+optimal(S,{...c,rep:'pay'}).kit,0)}
+// tableau par type : cas à la main, cohérence et tri
+{const S={m:{},tax:0,prix:D.prix},T=parType(S,{q:80,b:0,qg:0,rep:'pay'}),x=T.find(x=>x.m.en==='Clay'),n=(100-x.etat)/4,B=parType(S,{q:80,b:0,qg:4,rep:'pied'}).find(x=>x.m.en==='Clay');
+eq('types : nombre',T.length,15);eq('types : vente',x.vente,1530*.8*(1-.02*n)*168*D.prix.Clay[0]);eq('types : coût',x.cout,(PA+CMES.Clay[0]/(.8*x.etat/100))*7/n);eq('types : boss au QG 4',B.vente,1530*.8*4.6*.9*168*D.prix.Clay[0]);eq('types : boss gratuit',B.cout,0);
+T.forEach((y,i)=>{eq('types : net '+y.m.en,y.net,y.vente-y.cout);if(i)eq('types : tri '+i,+(T[i-1].net>=y.net),1)})}
+// tri des tableaux
+[['≈ 23 %',23],['1,2 Md',1.2e9],['−18,2 M',-18.2e6],['-2\u202f262',-2262],['+19\u202f278',19278],['19\u00a0278 (est.)',19278],['193 k',193e3],['≈ 193 k',193e3],['12,5 jours',12.5],['moins d’un jour',.5],['3 mines',3],['0',0]].forEach(([t,v])=>eq('valeur '+t,valeur(t)??NaN,v));
+['Non','–','Jamais','Prix normal',''].forEach(t=>eq('sans nombre '+t,+(valeur(t)===null),1));
+[[[3,null,1,2],-1,'0,3,2,1'],[[3,null,1,2],1,'2,3,0,1'],[[1,1,2],-1,'2,0,1'],[['Or','Émeri','Argile'],1,'2,1,0']].forEach(([v,s,r])=>eq('ordre '+r,+(ordre(v,s).join()===r),1));
+// 7. lecture d'une page de prix copiée
+{const r=lirePrix(fs.readFileSync(path.join(__dirname,'prix-copie.txt'),'utf8'));for(const e in REF.prix){eq('prix '+e,r[e]?r[e][0]:NaN,REF.prix[e][0]);eq('moyenne '+e,r[e]?r[e][1]:NaN,REF.prix[e][1])}}
+// 8. fichiers livrés et documentation à jour
+D.prix=DP;const vrai=(k,ok)=>{n++;if(!ok){bad++;console.log('ECART',k)}},lire=f=>fs.existsSync(path.join(RACINE,f))?fs.readFileSync(path.join(RACINE,f),'utf8'):'';
+vrai('resource.html diffère du modèle : lancer node construire.js',lire('resource.html')===page());
+vrai('mes-mines.csv à refaire : lancer node csv.js',lire('mes-mines.csv')===require('./csv.js'));
+const chiffres=s=>s.replace(/(\d)[ \u00a0\u202f](?=\d{3})/g,'$1'),d6=chiffres(lire('docs/06-prix-du-payment.md')),RL=lignes('releves.txt');
+for(const e in CMES){vrai('docs/06 : C de '+e,d6.includes(`| ${CMES[e][0]} | ${CMES[e][1]} |`));vrai('nombre de relevés de '+e,RL.filter(l=>l.startsWith(e+'\t')).length===CMES[e][1])}
+vrai('docs/06 : part fixe',d6.includes(PA+' + C'));
+vrai('docs/12 : nombre de relevés',(lire('docs/12-releves.md').match(/^\| \d+ \|/gm)||[]).length===RL.length);
+vrai('docs/11 : nombre de mines',lire('docs/11-fichier-csv.md').includes(`**${lignes('mines.txt').length} mines**`));
+const DOCS=path.join(RACINE,'docs');for(const f of fs.readdirSync(DOCS))for(const m of lire('docs/'+f).matchAll(/\]\(([^)#]+)\)/g))if(!m[1].startsWith('http'))vrai(`lien cassé dans docs/${f} : ${m[1]}`,fs.existsSync(path.join(DOCS,m[1])));
+console.log(n,'contrôles, écarts',bad);process.exitCode=bad?1:0;

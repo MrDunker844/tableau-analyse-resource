@@ -1,0 +1,62 @@
+# séparé par des tabulations : type, qualité, bonus (1 si aucun), état, niveau du QG si la mine est dans son rayon, sinon 0, prix
+# pétrole : proximité du QG non précisée, supposée 0
+Clay	85	1	60	0	3910313
+Clay	100	5.01	60	0	1940553
+Clay	94	5.01	60	0	1965592
+Clay	100	5.01	60	0	1940561
+Clay	82	1	60	0	3990045
+Clay	82	1	60	0	3990095
+Clay	84	1	60	0	3932888
+Clay	77	1	60	0	4152737
+Clay	75	1	60	0	4207216
+Clay	70	1	60	0	4400949
+Clay	87	1	96	0	2979588
+Clay	100	1	96	0	2793413
+Clay	77	1	96	0	3171009
+Clay	75	1	96	0	3222488
+Chalcopyrite	77	1	64	0	15951532
+Chalcopyrite	79	1	64	0	15462436
+Chalcopyrite	78	1	64	0	15637243
+Chalcopyrite	74	1	64	0	16477542
+Gravel	62	1	88	0	2378699
+Gravel	62	1	88	0	2378652
+Limestone	70	1	91	0	2555433
+Limestone	83	1	96	0	2347925
+Wolframite	34	1	96	4	2104236
+Wolframite	38	5.04	96	0	3689058
+Clay	94	5.01	57	0	1988562
+Clay	100	5.01	57	0	1962178
+Clay	82	1	57	0	4122006
+Clay	85	1	57	0	4038477
+Clay	100	5.01	57	0	1962217
+Clay	82	1	57	0	4122350
+Clay	84	1	57	0	4061978
+Clay	77	1	57	0	4293500
+Clay	75	1	57	0	4350850
+Clay	70	1	57	0	4555000
+Chalcopyrite	77	1	61	0	16679300
+Chalcopyrite	79	1	61	0	16165400
+Chalcopyrite	78	1	61	0	16348250
+Chalcopyrite	74	1	61	0	17230892
+Gravel	62	1	85	0	2408800
+Gravel	62	1	85	0	2408700
+Gravel	91	1	93	0	2078000
+Limestone	72	1	93	0	2501000
+Limestone	79	1	93	0	2415300
+Limestone	76	1	93	0	2446753
+Limestone	72	1	96	0	2468800
+Wolframite	34	1	92	4	2127000
+Wolframite	53	1	96	0	9275100
+Wolframite	34	1	97	4	2101400
+Wolframite	42	1	97	4	2000000
+Wolframite	47	1	97	4	1943700
+Wolframite	45	1	97	4	1961132
+Wolframite	44	1	97	4	1980000
+Wolframite	38	1	97	4	2048000
+Crude Oil	69	5.01	100	0	3119314
+Iron Ore	90	1	97	4	1592300
+Iron Ore	89	5.01	97	4	1550500
+Iron Ore	82	1	97	4	1598100
+Iron Ore	75	1	97	4	1602000
+Iron Ore	75	1	97	4	1602900
+Iron Ore	78	1	97	4	1600000

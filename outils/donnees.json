@@ -1,0 +1,1229 @@
+{
+ "items": [
+  {
+   "en": "Clay",
+   "fr": "Argile"
+  },
+  {
+   "en": "Crude Oil",
+   "fr": "Pétrole brut"
+  },
+  {
+   "en": "Limestone",
+   "fr": "Calcaire"
+  },
+  {
+   "en": "Gravel",
+   "fr": "Gravier"
+  },
+  {
+   "en": "Iron Ore",
+   "fr": "Minerai de fer"
+  },
+  {
+   "en": "Coal",
+   "fr": "Charbon"
+  },
+  {
+   "en": "Quartz Sand",
+   "fr": "Sable de quartz"
+  },
+  {
+   "en": "Chalcopyrite",
+   "fr": "Chalcopyrite"
+  },
+  {
+   "en": "Bauxite",
+   "fr": "Bauxite"
+  },
+  {
+   "en": "Lithium Ore",
+   "fr": "Minerai de lithium"
+  },
+  {
+   "en": "Ilmenite",
+   "fr": "Ilménite"
+  },
+  {
+   "en": "Silver Ore",
+   "fr": "Minerai d'argent"
+  },
+  {
+   "en": "Gold Ore",
+   "fr": "Minerai d'or"
+  },
+  {
+   "en": "Rough Diamonds",
+   "fr": "Diamants bruts"
+  },
+  {
+   "en": "Wolframite",
+   "fr": "Wolframite"
+  },
+  {
+   "en": "Bricks",
+   "fr": "Briques"
+  },
+  {
+   "en": "Concrete",
+   "fr": "Béton"
+  },
+  {
+   "en": "Fertilizer",
+   "fr": "Engrais"
+  },
+  {
+   "en": "Steel",
+   "fr": "Acier"
+  },
+  {
+   "en": "Fossil Fuel",
+   "fr": "Carburant"
+  },
+  {
+   "en": "Glass",
+   "fr": "Verre"
+  },
+  {
+   "en": "Copper",
+   "fr": "Cuivre"
+  },
+  {
+   "en": "Insecticides",
+   "fr": "Insecticides"
+  },
+  {
+   "en": "Aluminium",
+   "fr": "Aluminium"
+  },
+  {
+   "en": "Plastics",
+   "fr": "Plastique"
+  },
+  {
+   "en": "Lithium",
+   "fr": "Lithium"
+  },
+  {
+   "en": "Batteries",
+   "fr": "Batteries"
+  },
+  {
+   "en": "Weapons",
+   "fr": "Armes"
+  },
+  {
+   "en": "Silicon",
+   "fr": "Silicium"
+  },
+  {
+   "en": "Electronics",
+   "fr": "Électronique"
+  },
+  {
+   "en": "Titanium",
+   "fr": "Titane"
+  },
+  {
+   "en": "Medical Technology",
+   "fr": "Technologie médicale"
+  },
+  {
+   "en": "Silver",
+   "fr": "Argent"
+  },
+  {
+   "en": "Gold",
+   "fr": "Or"
+  },
+  {
+   "en": "Jewellery",
+   "fr": "Bijoux"
+  },
+  {
+   "en": "Tungsten",
+   "fr": "Tungstène"
+  },
+  {
+   "en": "Trucks",
+   "fr": "Camions"
+  },
+  {
+   "en": "Scan Drones",
+   "fr": "Drones de scan"
+  },
+  {
+   "en": "Artifact Detector",
+   "fr": "Détecteur d'artefacts"
+  }
+ ],
+ "mines": [
+  {
+   "en": "Clay",
+   "lv": 1,
+   "max": 1530,
+   "prix": 1000000
+  },
+  {
+   "en": "Crude Oil",
+   "lv": 1,
+   "max": 306,
+   "prix": 100000000
+  },
+  {
+   "en": "Limestone",
+   "lv": 2,
+   "max": 510,
+   "prix": 2500000
+  },
+  {
+   "en": "Gravel",
+   "lv": 3,
+   "max": 542,
+   "prix": 5000000
+  },
+  {
+   "en": "Iron Ore",
+   "lv": 4,
+   "max": 382.5,
+   "prix": 10000000
+  },
+  {
+   "en": "Coal",
+   "lv": 4,
+   "max": 510,
+   "prix": 50000000
+  },
+  {
+   "en": "Quartz Sand",
+   "lv": 7,
+   "max": 765,
+   "prix": 200000000
+  },
+  {
+   "en": "Chalcopyrite",
+   "lv": 9,
+   "max": 408,
+   "prix": 400000000
+  },
+  {
+   "en": "Bauxite",
+   "lv": 11,
+   "max": 306,
+   "prix": 600000000
+  },
+  {
+   "en": "Lithium Ore",
+   "lv": 15,
+   "max": 2040,
+   "prix": 800000000
+  },
+  {
+   "en": "Ilmenite",
+   "lv": 20,
+   "max": 280.5,
+   "prix": 1000000000
+  },
+  {
+   "en": "Silver Ore",
+   "lv": 33,
+   "max": 637.5,
+   "prix": 1250000000
+  },
+  {
+   "en": "Gold Ore",
+   "lv": 38,
+   "max": 2040,
+   "prix": 1500000000
+  },
+  {
+   "en": "Rough Diamonds",
+   "lv": 48,
+   "max": 1275,
+   "prix": 2000000000
+  },
+  {
+   "en": "Wolframite",
+   "lv": 50,
+   "max": 510,
+   "prix": 1800000000
+  }
+ ],
+ "usines": [
+  {
+   "en": "Brick Factory",
+   "lv": 1,
+   "cr": 500000.0,
+   "mats": [
+    [
+     "Clay",
+     200.0
+    ]
+   ],
+   "prod": "Bricks",
+   "lot": 2.0,
+   "cost": 10.0,
+   "ing": [
+    [
+     "Clay",
+     3.0
+    ]
+   ],
+   "rate": 800.0,
+   "fr": "Briqueterie"
+  },
+  {
+   "en": "Concrete Factory",
+   "lv": 3,
+   "cr": 2000000.0,
+   "mats": [
+    [
+     "Bricks",
+     1000.0
+    ],
+    [
+     "Clay",
+     1000.0
+    ],
+    [
+     "Limestone",
+     500.0
+    ]
+   ],
+   "prod": "Concrete",
+   "lot": 14.0,
+   "cost": 20.0,
+   "ing": [
+    [
+     "Gravel",
+     3.0
+    ],
+    [
+     "Limestone",
+     2.0
+    ]
+   ],
+   "rate": 2100.0,
+   "fr": "Usine de béton"
+  },
+  {
+   "en": "Fertilizer Factory",
+   "lv": 4,
+   "cr": 4000000.0,
+   "mats": [
+    [
+     "Concrete",
+     5000.0
+    ],
+    [
+     "Bricks",
+     2500.0
+    ],
+    [
+     "Limestone",
+     500.0
+    ]
+   ],
+   "prod": "Fertilizer",
+   "lot": 11.0,
+   "cost": 90.0,
+   "ing": [
+    [
+     "Limestone",
+     8.0
+    ]
+   ],
+   "rate": 1210.0,
+   "fr": "Usine d'engrais"
+  },
+  {
+   "en": "Ironworks",
+   "lv": 5,
+   "cr": 10000000.0,
+   "mats": [
+    [
+     "Concrete",
+     9000.0
+    ],
+    [
+     "Bricks",
+     500.0
+    ],
+    [
+     "Limestone",
+     3000.0
+    ]
+   ],
+   "prod": "Steel",
+   "lot": 1.0,
+   "cost": 350.0,
+   "ing": [
+    [
+     "Iron Ore",
+     7.0
+    ],
+    [
+     "Coal",
+     10.0
+    ]
+   ],
+   "rate": 450.0,
+   "fr": "Aciérie"
+  },
+  {
+   "en": "Oil Refinery",
+   "lv": 6,
+   "cr": 20000000.0,
+   "mats": [
+    [
+     "Concrete",
+     16000.0
+    ],
+    [
+     "Steel",
+     500.0
+    ],
+    [
+     "Gravel",
+     500.0
+    ]
+   ],
+   "prod": "Fossil Fuel",
+   "lot": 4.0,
+   "cost": 150.0,
+   "ing": [
+    [
+     "Crude Oil",
+     4.0
+    ]
+   ],
+   "rate": 640.0,
+   "fr": "Raffinerie de pétrole"
+  },
+  {
+   "en": "Glazier's Workshop",
+   "lv": 8,
+   "cr": 20000000.0,
+   "mats": [
+    [
+     "Concrete",
+     25000.0
+    ],
+    [
+     "Bricks",
+     3000.0
+    ],
+    [
+     "Limestone",
+     150.0
+    ]
+   ],
+   "prod": "Glass",
+   "lot": 8.0,
+   "cost": 3000.0,
+   "ing": [
+    [
+     "Quartz Sand",
+     6.0
+    ],
+    [
+     "Fossil Fuel",
+     8.0
+    ],
+    [
+     "Limestone",
+     4.0
+    ]
+   ],
+   "rate": 640.0,
+   "fr": "Verrerie"
+  },
+  {
+   "en": "Copper Refinery",
+   "lv": 10,
+   "cr": 40000000.0,
+   "mats": [
+    [
+     "Concrete",
+     25000.0
+    ],
+    [
+     "Steel",
+     1000.0
+    ],
+    [
+     "Glass",
+     500.0
+    ]
+   ],
+   "prod": "Copper",
+   "lot": 3.0,
+   "cost": 2500.0,
+   "ing": [
+    [
+     "Chalcopyrite",
+     9.0
+    ]
+   ],
+   "rate": 270.0,
+   "fr": "Raffinerie de cuivre"
+  },
+  {
+   "en": "Insecticide Factory",
+   "lv": 11,
+   "cr": 30000000.0,
+   "mats": [
+    [
+     "Concrete",
+     25000.0
+    ],
+    [
+     "Steel",
+     2000.0
+    ],
+    [
+     "Copper",
+     500.0
+    ]
+   ],
+   "prod": "Insecticides",
+   "lot": 35.0,
+   "cost": 2400.0,
+   "ing": [
+    [
+     "Copper",
+     1.0
+    ],
+    [
+     "Limestone",
+     3.0
+    ]
+   ],
+   "rate": 3500.0,
+   "fr": "Usine d'insecticides"
+  },
+  {
+   "en": "Aluminium Factory",
+   "lv": 12,
+   "cr": 40000000.0,
+   "mats": [
+    [
+     "Concrete",
+     25000.0
+    ],
+    [
+     "Steel",
+     2500.0
+    ],
+    [
+     "Glass",
+     1500.0
+    ]
+   ],
+   "prod": "Aluminium",
+   "lot": 4.0,
+   "cost": 5000.0,
+   "ing": [
+    [
+     "Bauxite",
+     24.0
+    ]
+   ],
+   "rate": 320.0,
+   "fr": "Usine d'aluminium"
+  },
+  {
+   "en": "Plastic Factory",
+   "lv": 14,
+   "cr": 50000000.0,
+   "mats": [
+    [
+     "Concrete",
+     16000.0
+    ],
+    [
+     "Steel",
+     1000.0
+    ],
+    [
+     "Aluminium",
+     500.0
+    ]
+   ],
+   "prod": "Plastics",
+   "lot": 10.0,
+   "cost": 400.0,
+   "ing": [
+    [
+     "Crude Oil",
+     1.0
+    ]
+   ],
+   "rate": 1800.0,
+   "fr": "Usine de plastique"
+  },
+  {
+   "en": "Lithium Refinery",
+   "lv": 16,
+   "cr": 60000000.0,
+   "mats": [
+    [
+     "Concrete",
+     25000.0
+    ],
+    [
+     "Steel",
+     10000.0
+    ],
+    [
+     "Glass",
+     1000.0
+    ]
+   ],
+   "prod": "Lithium",
+   "lot": 5.0,
+   "cost": 5000.0,
+   "ing": [
+    [
+     "Lithium Ore",
+     115.0
+    ]
+   ],
+   "rate": 750.0,
+   "fr": "Raffinerie de lithium"
+  },
+  {
+   "en": "Battery Factory",
+   "lv": 18,
+   "cr": 100000000.0,
+   "mats": [
+    [
+     "Concrete",
+     20000.0
+    ],
+    [
+     "Aluminium",
+     10000.0
+    ],
+    [
+     "Glass",
+     6000.0
+    ]
+   ],
+   "prod": "Batteries",
+   "lot": 10.0,
+   "cost": 75000.0,
+   "ing": [
+    [
+     "Lithium",
+     20.0
+    ],
+    [
+     "Plastics",
+     40.0
+    ],
+    [
+     "Aluminium",
+     10.0
+    ]
+   ],
+   "rate": 600.0,
+   "fr": "Usine de batteries"
+  },
+  {
+   "en": "Arms Factory",
+   "lv": 21,
+   "cr": 200000000.0,
+   "mats": [
+    [
+     "Bricks",
+     500000.0
+    ],
+    [
+     "Concrete",
+     50000.0
+    ],
+    [
+     "Glass",
+     10000.0
+    ]
+   ],
+   "prod": "Weapons",
+   "lot": 25.0,
+   "cost": 250000.0,
+   "ing": [
+    [
+     "Steel",
+     1.0
+    ],
+    [
+     "Aluminium",
+     1.0
+    ],
+    [
+     "Batteries",
+     1.0
+    ]
+   ],
+   "rate": 125.0,
+   "fr": "Usine d'armes"
+  },
+  {
+   "en": "Silicon Refinery",
+   "lv": 24,
+   "cr": 220000000.0,
+   "mats": [
+    [
+     "Concrete",
+     20000.0
+    ],
+    [
+     "Steel",
+     1200.0
+    ],
+    [
+     "Glass",
+     1500.0
+    ]
+   ],
+   "prod": "Silicon",
+   "lot": 2.0,
+   "cost": 49500.0,
+   "ing": [
+    [
+     "Quartz Sand",
+     20.0
+    ],
+    [
+     "Clay",
+     1.0
+    ],
+    [
+     "Fossil Fuel",
+     5.0
+    ]
+   ],
+   "rate": 120.0,
+   "fr": "Raffinerie de silicium"
+  },
+  {
+   "en": "Electronics Factory",
+   "lv": 27,
+   "cr": 300000000.0,
+   "mats": [
+    [
+     "Concrete",
+     20000.0
+    ],
+    [
+     "Aluminium",
+     1000.0
+    ],
+    [
+     "Glass",
+     8000.0
+    ]
+   ],
+   "prod": "Electronics",
+   "lot": 8.0,
+   "cost": 5000.0,
+   "ing": [
+    [
+     "Plastics",
+     4.0
+    ],
+    [
+     "Copper",
+     3.0
+    ],
+    [
+     "Silicon",
+     1.0
+    ]
+   ],
+   "rate": 480.0,
+   "fr": "Usine d'électronique"
+  },
+  {
+   "en": "Titanium Refinery",
+   "lv": 30,
+   "cr": 350000000.0,
+   "mats": [
+    [
+     "Concrete",
+     30000.0
+    ],
+    [
+     "Steel",
+     10000.0
+    ],
+    [
+     "Glass",
+     2500.0
+    ]
+   ],
+   "prod": "Titanium",
+   "lot": 4.0,
+   "cost": 10000.0,
+   "ing": [
+    [
+     "Ilmenite",
+     8.0
+    ]
+   ],
+   "rate": 320.0,
+   "fr": "Raffinerie de titane"
+  },
+  {
+   "en": "Medical Technology Inc.",
+   "lv": 35,
+   "cr": 500000000.0,
+   "mats": [
+    [
+     "Concrete",
+     40000.0
+    ],
+    [
+     "Steel",
+     9500.0
+    ],
+    [
+     "Plastics",
+     16000.0
+    ]
+   ],
+   "prod": "Medical Technology",
+   "lot": 10.0,
+   "cost": 90000.0,
+   "ing": [
+    [
+     "Titanium",
+     4.0
+    ],
+    [
+     "Plastics",
+     2.0
+    ],
+    [
+     "Electronics",
+     2.0
+    ]
+   ],
+   "rate": 400.0,
+   "fr": "Technologie médicale SA"
+  },
+  {
+   "en": "Silver Refinery",
+   "lv": 40,
+   "cr": 750000000.0,
+   "mats": [
+    [
+     "Concrete",
+     35000.0
+    ],
+    [
+     "Steel",
+     15000.0
+    ],
+    [
+     "Glass",
+     1500.0
+    ]
+   ],
+   "prod": "Silver",
+   "lot": 50.0,
+   "cost": 10000.0,
+   "ing": [
+    [
+     "Silver Ore",
+     8.0
+    ]
+   ],
+   "rate": 3000.0,
+   "fr": "Raffinerie d'argent"
+  },
+  {
+   "en": "Gold Refinery",
+   "lv": 45,
+   "cr": 1000000000.0,
+   "mats": [
+    [
+     "Concrete",
+     20000.0
+    ],
+    [
+     "Steel",
+     20000.0
+    ],
+    [
+     "Glass",
+     20000.0
+    ]
+   ],
+   "prod": "Gold",
+   "lot": 3.0,
+   "cost": 20000.0,
+   "ing": [
+    [
+     "Gold Ore",
+     20.0
+    ]
+   ],
+   "rate": 240.0,
+   "fr": "Raffinerie d'or"
+  },
+  {
+   "en": "Goldsmith",
+   "lv": 50,
+   "cr": 500000000.0,
+   "mats": [
+    [
+     "Concrete",
+     20000.0
+    ],
+    [
+     "Bricks",
+     90000.0
+    ],
+    [
+     "Glass",
+     20000.0
+    ]
+   ],
+   "prod": "Jewellery",
+   "lot": 2.0,
+   "cost": 50000.0,
+   "ing": [
+    [
+     "Rough Diamonds",
+     1000.0
+    ],
+    [
+     "Gold",
+     1.0
+    ],
+    [
+     "Silver",
+     1.0
+    ]
+   ],
+   "rate": 100.0,
+   "fr": "Orfèvrerie"
+  },
+  {
+   "en": "Tungsten Smelter",
+   "lv": 50,
+   "cr": 3000000000.0,
+   "mats": [
+    [
+     "Concrete",
+     30000.0
+    ],
+    [
+     "Steel",
+     10000.0
+    ],
+    [
+     "Titanium",
+     10000.0
+    ]
+   ],
+   "prod": "Tungsten",
+   "lot": 5.0,
+   "cost": 20000.0,
+   "ing": [
+    [
+     "Wolframite",
+     40.0
+    ],
+    [
+     "Fossil Fuel",
+     5.0
+    ],
+    [
+     "Limestone",
+     20.0
+    ]
+   ],
+   "rate": 200.0,
+   "fr": "Fonderie de tungstène"
+  },
+  {
+   "en": "Truck plant",
+   "lv": 55,
+   "cr": 2000000000.0,
+   "mats": [
+    [
+     "Bricks",
+     500000.0
+    ],
+    [
+     "Electronics",
+     90000.0
+    ],
+    [
+     "Silver",
+     50000.0
+    ]
+   ],
+   "prod": "Trucks",
+   "lot": 50.0,
+   "cost": 2500000.0,
+   "ing": [
+    [
+     "Steel",
+     100.0
+    ],
+    [
+     "Batteries",
+     25.0
+    ],
+    [
+     "Silver",
+     50.0
+    ]
+   ],
+   "rate": 100.0,
+   "fr": "Usine de camions"
+  },
+  {
+   "en": "Drone Shipyard",
+   "lv": 60,
+   "cr": 2000000000.0,
+   "mats": [
+    [
+     "Concrete",
+     80000.0
+    ],
+    [
+     "Plastics",
+     120000.0
+    ],
+    [
+     "Glass",
+     40000.0
+    ]
+   ],
+   "prod": "Scan Drones",
+   "lot": 1.0,
+   "cost": 25000000.0,
+   "ing": [
+    [
+     "Electronics",
+     25.0
+    ],
+    [
+     "Titanium",
+     50.0
+    ],
+    [
+     "Batteries",
+     250.0
+    ]
+   ],
+   "rate": 1.0,
+   "fr": "Chantier de drones"
+  },
+  {
+   "en": "Detector factory",
+   "lv": 60,
+   "cr": 2000000000.0,
+   "mats": [
+    [
+     "Concrete",
+     40000.0
+    ],
+    [
+     "Batteries",
+     1000.0
+    ],
+    [
+     "Glass",
+     40000.0
+    ]
+   ],
+   "prod": "Artifact Detector",
+   "lot": 1.0,
+   "cost": 50000000.0,
+   "ing": [
+    [
+     "Batteries",
+     50.0
+    ],
+    [
+     "Electronics",
+     30.0
+    ],
+    [
+     "Tungsten",
+     50.0
+    ]
+   ],
+   "rate": 5.0,
+   "fr": "Usine de détecteurs"
+  }
+ ],
+ "date": "2026-12-22",
+ "prix": {
+  "Bauxite": [
+   1804,
+   1887
+  ],
+  "Chalcopyrite": [
+   1200,
+   1202
+  ],
+  "Clay": [
+   354,
+   351
+  ],
+  "Coal": [
+   2155,
+   2111
+  ],
+  "Crude Oil": [
+   2285,
+   2331
+  ],
+  "Gold Ore": [
+   813,
+   837
+  ],
+  "Gravel": [
+   440,
+   428
+  ],
+  "Ilmenite": [
+   301,
+   306
+  ],
+  "Iron Ore": [
+   995,
+   1042
+  ],
+  "Limestone": [
+   480,
+   459
+  ],
+  "Lithium Ore": [
+   737,
+   786
+  ],
+  "Quartz Sand": [
+   353,
+   352
+  ],
+  "Rough Diamonds": [
+   3252,
+   3278
+  ],
+  "Silver Ore": [
+   1271,
+   1254
+  ],
+  "Wolframite": [
+   9600,
+   9461
+  ],
+  "Aluminium": [
+   87596,
+   88034
+  ],
+  "Artifact Detector": [
+   97450628,
+   97439484
+  ],
+  "Batteries": [
+   215820,
+   219964
+  ],
+  "Bricks": [
+   1992,
+   1987
+  ],
+  "Concrete": [
+   3940,
+   3826
+  ],
+  "Copper": [
+   80886,
+   82330
+  ],
+  "Electronics": [
+   57848,
+   58578
+  ],
+  "Fertilizer": [
+   1929,
+   1977
+  ],
+  "Fossil Fuel": [
+   28350,
+   28461
+  ],
+  "Glass": [
+   49088,
+   49710
+  ],
+  "Gold": [
+   56621,
+   56626
+  ],
+  "Insecticides": [
+   3716,
+   3783
+  ],
+  "Jewellery": [
+   2000464,
+   2014830
+  ],
+  "Lithium": [
+   47727,
+   45203
+  ],
+  "Medical Technology": [
+   149751,
+   157410
+  ],
+  "Plastics": [
+   3300,
+   3055
+  ],
+  "Scan Drones": [
+   99312236,
+   100027463
+  ],
+  "Silicon": [
+   113210,
+   113230
+  ],
+  "Silver": [
+   1323,
+   1378
+  ],
+  "Steel": [
+   40067,
+   41335
+  ],
+  "Titanium": [
+   46364,
+   46789
+  ],
+  "Trucks": [
+   289068,
+   288114
+  ],
+  "Tungsten": [
+   424200,
+   432042
+  ],
+  "Weapons": [
+   261643,
+   264373
+  ],
+  "Maintenance Kit": [
+   92888888,
+   90517863
+  ]
+ }
+}

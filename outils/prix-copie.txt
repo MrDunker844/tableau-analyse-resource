@@ -1,0 +1,1104 @@
+Sign in with Google
+
+
+Market prices
+How to read this table
+
+The current effective market price is BM when available, otherwise KI. Historical averages are compared against that current effective price.
+
+KI
+Base listed price
+Reference value used when BM is missing.
+BM
+Best market price
+Compared directly against KI.
+Averages
+Day / week / month
+Compared against current effective price.
+Legend
+Above reference
+Below reference
+Inline labels show whether the comparison is made against KI or the current effective price.
+  Bauxite
+1 769
+1 804
+2.0%
+vs KI
+1 804
+1 870
+3.7%
+vs current
+1 867
+3.5%
+vs current
+1 887
+4.6%
+vs current
+  Chalcopyrite
+1 200
+0
+-100.0%
+vs KI
+1 200
+1 212
+1.0%
+vs current
+1 193
+-0.6%
+vs current
+1 202
+0.2%
+vs current
+  Clay
+351
+354
+0.9%
+vs KI
+354
+352
+-0.6%
+vs current
+353
+-0.3%
+vs current
+351
+-0.8%
+vs current
+  Coal
+2 073
+2 155
+4.0%
+vs KI
+2 155
+2 095
+-2.8%
+vs current
+2 097
+-2.7%
+vs current
+2 111
+-2.0%
+vs current
+  Crude Oil
+2 240
+2 285
+2.0%
+vs KI
+2 285
+2 308
+1.0%
+vs current
+2 328
+1.9%
+vs current
+2 331
+2.0%
+vs current
+  Gold Ore
+813
+0
+-100.0%
+vs KI
+813
+816
+0.4%
+vs current
+832
+2.3%
+vs current
+837
+3.0%
+vs current
+  Gravel
+424
+440
+3.8%
+vs KI
+440
+426
+-3.2%
+vs current
+426
+-3.2%
+vs current
+428
+-2.7%
+vs current
+  Ilmenite
+301
+0
+-100.0%
+vs KI
+301
+304
+1.0%
+vs current
+305
+1.3%
+vs current
+306
+1.7%
+vs current
+  Iron Ore
+970
+995
+2.6%
+vs KI
+995
+1 047
+5.2%
+vs current
+1 037
+4.2%
+vs current
+1 042
+4.7%
+vs current
+  Limestone
+459
+480
+4.6%
+vs KI
+480
+464
+-3.3%
+vs current
+461
+-4.0%
+vs current
+459
+-4.4%
+vs current
+  Lithium Ore
+706
+737
+4.4%
+vs KI
+737
+806
+9.4%
+vs current
+791
+7.3%
+vs current
+786
+6.6%
+vs current
+  Quartz Sand
+347
+353
+1.7%
+vs KI
+353
+356
+0.8%
+vs current
+353
+0.0%
+vs current
+352
+-0.3%
+vs current
+  Rough Diamonds
+2 876
+3 252
+13.1%
+vs KI
+3 252
+3 279
+0.8%
+vs current
+3 279
+0.8%
+vs current
+3 278
+0.8%
+vs current
+  Silver Ore
+1 271
+0
+-100.0%
+vs KI
+1 271
+1 246
+-2.0%
+vs current
+1 248
+-1.8%
+vs current
+1 254
+-1.3%
+vs current
+  Wolframite
+9 505
+9 600
+1.0%
+vs KI
+9 600
+9 531
+-0.7%
+vs current
+9 481
+-1.2%
+vs current
+9 461
+-1.4%
+vs current
+  Aluminium
+85 412
+87 596
+2.6%
+vs KI
+87 596
+86 692
+-1.0%
+vs current
+86 694
+-1.0%
+vs current
+88 034
+0.5%
+vs current
+  Artifact Detector
+97 450 628
+0
+-100.0%
+vs KI
+97 450 628
+97 104 230
+-0.4%
+vs current
+96 879 008
+-0.6%
+vs current
+97 439 484
+0.0%
+vs current
+  Batteries
+215 820
+215 820
+0.0%
+vs KI
+215 820
+220 859
+2.3%
+vs current
+218 573
+1.3%
+vs current
+219 964
+1.9%
+vs current
+  Bricks
+1 994
+1 992
+-0.1%
+vs KI
+1 992
+2 009
+0.9%
+vs current
+2 007
+0.8%
+vs current
+1 987
+-0.3%
+vs current
+  Concrete
+3 680
+3 940
+7.1%
+vs KI
+3 940
+3 889
+-1.3%
+vs current
+3 871
+-1.8%
+vs current
+3 826
+-2.9%
+vs current
+  Copper
+80 886
+0
+-100.0%
+vs KI
+80 886
+81 128
+0.3%
+vs current
+81 741
+1.1%
+vs current
+82 330
+1.8%
+vs current
+  Electronics
+57 276
+57 848
+1.0%
+vs KI
+57 848
+58 136
+0.5%
+vs current
+58 261
+0.7%
+vs current
+58 578
+1.3%
+vs current
+  Fertilizer
+1 929
+0
+-100.0%
+vs KI
+1 929
+1 942
+0.7%
+vs current
+1 952
+1.2%
+vs current
+1 977
+2.5%
+vs current
+  Fossil Fuel
+25 869
+28 350
+9.6%
+vs KI
+28 350
+28 897
+1.9%
+vs current
+28 767
+1.5%
+vs current
+28 461
+0.4%
+vs current
+  Glass
+43 864
+49 088
+11.9%
+vs KI
+49 088
+49 709
+1.3%
+vs current
+50 092
+2.0%
+vs current
+49 710
+1.3%
+vs current
+  Gold
+55 398
+56 621
+2.2%
+vs KI
+56 621
+55 965
+-1.2%
+vs current
+55 970
+-1.1%
+vs current
+56 626
+0.0%
+vs current
+  Insecticides
+3 716
+0
+-100.0%
+vs KI
+3 716
+3 736
+0.5%
+vs current
+3 739
+0.6%
+vs current
+3 783
+1.8%
+vs current
+  Jewellery
+2 000 464
+0
+-100.0%
+vs KI
+2 000 464
+2 010 649
+0.5%
+vs current
+2 025 905
+1.3%
+vs current
+2 014 830
+0.7%
+vs current
+  Lithium
+39 101
+47 727
+22.1%
+vs KI
+47 727
+46 356
+-2.9%
+vs current
+45 355
+-5.0%
+vs current
+45 203
+-5.3%
+vs current
+  Medical Technology
+149 751
+0
+-100.0%
+vs KI
+149 751
+154 343
+3.1%
+vs current
+155 191
+3.6%
+vs current
+157 410
+5.1%
+vs current
+  Plastics
+2 959
+3 300
+11.5%
+vs KI
+3 300
+2 956
+-10.4%
+vs current
+2 977
+-9.8%
+vs current
+3 055
+-7.4%
+vs current
+  Scan Drones
+99 312 236
+0
+-100.0%
+vs KI
+99 312 236
+99 459 917
+0.1%
+vs current
+99 678 158
+0.4%
+vs current
+100 027 463
+0.7%
+vs current
+  Silicon
+111 601
+113 210
+1.4%
+vs KI
+113 210
+113 568
+0.3%
+vs current
+113 940
+0.6%
+vs current
+113 230
+0.0%
+vs current
+  Silver
+1 323
+0
+-100.0%
+vs KI
+1 323
+1 336
+1.0%
+vs current
+1 361
+2.9%
+vs current
+1 378
+4.2%
+vs current
+  Steel
+36 383
+40 067
+10.1%
+vs KI
+40 067
+41 208
+2.8%
+vs current
+41 811
+4.4%
+vs current
+41 335
+3.2%
+vs current
+  Titanium
+40 356
+46 364
+14.9%
+vs KI
+46 364
+45 356
+-2.2%
+vs current
+46 392
+0.1%
+vs current
+46 789
+0.9%
+vs current
+  Trucks
+283 372
+289 068
+2.0%
+vs KI
+289 068
+286 792
+-0.8%
+vs current
+286 296
+-1.0%
+vs current
+288 114
+-0.3%
+vs current
+  Tungsten
+377 583
+424 200
+12.3%
+vs KI
+424 200
+440 241
+3.8%
+vs current
+432 245
+1.9%
+vs current
+432 042
+1.8%
+vs current
+  Weapons
+261 643
+0
+-100.0%
+vs KI
+261 643
+262 263
+0.2%
+vs current
+262 644
+0.4%
+vs current
+264 373
+1.0%
+vs current
+  Copper Coins
+22 004
+25 578
+16.2%
+vs KI
+25 578
+25 386
+-0.8%
+vs current
+25 641
+0.2%
+vs current
+25 399
+-0.7%
+vs current
+  Drone Wreckage
+12 890 967
+15 049 025
+16.7%
+vs KI
+15 049 025
+15 151 868
+0.7%
+vs current
+14 984 193
+-0.4%
+vs current
+15 023 356
+-0.2%
+vs current
+  Electronic Scrap
+184 831
+218 893
+18.4%
+vs KI
+218 893
+217 617
+-0.6%
+vs current
+212 694
+-2.8%
+vs current
+211 233
+-3.5%
+vs current
+  Fossils
+9 917
+12 099
+22.0%
+vs KI
+12 099
+11 626
+-3.9%
+vs current
+11 675
+-3.5%
+vs current
+11 351
+-6.2%
+vs current
+  Giant Diamond
+955 219 530
+0
+-100.0%
+vs KI
+955 219 530
+948 408 283
+-0.7%
+vs current
+949 742 433
+-0.6%
+vs current
+952 521 218
+-0.3%
+vs current
+  Maintenance Kit
+80 408 272
+92 888 888
+15.5%
+vs KI
+92 888 888
+93 349 120
+0.5%
+vs current
+92 191 180
+-0.8%
+vs current
+90 517 863
+-2.6%
+vs current
+  Old Tires
+19 503
+19 697
+1.0%
+vs KI
+19 697
+20 662
+4.9%
+vs current
+20 116
+2.1%
+vs current
+20 234
+2.7%
+vs current
+  Plastic Scrap
+8 535
+10 045
+17.7%
+vs KI
+10 045
+9 893
+-1.5%
+vs current
+10 037
+-0.1%
+vs current
+9 642
+-4.0%
+vs current
+  Roman Coins
+60 563
+70 386
+16.2%
+vs KI
+70 386
+70 167
+-0.3%
+vs current
+70 256
+-0.2%
+vs current
+70 008
+-0.5%
+vs current
+  Scrap Metal
+26 640
+28 912
+8.5%
+vs KI
+28 912
+30 697
+6.2%
+vs current
+31 082
+7.5%
+vs current
+30 756
+6.4%
+vs current
+  Tech Upgrade 1
+79 872 067
+80 699 001
+1.0%
+vs KI
+80 699 001
+80 916 212
+0.3%
+vs current
+81 552 821
+1.1%
+vs current
+81 748 856
+1.3%
+vs current
+  Tech Upgrade 2
+223 502 173
+228 260 000
+2.1%
+vs KI
+228 260 000
+227 210 273
+-0.5%
+vs current
+226 202 191
+-0.9%
+vs current
+226 625 359
+-0.7%
+vs current
+  Tech Upgrade 3
+253 282 433
+264 115 000
+4.3%
+vs KI
+264 115 000
+264 963 686
+0.3%
+vs current
+269 362 374
+2.0%
+vs current
+263 078 151
+-0.4%
+vs current
+  Tech Upgrade 4
+103 037 941
+0
+-100.0%
+vs KI
+103 037 941
+103 025 719
+0.0%
+vs current
+102 429 353
+-0.6%
+vs current
+102 301 634
+-0.7%
+vs current
+  Used Oil
+12 542
+16 161
+28.9%
+vs KI
+16 161
+15 953
+-1.3%
+vs current
+15 674
+-3.0%
+vs current
+15 262
+-5.6%
+vs current
+  Waste Glass
+33 833
+50 387
+48.9%
+vs KI
+50 387
+47 433
+-5.9%
+vs current
+48 667
+-3.4%
+vs current
+47 095
+-6.5%
+vs current
+  Archaeologist
+588 393 889
+692 860 000
+17.8%
+vs KI
+692 860 000
+690 449 909
+-0.3%
+vs current
+684 841 361
+-1.2%
+vs current
+677 834 069
+-2.2%
+vs current
+  Attack Dogs
+560 324
+635 000
+13.3%
+vs KI
+635 000
+635 349
+0.1%
+vs current
+661 285
+4.1%
+vs current
+690 030
+8.7%
+vs current
+  Elite Force
+19 399 199
+28 848 125
+48.7%
+vs KI
+28 848 125
+24 309 785
+-15.7%
+vs current
+23 576 053
+-18.3%
+vs current
+21 465 275
+-25.6%
+vs current
+  Gangster
+6 622 674
+7 484 266
+13.0%
+vs KI
+7 484 266
+7 519 537
+0.5%
+vs current
+7 667 255
+2.4%
+vs current
+7 950 531
+6.2%
+vs current
+  Private Army
+22 915 790
+28 000 000
+22.2%
+vs KI
+28 000 000
+28 038 623
+0.1%
+vs current
+27 839 182
+-0.6%
+vs current
+27 855 626
+-0.5%
+vs current
+  Security Staff
+7 619 709
+8 775 000
+15.2%
+vs KI
+8 775 000
+8 708 196
+-0.8%
+vs current
+8 878 144
+1.2%
+vs current
+9 101 778
+3.7%
+vs current
+  Watch Dogs
+673 430
+723 007
+7.4%
+vs KI
+723 007
+732 817
+1.4%
+vs current
+792 459
+9.6%
+vs current
+778 034
+7.6%
+vs current
+  Guest Workers
+48 348 487 429
+64 000 008 964
+32.4%
+vs KI
+64 000 008 964
+64 608 206 190
+1.0%
+vs current
+61 794 474 152
+-3.4%
+vs current
+54 467 724 687
+-14.9%
+vs current
+  Night Shift
+4 989 909 010
+5 040 102 000
+1.0%
+vs KI
+5 040 102 000
+5 025 404 966
+-0.3%
+vs current
+5 101 550 954
+1.2%
+vs current
+5 118 129 644
+1.5%
+vs current
+  Overtime
+8 461 686 480
+11 600 000 002
+37.1%
+vs KI
+11 600 000 002
+11 398 692 702
+-1.7%
+vs current
+10 627 033 217
+-8.4%
+vs current
+9 637 204 207
+-16.9%
+vs current
+  Wage Subsidy
+65 160 569 006
+83 550 555 555
+28.2%
+vs KI
+83 550 555 555
+84 554 970 904
+1.2%
+vs current
+78 220 265 702
+-6.4%
+vs current
+77 201 957 145
+-7.6%
+vs current
+  Aeon Mechanism
+54 324 963 413
+67 306 400 001
+23.9%
+vs KI
+67 306 400 001
+67 215 934 662
+-0.1%
+vs current
+67 241 213 282
+-0.1%
+vs current
+67 827 288 570
+0.8%
+vs current
+  Astrolabium
+114 566 500 586
+144 000 000 000
+25.7%
+vs KI
+144 000 000 000
+145 166 726 913
+0.8%
+vs current
+145 198 864 267
+0.8%
+vs current
+138 714 964 257
+-3.7%
+vs current
+  Dwarven Pick
+118 110 996 417
+150 995 000 022
+27.8%
+vs KI
+150 995 000 022
+151 735 392 071
+0.5%
+vs current
+147 991 688 325
+-2.0%
+vs current
+143 546 913 935
+-4.9%
+vs current
+  Shadow Obelisk
+63 475 149 559
+77 050 000 001
+21.4%
+vs KI
+77 050 000 001
+74 001 426 206
+-4.0%
+vs current
+76 890 873 846
+-0.2%
+vs current
+76 661 704 772
+-0.5%
+vs current
+  Thor's Crucible
+76 275 967 688
+89 890 000 003
+17.8%
+vs KI
+89 890 000 003
+90 148 667 587
+0.3%
+vs current
+91 165 898 567
+1.4%
+vs current
+86 321 725 980
+-4.0%
+vs current
+  Throne of Depths
+53 285 506 443
+65 814 125 000
+23.5%
+vs KI
+65 814 125 000
+65 729 156 204
+-0.1%
+vs current
+64 789 000 323
+-1.6%
+vs current
+66 602 042 622
+1.2%
+vs current
+Dark Mode
+Cookie settings
+Update: 4 minutes ago
