@@ -65,10 +65,13 @@ function conseils(S,R){const par=(a,b)=>a.jours-b.jours,cible=(S.r&&S.r.cible)||
 function parGroupe(S){const us=1-.02*Math.min(19,Math.max(1,(S.r&&S.r.n)||5));
  return D.mines.map(m=>{const u=S.m[m.en]||{},n=u.n||0;if(!n)return{m,n};const est=u.p==null||u.p==='',rend=est?us:u.p/(n*m.max),O=optimal(S,{t:m.en,q:100*rend/us,b:0,qg:0,rep:'pay',n:5});
   return{m,n,est,rend,q:rend/us,etat:O.etat,prix:O.prix,kit:O.kit,gain:O.net/7*n,ok:O.net>0}})}
-// Mines suivies : {t type, q qualité, b bonus, qg, etat au moment d, d en millisecondes}. Garde seulement les lignes valables.
-const propreSuivi=a=>(Array.isArray(a)?a:[]).filter(x=>x&&IT[x.t]&&D.mines.some(m=>m.en===x.t)&&+x.q>0&&+x.d>0).map(x=>({t:x.t,q:Math.min(100,+x.q),b:Math.min(5.05,+x.b||0),qg:QG[+x.qg]?+x.qg:0,etat:Math.min(100,+x.etat||100),d:+x.d}));
-// État estimé maintenant (−4 % par jour), état où payer l'expert, et jours restants d'ici là (0 ou moins : maintenant)
-function suivre(S,x,t){const O=optimal(S,{...x,rep:'pay',n:5}),etat=Math.max(0,x.etat-4*Math.max(0,t-x.d)/864e5);return{x,etat,cible:O.etat,jours:(etat-O.etat)/4,prix:O.prix,kit:O.kit,gain:O.net/7,ok:O.net>0}}
+// Groupes de mines : {n nombre, t type, q qualité moyenne, b bonus, qg niveau du QG si elles sont dans son rayon}. Garde seulement les lignes valables.
+// Une ancienne « mine suivie » (champ suivi) devient un groupe de 1 mine.
+const propreGroupes=(g,suivi)=>[...(Array.isArray(g)?g:[]),...(Array.isArray(suivi)?suivi:[]).map(x=>({...x,n:1}))].filter(x=>x&&D.mines.some(m=>m.en===x.t)&&+x.q>0&&+x.n>=1).map(x=>({n:Math.floor(+x.n),t:x.t,q:Math.min(100,+x.q),b:Math.min(5.05,Math.max(0,+x.b||0)),qg:QG[+x.qg]?+x.qg:0}));
+// Conseil pour un groupe. prix : par mine ; gain : par jour, pour tout le groupe
+function groupe(S,g){const O=optimal(S,{t:g.t,q:g.q,b:g.b,qg:g.qg,rep:'pay',n:5});return{g,etat:O.etat,prix:O.prix,kit:O.kit,gain:O.net/7*g.n,ok:O.net>0}}
+// Types où les groupes contiennent plus de mines que le total saisi
+const groupesEnTrop=S=>D.mines.map(m=>({m,g:S.groupes.reduce((a,x)=>a+(x.t===m.en?x.n:0),0),n:(S.m[m.en]||{}).n||0})).filter(x=>x.g>x.n);
 // Nombre de jours entre deux dates AAAA-MM-JJ
 const ecartJours=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 //FIN

@@ -15,20 +15,21 @@
 <section id="s_mines"><h2>Mes mines par type</h2><p class="mut">Indique le nombre et la production totale par heure, le reste est calculé. Sans la production, la page suppose des mines à 100 % de qualité.<br>Au clavier : <b>flèches</b> pour changer de case, <b>Entrée</b> pour la suivante.</p>
 <div class="scroll" id="fm"></div>
 <p style="margin:16px 0 4px"><b>Comment t'en servir :</b> regarde l'état de la mine dans le jeu. S'il est égal ou inférieur au chiffre du tableau, paie l'expert. Sinon, attends. En boss, c'est gratuit : répare à chaque passage.</p>
-<p class="mut" style="margin:0">Les conseils sont des moyennes pour le type, calculées comme si tes mines étaient hors du rayon du QG. Pour une mine précise ou près du QG, utilise « Calcul pour une mine » dans le Simulateur. Rendement : ta production comparée à des mines à 100 % sans bonus, usure comprise. Gain par jour : en vendant tout et en payant toujours l'expert ; tes passages en boss l'augmentent. « ≈ » : production estimée, ou prix de l'expert supposé.</p>
-<h3>Formule du prix de l'expert, par type</h3>
+<p class="mut" style="margin:0">Les conseils sont des moyennes pour le type, calculées comme si tes mines étaient hors du rayon du QG. Pour des mines près du QG ou améliorées, fais un groupe juste en dessous. Rendement : ta production comparée à des mines à 100 % sans bonus, usure comprise. Gain par jour : en vendant tout et en payant toujours l'expert ; tes passages en boss l'augmentent. « ≈ » : production estimée, ou prix de l'expert supposé.</p></section>
+<section id="s_groupes"><h2>Mes groupes de mines</h2><p class="mut">Facultatif. Des mines qui se ressemblent : même type, même position par rapport au QG, améliorées ou non, 30 points d'écart de qualité au maximum. Elles sont déjà comprises dans le total ci-dessus.</p>
+<div class="scroll" id="n_tab"></div><p id="n_trop" style="margin:12px 0 0"></p>
+<button id="n_ouvre" style="margin-top:12px">Ajouter un groupe</button>
+<form class="champs" id="n_form" hidden style="margin-top:12px;align-items:end">
+<label>Nombre de mines<input id="n_n" inputmode="numeric" required></label>
+<label>Type de mine<select id="n_t"></select></label>
+<label>Qualité moyenne (%)<input id="n_q" inputmode="decimal" required></label>
+<label>Bonus d'amélioration (0 si aucun)<input id="n_b" inputmode="decimal"></label>
+<label>Position par rapport à mon QG<select id="n_qg"></select></label>
+<div><button class="main">Enregistrer</button> <button type="button" id="n_ret">Supprimer</button></div></form><div id="n_msg" role="status"></div></section>
+<section id="s_formules"><h2>Formule du prix de l'expert, par type</h2>
 <div class="scroll" id="formules"></div>
 <p class="mut" style="margin:8px 0 0">80 % s'écrit 0,8. Bonus : 1 sans amélioration. QG : 1 hors de son rayon, 4,6 près d'un QG niveau 4. « ≈ » : supposé, aucun relevé.</p></section>
-<section id="s_suivi"><h2>Mines suivies une par une</h2><p class="mut">Facultatif, pour quelques mines importantes seulement. Elles sont déjà comprises dans le nombre ci-dessus.</p>
-<div class="scroll" id="n_tab"></div>
-<button id="n_ouvre" style="margin-top:12px">Ajouter une mine</button>
-<form class="champs" id="n_form" hidden style="margin-top:12px;align-items:end">
-<label>Type de mine<select id="n_t"></select></label>
-<label>Qualité (%)<input id="n_q" inputmode="decimal" required></label>
-<label>Bonus d'amélioration (0 si aucun)<input id="n_b" inputmode="decimal" value="0"></label>
-<label>Position par rapport à mon QG<select id="n_qg"></select></label>
-<label>État affiché maintenant (%)<input id="n_etat" inputmode="decimal" value="100"></label>
-<button class="main">Enregistrer</button></form><div id="n_msg" role="status"></div></section></div>
+</div>
 
 <div data-onglet="usines" hidden><h1>Mes usines</h1><p class="mut">Tout est enregistré automatiquement. Clique sur le titre d'une section pour la fermer ou l'ouvrir.</p>
 <section id="s_usines"><h2>Mes niveaux</h2><p class="mut">Laisse à 0 ce que tu n'as pas. Au clavier : <b>flèches</b> pour changer de case, <b>Entrée</b> pour la suivante, <b>+</b> et <b>−</b> pour modifier un niveau d'usine.</p>

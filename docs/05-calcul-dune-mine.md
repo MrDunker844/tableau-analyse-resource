@@ -84,5 +84,19 @@ Dans l'onglet **Mes mines**, la page cherche l'état auquel payer l'expert rappo
 
 - Elle part de ta production totale : production ÷ (nombre × production à 100 %).
 - Elle suppose que tes mines sont en moyenne à l'état donné par « Réparée tous les (jours) », soit 90 % pour 5 jours.
-- Elle suppose les mines **hors du rayon du QG**. Près du QG, l'expert coûte beaucoup moins cher : utilise « Calcul pour une mine ».
+- Elle suppose les mines **hors du rayon du QG**. Près du QG, l'expert coûte beaucoup moins cher : fais un groupe.
 - Une mine bien meilleure que la moyenne se répare un peu plus tôt, une mauvaise un peu plus tard.
+
+## Les groupes de mines
+
+Un groupe réunit des mines du même type, à la même position par rapport au QG, améliorées ou non. Sa **qualité moyenne** suffit pour savoir quand payer l'expert, si les qualités sont assez proches.
+
+| Groupe | Qualités | Gain perdu avec la moyenne |
+|---|---|---|
+| Argile | 70 à 80 % | 0,01 % |
+| Argile | 60 à 90 % | 0,1 % |
+| Argile | 40 à 100 % | 0,5 % |
+| Chalcopyrite | 40 à 100 % | 1,7 % |
+| Argile | 20 à 100 % | 2,4 % |
+
+D'où la règle : **30 points d'écart au maximum**. Calculé avec les prix du 22/12/2026. Le prix affiché est celui d'une mine moyenne : une mine moins bonne coûte plus cher, une meilleure moins cher.

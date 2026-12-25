@@ -41,20 +41,21 @@ ul.liste{margin:0;padding:0;list-style:none}.liste li{padding:10px 0;border-top:
 <section id="s_mines"><h2>Mes mines par type</h2><p class="mut">Indique le nombre et la production totale par heure, le reste est calculé. Sans la production, la page suppose des mines à 100 % de qualité.<br>Au clavier : <b>flèches</b> pour changer de case, <b>Entrée</b> pour la suivante.</p>
 <div class="scroll" id="fm"></div>
 <p style="margin:16px 0 4px"><b>Comment t'en servir :</b> regarde l'état de la mine dans le jeu. S'il est égal ou inférieur au chiffre du tableau, paie l'expert. Sinon, attends. En boss, c'est gratuit : répare à chaque passage.</p>
-<p class="mut" style="margin:0">Les conseils sont des moyennes pour le type, calculées comme si tes mines étaient hors du rayon du QG. Pour une mine précise ou près du QG, utilise « Calcul pour une mine » dans le Simulateur. Rendement : ta production comparée à des mines à 100 % sans bonus, usure comprise. Gain par jour : en vendant tout et en payant toujours l'expert ; tes passages en boss l'augmentent. « ≈ » : production estimée, ou prix de l'expert supposé.</p>
-<h3>Formule du prix de l'expert, par type</h3>
+<p class="mut" style="margin:0">Les conseils sont des moyennes pour le type, calculées comme si tes mines étaient hors du rayon du QG. Pour des mines près du QG ou améliorées, fais un groupe juste en dessous. Rendement : ta production comparée à des mines à 100 % sans bonus, usure comprise. Gain par jour : en vendant tout et en payant toujours l'expert ; tes passages en boss l'augmentent. « ≈ » : production estimée, ou prix de l'expert supposé.</p></section>
+<section id="s_groupes"><h2>Mes groupes de mines</h2><p class="mut">Facultatif. Des mines qui se ressemblent : même type, même position par rapport au QG, améliorées ou non, 30 points d'écart de qualité au maximum. Elles sont déjà comprises dans le total ci-dessus.</p>
+<div class="scroll" id="n_tab"></div><p id="n_trop" style="margin:12px 0 0"></p>
+<button id="n_ouvre" style="margin-top:12px">Ajouter un groupe</button>
+<form class="champs" id="n_form" hidden style="margin-top:12px;align-items:end">
+<label>Nombre de mines<input id="n_n" inputmode="numeric" required></label>
+<label>Type de mine<select id="n_t"></select></label>
+<label>Qualité moyenne (%)<input id="n_q" inputmode="decimal" required></label>
+<label>Bonus d'amélioration (0 si aucun)<input id="n_b" inputmode="decimal"></label>
+<label>Position par rapport à mon QG<select id="n_qg"></select></label>
+<div><button class="main">Enregistrer</button> <button type="button" id="n_ret">Supprimer</button></div></form><div id="n_msg" role="status"></div></section>
+<section id="s_formules"><h2>Formule du prix de l'expert, par type</h2>
 <div class="scroll" id="formules"></div>
 <p class="mut" style="margin:8px 0 0">80 % s'écrit 0,8. Bonus : 1 sans amélioration. QG : 1 hors de son rayon, 4,6 près d'un QG niveau 4. « ≈ » : supposé, aucun relevé.</p></section>
-<section id="s_suivi"><h2>Mines suivies une par une</h2><p class="mut">Facultatif, pour quelques mines importantes seulement. Elles sont déjà comprises dans le nombre ci-dessus.</p>
-<div class="scroll" id="n_tab"></div>
-<button id="n_ouvre" style="margin-top:12px">Ajouter une mine</button>
-<form class="champs" id="n_form" hidden style="margin-top:12px;align-items:end">
-<label>Type de mine<select id="n_t"></select></label>
-<label>Qualité (%)<input id="n_q" inputmode="decimal" required></label>
-<label>Bonus d'amélioration (0 si aucun)<input id="n_b" inputmode="decimal" value="0"></label>
-<label>Position par rapport à mon QG<select id="n_qg"></select></label>
-<label>État affiché maintenant (%)<input id="n_etat" inputmode="decimal" value="100"></label>
-<button class="main">Enregistrer</button></form><div id="n_msg" role="status"></div></section></div>
+</div>
 
 <div data-onglet="usines" hidden><h1>Mes usines</h1><p class="mut">Tout est enregistré automatiquement. Clique sur le titre d'une section pour la fermer ou l'ouvrir.</p>
 <section id="s_usines"><h2>Mes niveaux</h2><p class="mut">Laisse à 0 ce que tu n'as pas. Au clavier : <b>flèches</b> pour changer de case, <b>Entrée</b> pour la suivante, <b>+</b> et <b>−</b> pour modifier un niveau d'usine.</p>
@@ -170,10 +171,13 @@ function conseils(S,R){const par=(a,b)=>a.jours-b.jours,cible=(S.r&&S.r.cible)||
 function parGroupe(S){const us=1-.02*Math.min(19,Math.max(1,(S.r&&S.r.n)||5));
  return D.mines.map(m=>{const u=S.m[m.en]||{},n=u.n||0;if(!n)return{m,n};const est=u.p==null||u.p==='',rend=est?us:u.p/(n*m.max),O=optimal(S,{t:m.en,q:100*rend/us,b:0,qg:0,rep:'pay',n:5});
   return{m,n,est,rend,q:rend/us,etat:O.etat,prix:O.prix,kit:O.kit,gain:O.net/7*n,ok:O.net>0}})}
-// Mines suivies : {t type, q qualité, b bonus, qg, etat au moment d, d en millisecondes}. Garde seulement les lignes valables.
-const propreSuivi=a=>(Array.isArray(a)?a:[]).filter(x=>x&&IT[x.t]&&D.mines.some(m=>m.en===x.t)&&+x.q>0&&+x.d>0).map(x=>({t:x.t,q:Math.min(100,+x.q),b:Math.min(5.05,+x.b||0),qg:QG[+x.qg]?+x.qg:0,etat:Math.min(100,+x.etat||100),d:+x.d}));
-// État estimé maintenant (−4 % par jour), état où payer l'expert, et jours restants d'ici là (0 ou moins : maintenant)
-function suivre(S,x,t){const O=optimal(S,{...x,rep:'pay',n:5}),etat=Math.max(0,x.etat-4*Math.max(0,t-x.d)/864e5);return{x,etat,cible:O.etat,jours:(etat-O.etat)/4,prix:O.prix,kit:O.kit,gain:O.net/7,ok:O.net>0}}
+// Groupes de mines : {n nombre, t type, q qualité moyenne, b bonus, qg niveau du QG si elles sont dans son rayon}. Garde seulement les lignes valables.
+// Une ancienne « mine suivie » (champ suivi) devient un groupe de 1 mine.
+const propreGroupes=(g,suivi)=>[...(Array.isArray(g)?g:[]),...(Array.isArray(suivi)?suivi:[]).map(x=>({...x,n:1}))].filter(x=>x&&D.mines.some(m=>m.en===x.t)&&+x.q>0&&+x.n>=1).map(x=>({n:Math.floor(+x.n),t:x.t,q:Math.min(100,+x.q),b:Math.min(5.05,Math.max(0,+x.b||0)),qg:QG[+x.qg]?+x.qg:0}));
+// Conseil pour un groupe. prix : par mine ; gain : par jour, pour tout le groupe
+function groupe(S,g){const O=optimal(S,{t:g.t,q:g.q,b:g.b,qg:g.qg,rep:'pay',n:5});return{g,etat:O.etat,prix:O.prix,kit:O.kit,gain:O.net/7*g.n,ok:O.net>0}}
+// Types où les groupes contiennent plus de mines que le total saisi
+const groupesEnTrop=S=>D.mines.map(m=>({m,g:S.groupes.reduce((a,x)=>a+(x.t===m.en?x.n:0),0),n:(S.m[m.en]||{}).n||0})).filter(x=>x.g>x.n);
 // Nombre de jours entre deux dates AAAA-MM-JJ
 const ecartJours=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 //FIN
@@ -181,7 +185,7 @@ const $=i=>document.getElementById(i),KEY='resources-compte-v1',H=new Date();
 const jour=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),frd=s=>s.split('-').reverse().join('/');
 const RD={t:'Clay',aff:null,qg:0,rep:'pied',n:5,tu:0,cible:365,v:2},regl=r=>({...RD,...r,...(r&&r.v!==2&&(r.cible??30)===30?{cible:365}:{}),v:2}),DUR=n=>n===365?'1 an':N(n)+' jour'+(n>1?'s':'');const CD={t:'Clay',q:null,b:0,qg:0,rep:'pay',n:5},CP={q:80,b:0,qg:0,rep:'pay'};let S={r:null,c:null,p:null,t:{},ferme:{},f:{},m:{},plv:null,tax:0,prix:D.prix,dprix:D.date,h:[]};
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x){S={...S,...x};if(D.date>S.dprix){S.prix=D.prix;S.dprix=D.date}}}catch(e){}
-S.r=regl(S.r);S.c={...CD,...S.c};S.p={...CP,...S.p};S.t={...S.t};S.ferme={...S.ferme};S.suivi=propreSuivi(S.suivi);if(!S.txok){S.tax=S.tax||15;S.txok=1}
+S.r=regl(S.r);S.c={...CD,...S.c};S.p={...CP,...S.p};S.t={...S.t};S.ferme={...S.ferme};S.groupes=propreGroupes(S.groupes,S.suivi);delete S.suivi;if(!S.txok){S.tax=S.tax||15;S.txok=1}
 const fr=IT_=>IT[IT_].fr,N=x=>Math.round(x).toLocaleString('fr-FR'),P1=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1});
 const C=x=>{const a=Math.abs(x);for(const[u,l]of[[1e12,' T'],[1e9,' Md'],[1e6,' M'],[1e4,' k']])if(a>=u)return P1(x/(u===1e4?1e3:u))+l;return N(x)};
 const J=x=>x<1?'moins d’un jour':P1(x)+' jours';
@@ -244,17 +248,22 @@ function renduGroupes(){parGroupe(S).forEach((g,i)=>{const p=(k,h)=>$('g_'+k+i).
  if(!g.n){for(const k of ['rend','etat','prix','gain'])p(k,'<span class="mut">–</span>');return}
  p('rend',(g.est?'≈ ':'')+N(100*g.rend)+' %');p('etat',g.ok?`<b>${s}${g.etat} %</b>`:'<span class="tag ko">Jamais</span>');p('prix',g.ok?s+C(g.prix)+(g.kit?' (kit)':''):'–');p('gain',g.ok?s+C(g.gain):'–')})}
 $('formules').innerHTML=`<table class="gauche"><thead><tr><th>Type</th><th>Prix de l'expert</th></tr></thead><tbody>${D.mines.map(m=>`<tr><td>${IT[m.en].fr}</td><td>${N(PA)} + <b>${CMES[m.en]?'':'≈ '}${N(coefP(m))}</b> ÷ (qualité × bonus × état × QG²)</td></tr>`).join('')}</tbody></table>`;
-const nomMine=x=>`${IT[x.t].fr} ${P1(x.q)} %`;
-function renduSuivi(){const L=S.suivi.map((x,i)=>({...suivre(S,x,Date.now()),i})).sort((a,b)=>a.jours-b.jours);
- $('n_tab').innerHTML=!L.length?'<p style="margin:0">Aucune mine suivie.</p>':`<table><thead><tr><th>Mine</th><th>État estimé</th><th>Payer l'expert<br>à partir de</th><th>À payer dans</th><th>Prix de l'expert<br>à cet état</th><th>Gain par jour</th><th></th></tr></thead><tbody>${L.map(r=>{const s=CMES[r.x.t]?'':'≈ ',j=r.jours;
- return`<tr><td>${nomMine(r.x)}<br><small class="mut">${r.x.b>1?'bonus '+r.x.b.toLocaleString('fr-FR'):'sans bonus'}${r.x.qg?', près du QG':''}</small></td><td>${r.etat<=20?'<span class="tag ko">20 % ou moins</span>':N(r.etat)+' %'}</td><td>${r.ok?`<b>${s}${r.cible} %</b>`:'<span class="tag ko">Jamais</span>'}</td><td>${!r.ok?'–':j<=0?'<span class="tag ko">Maintenant</span>':j<1?N(Math.ceil(j*24))+' h':P1(j)+' jour'+(j>=2?'s':'')}</td><td>${r.ok?s+C(r.prix)+(r.kit?' (kit)':''):'–'}</td><td>${r.ok?s+C(r.gain):'–'}</td><td><button data-rep="${r.i}" aria-label="${nomMine(r.x)} : réparée">Réparée</button> <button data-ret="${r.i}" aria-label="${nomMine(r.x)} : retirer">Retirer</button></td></tr>`}).join('')}</tbody></table>`}
+function renduGroupesMines(){$('n_tab').innerHTML=!S.groupes.length?'<p style="margin:0">Aucun groupe.</p>':`<table><thead><tr><th>Groupe</th><th>Qualité<br>moyenne</th><th>Bonus</th><th>Près<br>du QG</th><th>Payer l'expert<br>à partir de</th><th>Prix de l'expert<br>par mine</th><th>Gain par jour<br>du groupe</th><th></th></tr></thead><tbody>${S.groupes.map((g,i)=>{const r=groupe(S,g),s=CMES[g.t]?'':'≈ ',nom=N(g.n)+' × '+IT[g.t].fr;
+ return`<tr><td>${nom}</td><td>${P1(g.q)} %</td><td>${g.b>1?g.b.toLocaleString('fr-FR'):'–'}</td><td>${g.qg?'Oui, niveau '+g.qg:'Non'}</td><td>${r.ok?`<b>${s}${r.etat} %</b>`:'<span class="tag ko">Jamais</span>'}</td><td>${r.ok?s+C(r.prix)+(r.kit?' (kit)':''):'–'}</td><td>${r.ok?s+C(r.gain):'–'}</td><td><button data-mod="${i}" aria-label="Modifier ${nom}">Modifier</button></td></tr>`}).join('')}</tbody></table>`;
+ $('n_trop').innerHTML=groupesEnTrop(S).map(x=>`<span class="tag ko">${IT[x.m.en].fr} : ${N(x.g)} mine${x.g>1?'s':''} dans les groupes, mais ${N(x.n)} dans le total.</span>`).join(' ')}
 $('n_t').innerHTML=$('r_t').innerHTML;$('n_qg').innerHTML=$('r_qg').innerHTML;
-$('n_ouvre').onclick=()=>{$('n_form').hidden=!$('n_form').hidden;$('n_msg').textContent='';if(!$('n_form').hidden)$('n_t').focus()};
-$('n_form').onsubmit=e=>{e.preventDefault();const q=val($('n_q').value,100),etat=val($('n_etat').value,100);if(!q||!etat){$('n_msg').textContent='Indique une qualité et un état plus grands que 0.';return}
- S.suivi.push({t:$('n_t').value,q,b:val($('n_b').value,5.05)||0,qg:+$('n_qg').value,etat,d:Date.now()});$('n_q').value='';$('n_form').hidden=true;$('n_msg').textContent='';rendu()};
-$('n_tab').onclick=e=>{const b=e.target.dataset;if(b.rep)S.suivi[b.rep]={...S.suivi[b.rep],etat:100,d:Date.now()};else if(b.ret){if(!confirm(`Ne plus suivre ${nomMine(S.suivi[b.ret])} ?`))return;S.suivi.splice(b.ret,1)}else return;rendu()};
+// Formulaire : modif = numéro du groupe à modifier, null pour un nouveau
+let modif=null;
+function ouvreGroupe(i){modif=i;const g=i===null?{n:'',t:'Clay',q:'',b:0,qg:0}:S.groupes[i];for(const k of ['n','t','q','b','qg'])$('n_'+k).value=typeof g[k]==='number'?String(g[k]).replace('.',','):g[k];$('n_ret').hidden=i===null;$('n_msg').textContent='';$('n_form').hidden=false;$('n_n').focus()}
+function fermeGroupe(){modif=null;$('n_form').hidden=true;$('n_msg').textContent=''}
+$('n_ouvre').onclick=()=>$('n_form').hidden||modif!==null?ouvreGroupe(null):fermeGroupe();
+$('n_tab').onclick=e=>{const i=e.target.dataset.mod;if(i)ouvreGroupe(+i)};
+$('n_ret').onclick=()=>{S.groupes.splice(modif,1);fermeGroupe();rendu()};
+$('n_form').onsubmit=e=>{e.preventDefault();const g=propreGroupes([{n:val($('n_n').value,9999),t:$('n_t').value,q:val($('n_q').value,100),b:val($('n_b').value,5.05)||0,qg:$('n_qg').value}])[0];
+ if(!g){$('n_msg').textContent='Indique un nombre de mines et une qualité plus grands que 0.';return}
+ if(modif===null)S.groupes.push(g);else S.groupes[modif]=g;fermeGroupe();rendu()};
 function rendu(){const r=renduTout();tris();plis();return r}
-function renduTout(){renduMine();renduUne();renduTypes();renduGroupes();renduSuivi();
+function renduTout(){renduMine();renduUne();renduTypes();renduGroupes();renduGroupesMines();
  document.querySelectorAll('.date').forEach(e=>e.textContent='Prix du '+frd(S.dprix));const R=calc(S),vide=!R.nb&&!R.F.some(f=>f.niv);
  if(vide){$('accueil_c').innerHTML='<section><h2>Pour commencer</h2><p>Indique le nombre de tes mines dans <a href="#mines">Mes mines</a> et le niveau de tes usines dans <a href="#usines">Mes usines</a>. Les conseils apparaissent ici aussitôt.</p><p style="margin:0">Tu as déjà une sauvegarde ? Va dans <a href="#suivi">Prix et suivi</a>, puis « Restaurer une copie ».</p></section>';$('usines_c').innerHTML=$('suivi_c').innerHTML='';garde();return R}
  const d=jour(H);S.h=S.h.filter(x=>x.d!==d);S.h.push({d,g:R.gain,m:R.nb,u:R.F.reduce((a,f)=>a+f.niv,0)});S.h.sort((a,b)=>a.d<b.d?-1:1);garde();
@@ -267,7 +276,6 @@ function ligneAchat(a){const f=a.usine,m=a.mine,nom=f?`${f.fr} : ${f.niv?'monter
  return`<div class="act"><div><b>${nom}</b><p class="mut">Coûte ${C(a.cout)}, remboursée en ${J(a.jours)}${m?m.une===m.max*etatMoyen()?', à 100 % de qualité et sans compter les réparations':', sans compter les réparations':''}.</p></div><div class="plus">+${C(a.gain*24)} par jour</div></div>`}
 function renduAccueil(R){const c=conseils(S,R),m=c.manque,age=ecartJours(S.dprix,jour(new Date())),V=[];
  if(m)V.push(`<b>${m.fr}</b> : il en manque ${N(-m.s)} par heure, soit ${C(m.perte*24)} d'achats par jour.${m.aj?` ${N(m.aj)} mine${m.aj>1?'s':''} de plus couvrirai${m.aj>1?'en':''}t le besoin.`:''}`);
- S.suivi.map(x=>suivre(S,x,Date.now())).filter(r=>r.ok&&r.jours<=0).forEach(r=>V.push(`<b>${nomMine(r.x)}</b> : état estimé ${N(r.etat)} %, tu peux payer l'expert. <a href="#mines">Voir</a>`));
  c.arret.forEach(f=>V.push(`<b>${f.fr}</b> : elle perd ${C(-f.marge*24)} par jour aux prix actuels. Arrête-la.`));
  if(c.vendre)V.push(`<b>${c.vendre.fr}</b> : bon moment pour vendre, prix ${P1(c.vendre.ec)} % au-dessus de la moyenne du mois.`);
  if(age>=2)V.push(`<b>Prix du marché</b> : ils ont ${N(age)} jours. <a href="#suivi">Mets-les à jour</a> avant un gros achat.`);
@@ -284,20 +292,21 @@ function voisine(t,k){const T=cases(t),i=T.indexOf(t);if(k==='Enter')return T[i+
  if(k==='ArrowUp'||k==='ArrowDown'){const s=k==='ArrowDown'?1:-1,B=A.filter(a=>(a.y-o.y)*s>8);if(!B.length)return;
   const y=pres(B,a=>Math.abs(a.y-o.y)).y;return pres(B.filter(a=>Math.abs(a.y-y)<8),a=>Math.abs(a.x-o.x)).e}
  const s=k==='ArrowRight'?1:-1,B=A.filter(a=>Math.abs(a.y-o.y)<8&&(a.x-o.x)*s>0);return B.length?pres(B,a=>Math.abs(a.x-o.x)).e:T[i+s]}
-for(const z of ['s_mines','s_usines','rent','une','types'])$(z).addEventListener('keydown',e=>{const t=e.target;if(t.tagName!=='INPUT'||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey&&e.key!=='+')return;
+for(const z of ['s_mines','s_groupes','s_usines','rent','une','types'])$(z).addEventListener('keydown',e=>{const t=e.target;if(t.tagName!=='INPUT'||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey&&e.key!=='+')return;
  if(t.dataset.u&&(e.key==='+'||e.key==='-')){e.preventDefault();t.parentNode.querySelector(`button[data-d="${e.key==='+'?1:-1}"]`).click();t.select();return}
+ if(e.key==='Enter'&&t.form)return; // Entrée enregistre le groupe
  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter'].includes(e.key))return;
  // gauche/droite : laisser corriger un chiffre tant que le curseur est au milieu
  const a=t.selectionStart,b=t.selectionEnd,L=t.value.length,tout=a===0&&b===L;
  if(!tout&&(e.key==='ArrowLeft'&&(a>0||a!==b)||e.key==='ArrowRight'&&(b<L||a!==b)))return;
  e.preventDefault();const n=voisine(t,e.key);if(n){n.focus();n.select();n.scrollIntoView({block:'nearest'})}});
-for(const z of ['s_mines','s_usines','rent','une','types'])$(z).addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()});
+for(const z of ['s_mines','s_groupes','s_usines','rent','une','types'])$(z).addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()});
 function coller(t){if(!t.value.trim())return;const r=lirePrix(t.value),man=D.items.filter(x=>!r[x.en]);t.value='';
  if(man.length>5){$('msg').innerHTML='<span class="tag ko">Prix non reconnus, rien n’a changé. Copie bien toute la page avec Ctrl+A.</span>';return}
  S.prix={...S.prix,...r};S.dprix=jour(new Date());rendu();$('msg').innerHTML='<span class="tag ok">Prix mis à jour.</span>'+(man.length?' Ancien prix gardé pour : '+man.map(x=>x.fr).join(', ')+'.':'')}
 $('sauve').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='resources-sauvegarde-'+jour(new Date())+'.json';a.click()};
 $('rest').onclick=()=>$('fich').click();
-$('fich').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.f||!x.m||!x.prix||!Array.isArray(x.h))throw 0;S={...S,suivi:[],...x};S.r=regl(S.r);S.c={...CD,...S.c};S.p={...CP,...S.p};S.t={...S.t};S.ferme={...S.ferme};S.suivi=propreSuivi(S.suivi);if(!S.txok){S.tax=S.tax||15;S.txok=1}formulaire();rendu()}catch(_){alert('Ce fichier n’est pas une sauvegarde valide. Rien n’a changé.')}e.target.value=''};
+$('fich').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.f||!x.m||!x.prix||!Array.isArray(x.h))throw 0;S={...S,groupes:[],...x};S.r=regl(S.r);S.c={...CD,...S.c};S.p={...CP,...S.p};S.t={...S.t};S.ferme={...S.ferme};S.groupes=propreGroupes(S.groupes,S.suivi);delete S.suivi;if(!S.txok){S.tax=S.tax||15;S.txok=1}fermeGroupe();formulaire();rendu()}catch(_){alert('Ce fichier n’est pas une sauvegarde valide. Rien n’a changé.')}e.target.value=''};
 // Onglets : l'adresse finit par #mines, #usines… ; sans rien, c'est l'accueil
 function onglet(){const h=location.hash.slice(1),o=[...document.querySelectorAll('[data-onglet]')].some(x=>x.dataset.onglet===h)?h:'accueil';
  document.querySelectorAll('[data-onglet]').forEach(x=>x.hidden=x.dataset.onglet!==o);

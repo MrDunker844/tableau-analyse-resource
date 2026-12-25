@@ -1,5 +1,5 @@
 function rendu(){const r=renduTout();tris();plis();return r}
-function renduTout(){renduMine();renduUne();renduTypes();renduGroupes();renduSuivi();
+function renduTout(){renduMine();renduUne();renduTypes();renduGroupes();renduGroupesMines();
  document.querySelectorAll('.date').forEach(e=>e.textContent='Prix du '+frd(S.dprix));const R=calc(S),vide=!R.nb&&!R.F.some(f=>f.niv);
  if(vide){$('accueil_c').innerHTML='<section><h2>Pour commencer</h2><p>Indique le nombre de tes mines dans <a href="#mines">Mes mines</a> et le niveau de tes usines dans <a href="#usines">Mes usines</a>. Les conseils apparaissent ici aussitôt.</p><p style="margin:0">Tu as déjà une sauvegarde ? Va dans <a href="#suivi">Prix et suivi</a>, puis « Restaurer une copie ».</p></section>';$('usines_c').innerHTML=$('suivi_c').innerHTML='';garde();return R}
  const d=jour(H);S.h=S.h.filter(x=>x.d!==d);S.h.push({d,g:R.gain,m:R.nb,u:R.F.reduce((a,f)=>a+f.niv,0)});S.h.sort((a,b)=>a.d<b.d?-1:1);garde();
@@ -12,7 +12,6 @@ function ligneAchat(a){const f=a.usine,m=a.mine,nom=f?`${f.fr} : ${f.niv?'monter
  return`<div class="act"><div><b>${nom}</b><p class="mut">Coûte ${C(a.cout)}, remboursée en ${J(a.jours)}${m?m.une===m.max*etatMoyen()?', à 100 % de qualité et sans compter les réparations':', sans compter les réparations':''}.</p></div><div class="plus">+${C(a.gain*24)} par jour</div></div>`}
 function renduAccueil(R){const c=conseils(S,R),m=c.manque,age=ecartJours(S.dprix,jour(new Date())),V=[];
  if(m)V.push(`<b>${m.fr}</b> : il en manque ${N(-m.s)} par heure, soit ${C(m.perte*24)} d'achats par jour.${m.aj?` ${N(m.aj)} mine${m.aj>1?'s':''} de plus couvrirai${m.aj>1?'en':''}t le besoin.`:''}`);
- S.suivi.map(x=>suivre(S,x,Date.now())).filter(r=>r.ok&&r.jours<=0).forEach(r=>V.push(`<b>${nomMine(r.x)}</b> : état estimé ${N(r.etat)} %, tu peux payer l'expert. <a href="#mines">Voir</a>`));
  c.arret.forEach(f=>V.push(`<b>${f.fr}</b> : elle perd ${C(-f.marge*24)} par jour aux prix actuels. Arrête-la.`));
  if(c.vendre)V.push(`<b>${c.vendre.fr}</b> : bon moment pour vendre, prix ${P1(c.vendre.ec)} % au-dessus de la moyenne du mois.`);
  if(age>=2)V.push(`<b>Prix du marché</b> : ils ont ${N(age)} jours. <a href="#suivi">Mets-les à jour</a> avant un gros achat.`);

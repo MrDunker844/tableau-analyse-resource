@@ -7,11 +7,12 @@ function voisine(t,k){const T=cases(t),i=T.indexOf(t);if(k==='Enter')return T[i+
  if(k==='ArrowUp'||k==='ArrowDown'){const s=k==='ArrowDown'?1:-1,B=A.filter(a=>(a.y-o.y)*s>8);if(!B.length)return;
   const y=pres(B,a=>Math.abs(a.y-o.y)).y;return pres(B.filter(a=>Math.abs(a.y-y)<8),a=>Math.abs(a.x-o.x)).e}
  const s=k==='ArrowRight'?1:-1,B=A.filter(a=>Math.abs(a.y-o.y)<8&&(a.x-o.x)*s>0);return B.length?pres(B,a=>Math.abs(a.x-o.x)).e:T[i+s]}
-for(const z of ['s_mines','s_usines','rent','une','types'])$(z).addEventListener('keydown',e=>{const t=e.target;if(t.tagName!=='INPUT'||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey&&e.key!=='+')return;
+for(const z of ['s_mines','s_groupes','s_usines','rent','une','types'])$(z).addEventListener('keydown',e=>{const t=e.target;if(t.tagName!=='INPUT'||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey&&e.key!=='+')return;
  if(t.dataset.u&&(e.key==='+'||e.key==='-')){e.preventDefault();t.parentNode.querySelector(`button[data-d="${e.key==='+'?1:-1}"]`).click();t.select();return}
+ if(e.key==='Enter'&&t.form)return; // Entrée enregistre le groupe
  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter'].includes(e.key))return;
  // gauche/droite : laisser corriger un chiffre tant que le curseur est au milieu
  const a=t.selectionStart,b=t.selectionEnd,L=t.value.length,tout=a===0&&b===L;
  if(!tout&&(e.key==='ArrowLeft'&&(a>0||a!==b)||e.key==='ArrowRight'&&(b<L||a!==b)))return;
  e.preventDefault();const n=voisine(t,e.key);if(n){n.focus();n.select();n.scrollIntoView({block:'nearest'})}});
-for(const z of ['s_mines','s_usines','rent','une','types'])$(z).addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()});
+for(const z of ['s_mines','s_groupes','s_usines','rent','une','types'])$(z).addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()});
