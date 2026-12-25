@@ -41,6 +41,18 @@
  */
 
 /**
+ * @typedef {Object} RelevePrix Un prix d'expert collé dans « Coller mes mines »
+ * @property {string} i Numéro interne unique
+ * @property {string} d Date AAAA-MM-JJ, vide si inconnue
+ * @property {string} t Type (nom anglais)
+ * @property {number} q Qualité en %
+ * @property {number} b Bonus, 1 si aucun
+ * @property {number} e État en %
+ * @property {number} h Niveau du QG si elle est dans son rayon, sinon 0
+ * @property {number} p Prix relevé
+ */
+
+/**
  * @typedef {Object} Releve Un jour de « Ma progression »
  * @property {string} d Date AAAA-MM-JJ
  * @property {number} g Gain par heure
@@ -56,6 +68,8 @@
  * @property {{d:string,p:Object<string,number>}[]} hprix Historique des prix : date, prix de chaque ressource
  * @property {string} res Ressource choisie pour la courbe des prix
  * @property {Groupe[]} groupes Groupes de mines
+ * @property {RelevePrix[]} releves Base des prix collés : on ajoute, on ne remplace jamais
+ * @property {number} nqg Niveau de mon QG, 4 au départ
  * @property {number|null} plv Niveau de joueur
  * @property {number} tax Taxe de transport sur les achats, en %
  * @property {Object<string, Prix>} prix Prix du marché

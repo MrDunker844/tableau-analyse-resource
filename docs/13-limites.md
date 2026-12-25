@@ -6,8 +6,6 @@
 
 | Question | Ce qui est supposé en attendant |
 |---|---|
-| Le pétrole à 69 % existe-t-il encore, et est-il près du QG ? | Il existe, hors QG |
-| Les deux calcaires à 72 % sont-ils deux mines ? | Oui |
 | Ton vrai rythme de réparation | Tous les 5 jours |
 
 ## Pas compté
@@ -18,10 +16,11 @@
 
 ## Moins sûr
 
-- **Payment de 8 types de mines** : supposé, erreur typique d'un facteur 2,5 sur C.
-- **Pétrole** : un seul relevé.
+- **Payment de 2 types de mines** (quartz, diamants) : supposé, erreur typique d'un facteur 3,4 sur C, et jusqu'à 10 constaté.
+- **Or** : un seul relevé.
 - **Payment près du QG** : vérifié au niveau 4 seulement. Pour le fer, le prix hors QG est déduit.
 - **Usure et bonus du QG** : viennent de guides de joueurs, sans confirmation officielle trouvée.
+- **Liste copiée du jeu** : qualité tirée du gain par heure, vérifiée sur 8 argiles hors QG seulement.
 - **Améliorations** : 13,5 Md, prix du 22/12/2026, fixe dans la page.
 
 ## Les prix bougent

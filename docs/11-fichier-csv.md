@@ -2,7 +2,9 @@
 
 # Le fichier `mes-mines.csv`
 
-**43 mines**, une par ligne. Séparateur : point-virgule. Décimales : virgule.
+**107 relevés**, un par ligne : la base de connaissances qui sert à vérifier [la formule](06-prix-du-payment.md). Chaque relevé est unique. Un nouveau relevé **s'ajoute** à la fin, il ne remplace jamais un ancien, même pour la même mine.
+
+Séparateur : point-virgule. Décimales : virgule.
 
 | Colonne | Contenu |
 |---|---|
@@ -11,9 +13,9 @@
 | distance (m) | Distance relevée, si connue |
 | qualité (%) | Qualité |
 | bonus | Bonus d'amélioration, 0 si aucun |
-| date | Date relevée, si connue |
-| état (%) | État au dernier relevé |
-| près du QG | oui, non, ou vide si inconnu |
+| date | Date du relevé, si connue |
+| état (%) | État au moment du relevé |
+| près du QG | oui ou non |
 | prix payment relevé | Prix affiché par le jeu |
 | prix payment prévu au même état | Prix donné par la formule |
 | écart (%) | Différence entre les deux |
@@ -25,8 +27,6 @@
 | gain par jour à ce rythme | Gain par jour en payant à ce moment-là |
 | amélioration max remboursée en (jours) | Délai pour rembourser 13,5 Md |
 | verdict | garder, améliorer, garder en boss seulement ou démolir |
-| relevés | Nombre de fois où la mine a été relevée |
-| remarque | Ce qui est supposé |
 
 ## Verdicts
 
@@ -41,6 +41,5 @@
 
 - Prix du 22/12/2026, une réparation tous les 5 jours.
 - Près du QG : QG niveau 4, bonus ×4,6.
-- Les mines relevées deux fois sont fusionnées, avec leur dernier état et leur dernier prix.
 
 Le fichier est une photo : il ne se met pas à jour tout seul.

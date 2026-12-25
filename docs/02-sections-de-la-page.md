@@ -12,6 +12,7 @@ La page a cinq onglets, dans le menu à gauche (en haut sur un petit écran).
 | Accueil | Mon gain par jour | La courbe de ton gain, un point par jour où tu ouvres la page |
 | Mes mines | Mes mines par type | Ta saisie, et à partir de quel état payer l'expert. Voir [05](05-calcul-dune-mine.md) |
 | Mes mines | Mes groupes de mines | Facultatif : quand payer l'expert pour des mines qui se ressemblent, par exemple 8 fer près du QG |
+| Mes mines | Coller mes mines | Compare une liste de prix à la formule, l'ajoute à ta base et peut créer les groupes |
 | Mes mines | Formule du prix de l'expert, par type | La formule de chaque type. Voir [06](06-prix-du-payment.md) |
 | Mes usines | Mes niveaux | Ta saisie : niveau de joueur, taxe, usines |
 | Mes usines | Ce que rapportent mes usines | La marge et le délai de remboursement. Voir [08](08-usines.md) |
@@ -27,6 +28,28 @@ La page a cinq onglets, dans le menu à gauche (en haut sur un petit écran).
 | Prix et suivi | Sauvegarde | Copier ou restaurer tes données. Voir [04](04-sauvegarde.md) |
 
 Tant que tu n'as indiqué ni usine ni mine, l'accueil affiche « Pour commencer ». L'objectif de remboursement se règle dans « Faut-il construire cette mine ? ».
+
+## Coller mes mines
+
+Une mine par ligne : **type, qualité, bonus, état, près du QG (0 ou 1), prix de l'expert**. Des espaces ou des tabulations séparent les colonnes. Une faute de frappe dans le nom est acceptée.
+
+- **Chaque relevé s'ajoute**, même identique à un autre. Seul « Annuler ce collage » en retire.
+- Un écart de plus de 1 % est signalé : c'est peut-être une faute de frappe.
+- Une ligne non comprise reste dans la case, pour la corriger.
+- « Créer mes groupes » **ajoute** des groupes. Ne le fais qu'une fois par mine, sinon elle est comptée deux fois.
+- La formule ne se règle pas toute seule : elle change seulement dans une nouvelle version de la page.
+
+### Liste copiée depuis le jeu
+
+Tu peux coller le texte copié depuis le téléphone (« Mine d'argile… 96% … €/h »). La page calcule alors la qualité, le prix de l'expert, et dit de payer ou d'attendre.
+
+> Qualité = gain par heure ÷ (production à 100 % × bonus × bonus du QG × état × prix du marché)
+
+- **Mets d'abord les prix à jour** : un prix faux de 2 % fausse la qualité de 2 %.
+- Colle à part les mines près du QG et les autres : la liste ne dit pas où elles sont.
+- Une mine qui gagne plus que le maximum sans bonus est comptée **améliorée au maximum**. Une amélioration partielle est donc mal reconnue.
+- Vérifié sur 8 argiles hors QG seulement, le 25/12/2026.
+- Cette liste ne contient pas le prix de l'expert : elle ne sert pas à vérifier la formule du payment.
 
 ## Fermer une section
 

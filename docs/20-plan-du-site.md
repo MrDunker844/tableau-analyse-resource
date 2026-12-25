@@ -31,6 +31,8 @@ La clé `resources-compte-v1` et les données actuelles restent. On ajoute seule
 
 | Champ | Contenu |
 |---|---|
+| `releves` | Prix d'expert collés : on ajoute, on ne remplace jamais |
+| `nqg` | Niveau de mon QG, 4 au départ |
 | `groupes` | Groupes de mines : nombre, type, qualité moyenne, bonus, niveau du QG si elles sont dans son rayon |
 | `hprix` | Historique des prix, un relevé par mise à jour |
 

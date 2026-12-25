@@ -12,8 +12,8 @@
 |---|---|
 | `page/` | La source de la page, en plusieurs fichiers |
 | `donnees.json` | Ressources, mines, usines, prix |
-| `releves.txt` | Prix de payment relevés |
-| `mines.txt` | Tes mines, pour le CSV |
+| `releves.txt` | Base de tous les prix de payment relevés, source du CSV |
+| `listes-jeu.txt` | Listes copiées depuis le jeu, sans prix d'expert |
 | `construire.js` | Fabrique `resource.html` |
 | `csv.js` | Fabrique `mes-mines.csv` |
 | `controler.js` | Lance tous les contrôles |
@@ -36,6 +36,7 @@
 | `simulateur.js` | « Faut-il construire ? », calcul pour une mine, gain par type |
 | `budget.js` | « J'ai un budget, j'achète quoi ? » |
 | `mines.js` | Onglet « Mes mines » |
+| `releves.js` | « Coller mes mines » |
 | `courbes.js` | Courbes du gain et des prix |
 | `tableaux.js` | Tri des tableaux, sections refermables |
 | `bilan.js` | Accueil, usines, besoins, progression |
@@ -58,6 +59,9 @@
 | `plis()` | Sections refermables |
 | `rentab(S,o)` | Pourcentages minimum |
 | `calc(S)` | Usines, besoins, gain total |
+| `lireReleves(texte,nqg)` | Lit une liste de mines collée |
+| `lireListeJeu(texte,h,prix)` | Lit une liste copiée du jeu, calcule la qualité |
+| `groupesDe(L)` | Groupes proposés pour une liste |
 | `parGroupe(S)` | Conseil de réparation par type de mine |
 | `acheter(S,montant,q)` | Achats conseillés pour un budget |
 | `groupe(S,g)` | Conseil de réparation pour un groupe de mines |
@@ -74,7 +78,7 @@
 | `QG` | Bonus du QG, niveaux 0 à 10 |
 | `TU` | Prix de l'amélioration maximum |
 
-Exemple : pour ajouter le charbon, ajoute `Coal:[C,1]` dans `CMES`, avec C = (prix − 1 538 813) × qualité × bonus × état × bonus du QG².
+Exemple : pour ajouter le charbon, ajoute `Coal:[C,1]` dans `CMES`, avec C = (prix − 1 539 254) × qualité × bonus × état × bonus du QG².
 
 ## Données enregistrées
 
@@ -82,4 +86,4 @@ Clé `resources-compte-v1` du `localStorage`, en JSON : `f` usines, `m` mines, `
 
 ## Contrôles
 
-`node outils/controler.js`, dernier passage le 25/12/2026 : **1288 contrôles, 0 écart**. Ils comparent les marges des 24 usines à Miners' Toolkit, les payments à tes relevés, l'usure à une simulation par pas de 6 h, et plusieurs cas faits à la main. Ils vérifient aussi que la page se lit sans erreur de code, et que la page, le CSV et la formule écrite dans la documentation sont à jour.
+`node outils/controler.js`, dernier passage le 25/12/2026 : **1619 contrôles, 0 écart**. Ils comparent les marges des 24 usines à Miners' Toolkit, les payments à tes relevés, l'usure à une simulation par pas de 6 h, et plusieurs cas faits à la main. Ils vérifient aussi que la page se lit sans erreur de code, et que la page, le CSV et la formule écrite dans la documentation sont à jour.

@@ -17,11 +17,11 @@ Outil personnel pour le jeu mobile GPS **Resources**. Le produit est **une seule
 | Chemin | Rôle |
 |---|---|
 | `resource.html` | Page livrée. **Fabriquée : ne pas modifier à la main** |
-| `mes-mines.csv` | Bilan des mines. **Fabriqué : ne pas modifier à la main** |
+| `mes-mines.csv` | Tous les relevés, un par ligne. **Fabriqué : ne pas modifier à la main** |
 | `outils/page/` | **Source de la page**, en plusieurs fichiers. `page.html` les assemble dans l'ordre. Détail : `docs/14-technique.md` |
 | `outils/donnees.json` | Ressources, mines, usines, prix du marché |
-| `outils/releves.txt` | Prix de payment relevés dans le jeu |
-| `outils/mines.txt` | Mines de l'utilisateur, source du CSV |
+| `outils/releves.txt` | **Base de connaissances** : tous les prix de payment relevés, source du CSV. On ajoute, on ne modifie ni ne supprime jamais |
+| `outils/listes-jeu.txt` | Listes copiées depuis le jeu (gain par heure, sans prix d'expert). On ajoute, on ne modifie ni ne supprime jamais |
 | `outils/reference.json`, `outils/prix-copie.txt` | Valeurs figées pour les contrôles. Ne pas actualiser |
 | `docs/` | Documentation en français, écrite à la main. Sommaire : `docs/README.md` |
 | `SPEC.md`, `tableau-resource.xlsx` | **Première version abandonnée. Ne pas suivre.** Ne pas supprimer sans accord |
@@ -32,7 +32,7 @@ Node suffit, rien à installer.
 
 ```bash
 node outils/construire.js   # page/ + donnees.json -> resource.html
-node outils/csv.js          # mines.txt -> mes-mines.csv
+node outils/csv.js          # releves.txt -> mes-mines.csv
 node outils/controler.js    # tous les contrôles ; code de sortie 1 si écart
 node outils/ajuster.js      # recalcule la formule du payment, n'écrit rien
 node outils/prix.js FICHIER AAAA-MM-JJ   # prix du marché copiés -> donnees.json
@@ -59,10 +59,9 @@ Ne pas changer la clé `resources-compte-v1` ni le format enregistré sans repre
 ## Ajouter des relevés de payment
 
 1. Tester d'abord la formule actuelle sur les nouveaux prix, **sans réajuster**.
-2. Les ajouter à `outils/releves.txt`, puis lancer `ajuster.js`.
+2. Les ajouter **tous** à la fin de `outils/releves.txt`, avec la date. Dans les listes de l'utilisateur, « 1 » dans la colonne QG veut dire « près du QG » : noter 4, son niveau actuel. **Chaque relevé est unique** : ne jamais fusionner, remplacer ni écarter un doublon (demande de l'utilisateur). Puis lancer `ajuster.js`.
 3. Reporter `PA`, `CMES` (valeur et nombre de relevés) dans `outils/page/calculs.js`, et corriger la phrase affichée sous le tableau dans `outils/page/page.html`.
-4. Mettre à jour `outils/mines.txt` : une même mine relevée deux fois reste une seule ligne, avec son dernier état et son dernier prix.
-5. Mettre à jour `docs/06`, `docs/11`, `docs/12` et `docs/13`, puis suivre les étapes 3 et 4 ci-dessus.
+4. Mettre à jour `docs/06`, `docs/11`, `docs/12` et `docs/13`, puis suivre les étapes 3 et 4 ci-dessus.
 
 ## Pièges connus
 
@@ -70,10 +69,10 @@ Ne pas changer la clé `resources-compte-v1` ni le format enregistré sans repre
 - **La taxe de transport est payée à l'achat**, pas à la vente.
 - **L'usure compte partout** : état moyen = 1 − 0,02 × jours entre deux réparations.
 - Dans les relevés, « cuivre » désigne la mine de **chalcopyrite**. Les données utilisent les noms anglais du jeu.
-- C du payment est **supposé** pour 8 types de mines : garder les marques « ≈ » et « supposé ».
-- Le QG de l'utilisateur est au **niveau 4** (dit le 24/12/2026). S'il monte de niveau, changer la colonne QG de `outils/mines.txt`, jamais celle des anciens relevés.
+- C du payment est **supposé** pour 2 types de mines : garder les marques « ≈ » et « supposé ».
+- Le QG de l'utilisateur est au **niveau 4** (dit le 24/12/2026). S'il monte de niveau, l'indiquer sur les nouveaux relevés, sans toucher aux anciens.
 - Le payment est divisé par le carré du bonus du QG : vérifié au niveau 4 seulement. Le fer n'a été relevé que près du QG.
 
 ## À demander à l'utilisateur quand l'occasion se présente
 
-Voir `docs/13-limites.md` : pétrole, calcaires à 72 %, rythme réel de réparation.
+Voir `docs/13-limites.md` : rythme réel de réparation.

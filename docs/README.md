@@ -32,7 +32,7 @@ Analyse d'un compte du jeu mobile **Resources**, avec une seule page à ouvrir :
 | Fichier | Rôle |
 |---|---|
 | `resource.html` | L'outil |
-| `mes-mines.csv` | Le bilan de tes 43 mines, au 24/12/2026 |
+| `mes-mines.csv` | Tous tes relevés, un par ligne |
 | `docs/` | Cette documentation |
 | `CLAUDE.md` | Consignes pour un LLM qui travaille sur le projet |
 | `vercel.json` | Réglages de la mise en ligne |

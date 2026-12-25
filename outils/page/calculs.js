@@ -2,10 +2,12 @@
 const IT={};D.items.forEach(x=>IT[x.en]=x);
 const KIT='Maintenance Kit',QG=[1,1.9,2.8,3.7,4.6,5.5,6.4,7.3,8.2,9.1,10],TU=13.5e9;
 // Prix d'un payment = PA + C / (qualité × améliorations × état × bonusQG²), relevés de décembre 2026, écart max 0,6 %.
-// C mesuré : [valeur, nombre de relevés]. Autres types : interpolé sur le prix de base de la mine, erreur typique d'un facteur 2,5 sur C.
-// Effet du QG vérifié au niveau 4 seulement (14 relevés, diviseur mesuré 21,27 pour 4,6² = 21,16). Fer : relevé seulement près du QG.
-const PA=1538813,CMES={Clay:[1206313,24],Limestone:[644234,6],Gravel:[458106,5],Chalcopyrite:[7068029,8],Wolframite:[3938162,10],'Crude Oil':[5463632,1],'Iron Ore':[984929,6]};
-const coefP=m=>CMES[m.en]?CMES[m.en][0]:659488*(m.prix/1e6)**.315,prixPay=(m,q,tu,etat,qg)=>PA+coefP(m)/(q/100*tu*QG[qg||0]**2*etat);
+// C mesuré : [valeur, nombre de relevés]. Autres types : interpolé sur le prix de base de la mine, erreur typique d'un facteur 3,4 sur C.
+// Effet du QG vérifié au niveau 4 seulement (20 relevés ; diviseur mesuré : wolframite 21,27, gravier 21,30 et lithium 21,57, pour 4,6² = 21,16). Fer : relevé seulement près du QG.
+const PA=1539254,CMES={Clay:[1206494,28],Limestone:[643757,10],Gravel:[457554,14],Chalcopyrite:[7065006,12],Wolframite:[3936782,10],'Crude Oil':[5464378,3],'Iron Ore':[977528,6],Ilmenite:[1285824,5],'Silver Ore':[38825622,3],'Lithium Ore':[1616731,3],'Gold Ore':[33125575,1],Coal:[822498,2],Bauxite:[1867427,10]};
+// CSUP : C supposé = CSUP[0] × (prix de base en millions)^CSUP[1], tiré des types mesurés
+const CSUP=[497942,.349];
+const coefP=m=>CMES[m.en]?CMES[m.en][0]:CSUP[0]*(m.prix/1e6)**CSUP[1],prixPay=(m,q,tu,etat,qg)=>PA+coefP(m)/(q/100*tu*QG[qg||0]**2*etat);
 function lirePrix(t){const L=t.split(/[\n\t]/).map(s=>s.replace(/[\u00a0\u202f]/g,' ').trim()).filter(Boolean),r={};
  const num=s=>/^\d{1,3}( \d{3})*$|^\d+$/.test(s)?+s.replace(/ /g,''):null;
  L.forEach((s,i)=>{if(!(IT[s]||s===KIT)||r[s])return;const n=[];for(let j=i+1;j<L.length&&n.length<6;j++){if(IT[L[j]]||/^[A-Za-z]/.test(L[j])&&!/^vs /.test(L[j]))break;const v=num(L[j]);if(v!==null)n.push(v)}
@@ -90,4 +92,44 @@ function placer(pts,c){const T=pts.map(p=>Date.parse(p.d)),V=pts.map(p=>p.v),t0=
  return{min:a,max:b,P:pts.map((p,i)=>({...p,x:dt?c.g+(T[i]-t0)/dt*(c.d-c.g):(c.g+c.d)/2,y:b>a?c.b-(p.v-a)/(b-a)*(c.b-c.h):(c.h+c.b)/2}))}}
 // Nombre de jours entre deux dates AAAA-MM-JJ
 const ecartJours=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+// Relevés collés, une mine par ligne : type, qualité, bonus, état, près du QG (0 ou 1), prix. Les noms acceptent une ou deux fautes de frappe.
+const NOMS={argile:'Clay',petrole:'Crude Oil',calcaire:'Limestone',gravier:'Gravel',fer:'Iron Ore',charbon:'Coal',quartz:'Quartz Sand',sable:'Quartz Sand',cuivre:'Chalcopyrite',lithium:'Lithium Ore',argent:'Silver Ore',or:'Gold Ore',diamant:'Rough Diamonds',diamants:'Rough Diamonds',tungstene:'Wolframite'};
+const sansAccent=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]+/g,' ').trim();
+for(const m of D.mines)for(const s of [m.en,IT[m.en].fr])NOMS[sansAccent(s)]=m.en;
+// Nombre de lettres à changer, ajouter ou retirer pour passer de a à b
+function fautes(a,b){let L=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const N=[i];for(let j=1;j<=b.length;j++)N[j]=Math.min(N[j-1]+1,L[j]+1,L[j-1]+(a[i-1]===b[j-1]?0:1));L=N}return L[b.length]}
+function typeMine(s){const x=sansAccent(s);if(NOMS[x])return NOMS[x];if(x.length<5)return null;
+ const T=Object.keys(NOMS).filter(k=>k.length>4).map(k=>({t:NOMS[k],f:fautes(x,k)})).sort((a,b)=>a.f-b.f),max=x.length<7?1:2;
+ return T[0].f<=max&&!T.some(y=>y.f===T[0].f&&y.t!==T[0].t)?T[0].t:null}
+// nqg : niveau de mon QG, utilisé quand la colonne QG vaut 1. ko : lignes non comprises. Une ligne sans chiffre (titre) est ignorée.
+function lireReleves(texte,nqg){const ok=[],ko=[];
+ for(const brut of texte.split(/\r?\n/)){const l=brut.trim();if(!/\d/.test(l))continue;
+  const m=l.match(/^([^\d]+)(\d.*)$/),t=m&&typeMine(m[1]);let r=null;
+  if(t){let d;const x=m[2].replace(/\b(\d\d)\/(\d\d)\/(\d{4})\b/,(_,j,mo,a)=>{d=`${a}-${mo}-${j}`;return''}).replace(/%/g,' ').replace(/\boui\b/gi,'1').replace(/\bnon\b/gi,'0').trim().split(/[\s;|]+/).filter(Boolean),n=x.slice(0,4).map(s=>/^\d+([.,]\d+)?$/.test(s)?+s.replace(',','.'):NaN),p=x.slice(4).join('').replace(/[.'’]/g,'');
+   const [q,b,e,h]=n;if(q>0&&q<=100&&(b===0||b>=1&&b<=5.1)&&e>=20&&e<=100&&Number.isInteger(h)&&QG[h]&&/^\d{7,10}$/.test(p))r={t,q,b:b||1,e,h:h===1?nqg:h,p:+p,...(d?{d}:{})}}
+  r?ok.push(r):ko.push(l)}
+ return{ok,ko}}
+// Liste copiée depuis le jeu : un bloc par mine, qui commence par « Mine d'… », puis distance, état et gain par heure dans un ordre quelconque.
+// Le gain affiché vaut production × qualité × bonus × QG × état × prix du marché (vérifié sur 8 argiles hors QG) : on en tire la qualité.
+// h : niveau du QG si ces mines sont dans son rayon, sinon 0. Au-delà de 100 % de qualité, la mine est comptée améliorée au maximum (×5,05).
+const estListeJeu=t=>/\/\s*h\b/i.test(t);
+function lireListeJeu(texte,h,prix){const B=[],ok=[],ko=[];
+ for(const brut of texte.split(/\r?\n/)){const l=brut.replace(/[\u00a0\u202f]/g,' ').trim();if(!l)continue;
+  const nom=l.replace(/^(mine|puits|carri[eè]re|gisement)s?\s+(d['’]\s*|de la |de l['’]|du |des |de )?/i,'');
+  if(!/\d/.test(l)&&(nom!==l||typeMine(l)))B.push({nom:l,t:typeMine(nom),x:''});else if(B.length)B[B.length-1].x+=' | '+l}
+ for(const b of B){const nb=s=>+s.replace(/[ .,'’]/g,''),e=b.x.match(/(\d{1,3})(?:[.,]\d+)?\s*%/),g=b.x.match(/(\d[\d .,'’]*)[^\d|]{0,4}\/\s*h\b/i),d=b.x.match(/(\d+(?:[.,]\d+)?)\s*(k?m)\b/i);
+  if(b.t&&e&&g&&+e[1]>=20&&+e[1]<=100){const m=D.mines.find(m=>m.en===b.t),r=nb(g[1])/(m.max*QG[h]*e[1]/100*prix[b.t][0]),am=r>1.04,q=100*(am?r/5.05:r);
+   if(q>=1&&q<=104){ok.push({t:b.t,q:Math.min(100,q),b:am?5.05:1,e:+e[1],h,g:nb(g[1]),m:d?+d[1].replace(',','.')*(d[2].toLowerCase()==='km'?1e3:1):null});continue}}
+  ko.push(b.nom+b.x)}
+ return{ok,ko}}
+// Écart en % entre le prix de la formule et le prix relevé
+const ecartReleve=r=>100*(prixPay(D.mines.find(m=>m.en===r.t),r.q,r.b,r.e/100,r.h)/r.p-1);
+const propresReleves=L=>(Array.isArray(L)?L:[]).filter(r=>r&&r.i&&D.mines.some(m=>m.en===r.t)&&r.q>0&&r.q<=100&&r.b>=1&&r.e>0&&r.e<=100&&QG[r.h]&&r.p>0).map(r=>({i:String(r.i),d:/^\d{4}-\d\d-\d\d$/.test(r.d)?r.d:'',t:r.t,q:+r.q,b:+r.b,e:+r.e,h:+r.h,p:+r.p}));
+// Réunit deux bases sans rien perdre : seul un relevé portant le même numéro interne (i) n'est pas ajouté deux fois
+const unirReleves=(a,b)=>{const V=new Set(a.map(r=>r.i));return[...a,...b.filter(r=>!V.has(r.i))]};
+// Groupes de mines d'une liste : même type, même position, améliorées ou non, 30 points de qualité au plus (10 pour l'argent hors QG, voir docs/05)
+function groupesDe(L){const K=new Map(),G=[];for(const r of L){const k=[r.t,r.h,Math.round(r.b)].join('|');K.has(k)?K.get(k).push(r):K.set(k,[r])}
+ for(const A of K.values()){A.sort((x,y)=>x.q-y.q);const max=A[0].t==='Silver Ore'&&!A[0].h?10:30;let c=[];const fin=()=>{const s=k=>c.reduce((a,r)=>a+r[k],0)/c.length;G.push({n:c.length,t:c[0].t,q:Math.round(10*s('q'))/10,b:s('b')>1?Math.min(5.05,Math.round(100*s('b'))/100):0,qg:c[0].h})};
+  for(const r of A){if(c.length&&r.q-c[0].q>max){fin();c=[]}c.push(r)}fin()}
+ return G}
 //FIN

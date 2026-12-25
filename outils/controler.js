@@ -1,5 +1,5 @@
 // Contrôle les calculs, puis que les fichiers livrés et la documentation sont à jour. Usage : node controler.js
-const fs=require('fs'),path=require('path'),{charge,lignes,page,RACINE}=require('./commun.js'),{D,calc,lirePrix,rentab,prixPay,semaine,optimal,parType,valeur,ordre,conseils,ecartJours,parGroupe,propreGroupes,groupe,groupesEnTrop,acheter,noterPrix,placer,PA,CMES}=charge(),REF=require('./reference.json');
+const fs=require('fs'),path=require('path'),{charge,lignes,page,RACINE}=require('./commun.js'),{D,calc,lirePrix,rentab,prixPay,semaine,optimal,parType,valeur,ordre,conseils,ecartJours,parGroupe,propreGroupes,groupe,groupesEnTrop,acheter,lireReleves,lireListeJeu,estListeJeu,typeMine,ecartReleve,propresReleves,unirReleves,groupesDe,noterPrix,placer,PA,CMES}=charge(),REF=require('./reference.json');
 const DP=D.prix;D.prix=REF.prix; // prix figés : actualiser les prix ne change pas les résultats attendus
 const K='Maintenance Kit';let bad=0,n=0;
 const eq=(k,a,b,t=1e-6)=>{n++;if(!(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)))){bad++;console.log('ECART',k,a,'attendu',b)}};
@@ -57,12 +57,13 @@ eq('écart de jours',ecartJours('2026-12-22','2027-01-01'),10)}
 eq('rendement',a.rend,136323/137700);eq('prix au seuil',a.prix,PA+CMES.Clay[0]/(qa*a.etat/100));
 // meilleur état retrouvé par une simulation séparée, pas de 6 h
 {let best=-Infinity,et;for(let k=1;k<80;k++){let pr=0;for(let i=0;i<k;i++)pr+=1530*qa*6*(1-.01*(i+.5));const net=(pr*D.prix.Clay[0]-(PA+CMES.Clay[0]/(qa*(1-.01*k))))/(k/4);if(net>best){best=net;et=100-k}}eq('meilleur état',a.etat,et);eq('gain du type',a.gain,best*90)}
-G.filter(x=>x.n&&x.ok&&!x.kit).forEach(x=>eq('formule affichée '+x.m.en,PA+(CMES[x.m.en]?CMES[x.m.en][0]:659488*(x.m.prix/1e6)**.315)/(x.q*x.etat/100),x.prix));
+G.filter(x=>x.n&&x.ok&&!x.kit).forEach(x=>eq('formule affichée '+x.m.en,PA+(CMES[x.m.en]?CMES[x.m.en][0]:497942*(x.m.prix/1e6)**0.349)/(x.q*x.etat/100),x.prix));
 eq('sans production',g('Coal').rend,.9);eq('estimé',+g('Coal').est,1);eq('type absent',g('Gravel').n,0);eq('jamais rentable',+(optimal(S9,{t:'Ilmenite',q:5,b:0,qg:0,rep:'pay',n:5}).net>0),0);
 const fe={n:8,t:'Iron Ore',q:90,b:0,qg:4},r=groupe(S9,fe);eq('groupe près du QG',r.prix,PA+CMES['Iron Ore'][0]/(.9*r.etat/100*4.6**2));eq('gain du groupe',r.gain,8*groupe(S9,{...fe,n:1}).gain);
 eq('groupe = calcul du simulateur',r.gain/8*7,optimal(S9,{t:'Iron Ore',q:90,b:0,qg:4,rep:'pay',n:5}).net);
 // la qualité moyenne suffit : moins de 0,5 % perdu avec 30 points d'écart, dans tous les types relevés
-for(const t in CMES){const Q=[60,65,70,75,80,85,90],c=q=>({t,q,b:0,qg:0,rep:'pay',n:5}),O=optimal(S9,c(75)),som=f=>Q.reduce((a,q)=>a+f(q),0);n++;if(!(som(q=>semaine(S9,{...c(q),libre:1,n:O.jours}).netV)>=.995*som(q=>optimal(S9,c(q)).net))){bad++;console.log('ECART qualité moyenne',t)}}
+// exception connue : l'argent hors QG, où le kit bat l'expert pour les mines faibles (docs/05)
+for(const t in CMES){if(t==='Silver Ore')continue;const Q=[60,65,70,75,80,85,90],c=q=>({t,q,b:0,qg:0,rep:'pay',n:5}),O=optimal(S9,c(75)),som=f=>Q.reduce((a,q)=>a+f(q),0);n++;if(!(som(q=>semaine(S9,{...c(q),libre:1,n:O.jours}).netV)>=.995*som(q=>optimal(S9,c(q)).net))){bad++;console.log('ECART qualité moyenne',t)}}
 eq('groupes invalides',propreGroupes([null,{t:'<b>',q:5,n:1},{t:'Clay',q:0,n:1},{t:'Clay',q:5,n:0},fe]).length,1);eq('groupes absents',propreGroupes().length,0);eq('mine suivie reprise',propreGroupes(undefined,[{t:'Clay',q:85,b:0,qg:0,etat:100,d:1e12}])[0].n,1);
 eq('groupes en trop',groupesEnTrop({m:{Clay:{n:5}},groupes:[{t:'Clay',n:4},{t:'Clay',n:2}]})[0].g,6);eq('groupes sans excès',groupesEnTrop({m:{Clay:{n:6}},groupes:[{t:'Clay',n:4},{t:'Clay',n:2}]}).length,0)}
 // 7 quater. simulateur de budget
@@ -78,6 +79,19 @@ eq('compte non modifié',+(JSON.stringify(B)===avant),1);eq('budget nul',acheter
 {let h=noterPrix(undefined,'2026-12-22',{Clay:[354,351]});h=noterPrix(h,'2026-12-20',{Clay:[300,351]});h=noterPrix(h,'2026-12-22',{Clay:[360,351]});eq('un relevé par date',h.length,2);eq('ordre des dates',h[0].p.Clay,300);eq('dernier prix gardé',h[1].p.Clay,360);
 eq('historique abîmé',noterPrix([null,{d:'x',p:{}},{d:'2026-01-01'}],'2026-12-22',{}).length,1);let g=[];for(let i=0;i<400;i++)g.push({d:new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10),p:{}});eq('365 relevés au maximum',noterPrix(g,'2026-12-22',{}).length,365);
 const c={g:0,d:100,h:0,b:50},r=placer([{d:'2026-12-01',v:10},{d:'2026-12-02',v:30},{d:'2026-12-05',v:20}],c);eq('x selon la date',r.P[1].x,25);eq('y du plus haut',r.P[1].y,0);eq('y du plus bas',r.P[0].y,50);eq('y du milieu',r.P[2].y,25);eq('valeurs égales',placer([{d:'2026-12-01',v:5},{d:'2026-12-02',v:5}],c).P[0].y,25)}
+// 7 sexies. liste de mines collée
+{const L=lignes('releves.txt').map(l=>l.split('\t')),FR=e=>D.items.find(x=>x.en===e).fr,txt=L.map(([t,q,b,e,h,p])=>[FR(t),q,b==='1'?0:b.replace('.',','),e,+h?1:0,p].join('    ')).join('\n'),r=lireReleves('type qualité bonus\n\n'+txt,4);
+eq('toute la base relue',r.ok.length,L.length);eq('aucune ligne refusée',r.ko.length,0);L.forEach((l,i)=>{const x=r.ok[i];eq('relevé relu '+i,+(x.t===l[0]&&x.q===+l[1]&&x.b===+l[2]&&x.e===+l[3]&&x.h===+l[4]&&x.p===+l[5]),1);eq('écart sous 1 % '+i,+(Math.abs(ecartReleve(x))<1),1)});
+for(const [s,t] of [['petroe','Crude Oil'],['illemite','Ilmenite'],['illémite','Ilmenite'],['or','Gold Ore'],['Argent','Silver Ore'],['argile','Clay'],['minerai de fer','Iron Ore'],['cuivre','Chalcopyrite'],['bauxit','Bauxite'],['banane',null],['ar',null]])eq('nom '+s,+(typeMine(s)===t),1);
+const u=s=>lireReleves(s,5).ok[0]||{};eq('prix avec espaces',u('argile 85 % 5,01 93 % 0 3 078 400').p,3078400);eq('prix avec points',u('argile;85;0;93;0;3.078.400').p,3078400);eq('près du QG = mon niveau',u('fer 90 0 97 1 1592300').h,5);eq('niveau écrit',u('fer 90 0 97 4 1592300').h,4);eq('date gardée',+(u('fer 90 0 97 4 1592300 24/12/2026').d==='2026-12-24'),1);
+eq('lignes fausses',lireReleves('argile 850 0 93 0 3078400\nargile 85 0 93 3078400\nbanane 85 0 93 0 3078400\nargile 85 0 93 0 12\nargile 85 9 93 0 3078400',4).ko.length,5);
+const d2=lireReleves('gravier 62 0 81 0 2450000\ngravier 62 0 81 0 2450000',4).ok;eq('doublons gardés',d2.length,2);const A=d2.map((x,i)=>({...x,i:'a'+i,d:''}));eq('base réunie',unirReleves(A,[...A,{...A[0],i:'b'}]).length,3);eq('base abîmée',propresReleves([null,{t:'Clay'},...A]).length,2);eq('sans base',propresReleves().length,0);
+const G=groupesDe(lireReleves('argile 60 0 93 0 3500000\nargile 80 0 93 0 3500000\nargile 95 0 93 0 3500000\nargile 80 5,01 93 0 3500000\nargile 80 0 93 1 1700000',4).ok);eq('groupes proposés',G.length,4);eq('mines des groupes',G.reduce((a,g)=>a+g.n,0),5);eq('qualité moyenne du groupe',G[0].q,70);eq('groupes valables',propreGroupes(G).length,4);eq('argent séparé',groupesDe(lireReleves('argent 60 0 96 0 69130200\nargent 92 0 96 0 45294900\nargent 65 0 96 0 63875740',4).ok).length,2)}
+// 7 septies. liste copiée depuis le jeu : les 8 argiles, avec le prix du 25/12/2026, doivent retrouver leur qualité déjà relevée
+{const J=lignes('listes-jeu.txt').map(l=>l.split('\t')),mix=i=>i%2?['96%','17:16:27',J[i][3]+' m']:[J[i][3]+' m','96%','13/12/2026 17:16:27'],t=J.map((l,i)=>["Mine d'argile",'200/5/2',...mix(i),(+l[5]).toLocaleString('fr-FR')+' €/h'].join('\n\n')).join('\n\n'),r=lireListeJeu(t,0,{...D.prix,Clay:[347.5,351]});
+eq('mines copiées du jeu',r.ok.length,8);[85,100,94,100,82,82,84,77].forEach((q,i)=>{eq('qualité tirée du gain '+i,r.ok[i].q,q,.012);eq('amélioration vue '+i,r.ok[i].b,q>90?5.05:1)});eq('distance lue',r.ok[0].m,48);eq('format reconnu',+(estListeJeu(t)&&!estListeJeu('argile 85 0 93 0 3078400')),1);
+eq('mine près du QG',lireListeJeu("Mine de fer\n97%\n1,2 km\n"+Math.round(D.mines.find(m=>m.en==='Iron Ore').max*.8*4.6*.97*D.prix['Iron Ore'][0])+' €/h',4,D.prix).ok[0].q,80,1e-3);
+eq('blocs incomplets',lireListeJeu("Mine de banane\n96%\n5 000 €/h\nMine d'argile\n96%\nMine d'argile\n400 000 €/h",0,D.prix).ko.length,3)}
 // 8. fichiers livrés et documentation à jour
 D.prix=DP;const vrai=(k,ok)=>{n++;if(!ok){bad++;console.log('ECART',k)}},lire=f=>fs.existsSync(path.join(RACINE,f))?fs.readFileSync(path.join(RACINE,f),'utf8'):'';
 vrai('resource.html diffère de outils/page : lancer node construire.js',lire('resource.html')===page());
@@ -88,6 +102,7 @@ const chiffres=s=>s.replace(/(\d)[ \u00a0\u202f](?=\d{3})/g,'$1'),d6=chiffres(li
 for(const e in CMES){vrai('docs/06 : C de '+e,d6.includes(`| ${CMES[e][0]} | ${CMES[e][1]} |`));vrai('nombre de relevés de '+e,RL.filter(l=>l.startsWith(e+'\t')).length===CMES[e][1])}
 vrai('docs/06 : part fixe',d6.includes(PA+' + C'));
 vrai('docs/12 : nombre de relevés',(lire('docs/12-releves.md').match(/^\| \d+ \|/gm)||[]).length===RL.length);
-vrai('docs/11 : nombre de mines',lire('docs/11-fichier-csv.md').includes(`**${lignes('mines.txt').length} mines**`));
+vrai('docs/11 : nombre de relevés',lire('docs/11-fichier-csv.md').includes(`**${RL.length} relevés**`));
+vrai('des relevés ont disparu : la base ne doit que grandir',RL.length>=107);vrai('le CSV a une ligne par relevé',lire('mes-mines.csv').trim().split('\r\n').length===RL.length+1);
 const DOCS=path.join(RACINE,'docs');for(const f of fs.readdirSync(DOCS))for(const m of lire('docs/'+f).matchAll(/\]\(([^)#]+)\)/g))if(!m[1].startsWith('http'))vrai(`lien cassé dans docs/${f} : ${m[1]}`,fs.existsSync(path.join(DOCS,m[1])));
 console.log(n,'contrôles, écarts',bad);process.exitCode=bad?1:0;

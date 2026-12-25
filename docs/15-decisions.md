@@ -9,6 +9,8 @@
 | Pas de captures d'écran, pas de dépendance à Claude | Demandé |
 | Saisie minimale | L'outil doit rester simple à remplir |
 | Prix du payment calculé | Pour ne pas le remplir à la main |
+| Chaque relevé s'ajoute, aucun n'est fusionné ni remplacé | Demandé : ils forment la base qui vérifie la formule |
+| Zone « Coller mes mines » | Gratuit et permis. L'API est payante, aucun export trouvé dans le jeu (vérifié le 25/12/2026) |
 | Objectif de 1 an | Demandé, à la place de 30 jours |
 | Un seul pourcentage par case | Deux chiffres prêtaient à confusion |
 | Dépôt GitHub privé, page seule en ligne | Le CSV et les relevés sont des données de jeu personnelles |

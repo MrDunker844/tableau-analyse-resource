@@ -91,6 +91,8 @@ Dans l'onglet **Mes mines**, la page cherche l'état auquel payer l'expert rappo
 
 Un groupe réunit des mines du même type, à la même position par rapport au QG, améliorées ou non. Sa **qualité moyenne** suffit pour savoir quand payer l'expert, si les qualités sont assez proches.
 
+**Exception : l'argent hors du QG.** La réparation y est si chère que le kit bat l'expert pour les mines faibles. Avec une qualité moyenne, le gain peut être faux de 10 à 15 %. Mieux vaut un groupe pour les mines faibles et un autre pour les bonnes.
+
 | Groupe | Qualités | Gain perdu avec la moyenne |
 |---|---|---|
 | Argile | 70 à 80 % | 0,01 % |

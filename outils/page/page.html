@@ -26,6 +26,12 @@
 <label>Bonus d'amélioration (0 si aucun)<input id="n_b" inputmode="decimal"></label>
 <label>Position par rapport à mon QG<select id="n_qg"></select></label>
 <div><button class="main">Enregistrer</button> <button type="button" id="n_ret">Supprimer</button></div></form><div id="n_msg" role="status"></div></section>
+<section id="s_releves"><h2>Coller mes mines</h2><p class="mut">Une mine par ligne, dans cet ordre : <b>type, qualité, bonus, état, près du QG (0 ou 1), prix de l'expert</b>. Chaque prix est comparé à la formule, puis ajouté à ta base. Un relevé n'en remplace jamais un autre.<br><b>Tu peux aussi coller la liste copiée depuis le jeu</b> (« Mine d'argile… 96% … €/h »). La qualité et le prix de l'expert sont alors calculés à partir du gain par heure : <a href="#suivi">mets d'abord les prix à jour</a>.</p>
+<textarea id="rl_txt" rows="6" aria-label="Liste de mines à coller" placeholder="argile  85  0  93  0  3078400&#10;fer  90  0  97  1  1592300"></textarea>
+<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px"><button class="main" id="rl_ajout">Ajouter</button><label class="mut">Niveau de mon QG <select id="rl_qg" style="width:auto"></select></label><label class="mut">Liste du jeu : mines <select id="rl_pos" style="width:auto"><option value="0">hors du rayon du QG</option><option value="1">dans le rayon du QG</option></select></label></div>
+<div id="rl_msg" role="status" style="margin-top:12px"></div><div class="scroll" id="rl_tab" style="max-height:420px;overflow-y:auto"></div>
+<p style="margin:12px 0 0"><button id="rl_grp">Créer mes groupes avec cette liste</button> <button id="rl_annule">Annuler ce collage</button></p>
+<p class="mut" id="rl_base" style="margin:12px 0 8px"></p><button id="rl_copie">Copier toute ma base</button></section>
 <section id="s_formules"><h2>Formule du prix de l'expert, par type</h2>
 <div class="scroll" id="formules"></div>
 <p class="mut" style="margin:8px 0 0">80 % s'écrit 0,8. Bonus : 1 sans amélioration. QG : 1 hors de son rayon, 4,6 près d'un QG niveau 4. « ≈ » : supposé, aucun relevé.</p></section>
@@ -52,7 +58,7 @@
 <label>Je veux être remboursé en (jours)<input id="r_cible" inputmode="numeric"></label>
 </div><div id="verdict" class="verdict" aria-live="polite"></div>
 <h3>Pourcentage minimum par type de mine</h3><p class="mut" id="r_expl"></p><p class="mut">Le scanner doit afficher au moins ce pourcentage. « Non » : pas remboursée à temps, même à 100 %.</p><p class="mut">Clique sur un titre de colonne pour trier.</p><div class="scroll" id="seuils" data-tri="seuils"></div>
-<p class="mut" style="margin-top:12px"><b>Prix d'un payment = 1,54 M + C ÷ (qualité × améliorations × état × bonus du QG²).</b> C mesuré sur tes relevés : argile 1,21 M, calcaire 0,64 M, gravier 0,46 M, fer 0,98 M, chalcopyrite 7,07 M, wolframite 3,94 M et pétrole 5,46 M (un seul relevé pour le pétrole). « ≈ » : aucun relevé, C supposé. Effet du QG vérifié au niveau 4 seulement. Le fer n'a été relevé que près du QG : ailleurs, son prix est déduit. Défense non comptée. Si un kit coûte moins cher, c'est lui qui est compté.</p>
+<p class="mut" style="margin-top:12px"><b>Prix d'un payment = 1,54 M + C ÷ (qualité × améliorations × état × bonus du QG²).</b> C mesuré sur tes relevés : argile 1,21 M, calcaire 0,64 M, gravier 0,46 M, fer 0,98 M, chalcopyrite 7,07 M, wolframite 3,94 M, pétrole 5,46 M, ilménite 1,29 M, lithium 1,62 M, charbon 0,82 M, bauxite 1,87 M, argent 38,83 M et or 33,13 M (un seul relevé pour l'or). « ≈ » : aucun relevé, C supposé. Effet du QG vérifié au niveau 4 seulement. Le fer n'a été relevé que près du QG : ailleurs, son prix est déduit. Défense non comptée. Si un kit coûte moins cher, c'est lui qui est compté.</p>
 <p class="mut" style="margin-top:12px">Hors accidents, épidémies et attaques. Une mine perd 4 % d'état par jour et disparaît à 20 %. L'usure vient du wiki des joueurs ; les améliorations sont comptées 13,5 Md, prix du 22/12/2026.</p></section>
 <section id="une"><h2>Calcul pour une mine</h2><p class="mut">Pour une mine que tu as déjà ou que tu envisages. Tout est par semaine.</p>
 <div class="champs">
@@ -89,6 +95,7 @@ const D=/*DATA*/;
 /*INCLUS tableaux.js*/
 /*INCLUS budget.js*/
 /*INCLUS mines.js*/
+/*INCLUS releves.js*/
 /*INCLUS courbes.js*/
 /*INCLUS bilan.js*/
 /*INCLUS saisie.js*/
