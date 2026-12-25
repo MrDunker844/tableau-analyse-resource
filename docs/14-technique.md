@@ -34,6 +34,7 @@
 | `etat.js` | Données enregistrées, écriture des nombres |
 | `formulaire.js` | Remplissage des cases |
 | `simulateur.js` | « Faut-il construire ? », calcul pour une mine, gain par type |
+| `mines.js` | Onglet « Mes mines » |
 | `tableaux.js` | Tri des tableaux, sections refermables |
 | `bilan.js` | Accueil, usines, besoins, progression |
 | `onglets.js` | Changement d'onglet |
@@ -55,6 +56,8 @@
 | `plis()` | Sections refermables |
 | `rentab(S,o)` | Pourcentages minimum |
 | `calc(S)` | Usines, besoins, gain total |
+| `parGroupe(S)` | Conseil de réparation par type de mine |
+| `suivre(S,x,t)` | État estimé d'une mine suivie |
 | `conseils(S,R)` | Achats conseillés et alertes de l'accueil |
 | `lirePrix(t)` | Lecture des prix collés |
 | `renduMine()`, `renduUne()`, `renduTypes()`, `rendu()` | Affichage |
@@ -72,8 +75,8 @@ Exemple : pour ajouter le charbon, ajoute `Coal:[C,1]` dans `CMES`, avec C = (pr
 
 ## Données enregistrées
 
-Clé `resources-compte-v1` du `localStorage`, en JSON : `f` usines, `m` mines, `plv` niveau, `tax` transport, `prix`, `dprix` date des prix, `h` progression, `r`, `c` et `p` réglages des trois calculs de mines, `t` tri de chaque tableau, `ferme` sections fermées, `saisie` ancien réglage, plus utilisé.
+Clé `resources-compte-v1` du `localStorage`, en JSON : `f` usines, `m` mines, `plv` niveau, `tax` transport, `prix`, `dprix` date des prix, `h` progression, `r`, `c` et `p` réglages des trois calculs de mines, `t` tri de chaque tableau, `suivi` mines suivies, `ferme` sections fermées, `saisie` ancien réglage, plus utilisé.
 
 ## Contrôles
 
-`node outils/controler.js`, dernier passage le 25/12/2026 : **1217 contrôles, 0 écart**. Ils comparent les marges des 24 usines à Miners' Toolkit, les payments à tes relevés, l'usure à une simulation par pas de 6 h, et plusieurs cas faits à la main. Ils vérifient aussi que la page, le CSV et la formule écrite dans la documentation sont à jour.
+`node outils/controler.js`, dernier passage le 25/12/2026 : **1236 contrôles, 0 écart**. Ils comparent les marges des 24 usines à Miners' Toolkit, les payments à tes relevés, l'usure à une simulation par pas de 6 h, et plusieurs cas faits à la main. Ils vérifient aussi que la page, le CSV et la formule écrite dans la documentation sont à jour.

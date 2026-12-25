@@ -17,9 +17,8 @@ h3{font-size:15px;margin:20px 0 4px}ol{margin:8px 0 0;padding-left:22px}li{paddi
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 th{color:var(--mut);font-weight:600;font-size:13px}th:first-child,td:first-child{text-align:left;padding-left:0}
 .tag{padding:2px 8px;border-radius:5px;font-size:14px}.ok{background:var(--goodbg);color:var(--good)}.ko{background:var(--badbg);color:var(--bad)}
-.mine{display:grid;grid-template-columns:1fr 74px 104px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.mines{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 28px}
+td .c{width:70px;text-align:right;padding:4px 8px}td .c.l{width:112px}
 .champs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.champs label{font-size:14px;color:var(--mut)}select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:100%}.champs input,.champs select{display:block;margin-top:3px;font-size:16px;color:var(--ink)}.verdict{margin-top:16px;padding:14px;border-radius:8px;background:var(--bg)}.verdict.ok{background:var(--goodbg)}.verdict.ko{background:var(--badbg)}.verdict b{font-size:19px}.verdict .nb{font-size:inherit}.verdict p{margin:4px 0 0;color:var(--ink)}button.pli{all:unset;cursor:pointer;display:block;width:100%}button.pli::before{content:'▼';display:inline-block;width:1.4em;font-size:.7em;vertical-align:.12em}.ferme button.pli::before{content:'▶'}button.pli:focus-visible{outline:3px solid var(--acc);outline-offset:2px}section.ferme>:not(h2){display:none!important}section.ferme>h2{margin:0}button.tri{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}button.tri:focus-visible{outline:3px solid var(--acc);outline-offset:2px}button.tri.on{color:var(--acc);text-decoration:none}#u_tab{margin-top:12px}#p_tab th,#p_tab td{padding:7px 6px}#p_tab .g{border-left:1px solid var(--line)}#p_tab .h th{text-align:center}#u_tab .tot td{font-weight:700}
-@media(max-width:400px){.mines{grid-template-columns:1fr}.mine{grid-template-columns:1fr 62px 92px}}
 .cadre{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
 nav{border-right:1px solid var(--line);background:var(--card);padding:24px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}nav strong{padding:0 12px 16px;font-size:18px;line-height:1.3}
 nav>a{color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:7px}nav>a:hover{background:var(--bg)}nav>a[aria-current]{background:var(--acc);color:var(--card);font-weight:600}
@@ -29,6 +28,7 @@ nav .prix{margin-top:auto;padding:16px 12px 0;font-size:14px;color:var(--mut)}a{
 .act{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}h2+.act{border:0;padding-top:4px}.act p{margin:0}.plus{font-weight:600;color:var(--good);font-variant-numeric:tabular-nums;text-align:right}
 ul.liste{margin:0;padding:0;list-style:none}.liste li{padding:10px 0;border-top:1px solid var(--line)}.liste li:first-child{border:0;padding-top:0}
 @media(max-width:820px){.cadre{display:block}nav{flex-direction:row;overflow-x:auto;padding:8px;border:0;border-bottom:1px solid var(--line);height:auto;z-index:1}nav strong,nav .prix{display:none}nav>a{white-space:nowrap}main{padding:20px 16px 48px}.deux{grid-template-columns:minmax(0,1fr);gap:0}.gain b{font-size:36px}}
+.gauche th,.gauche td{text-align:left}
 </style></head><body><div class="cadre">
 <nav aria-label="Onglets"><strong>Mon compte Resources</strong>
 <a href="#accueil">Accueil</a><a href="#mines">Mes mines</a><a href="#usines">Mes usines</a><a href="#simulateur">Simulateur</a><a href="#suivi">Prix et suivi</a>
@@ -38,7 +38,23 @@ ul.liste{margin:0;padding:0;list-style:none}.liste li{padding:10px 0;border-top:
 <div data-onglet="accueil"><h1>Accueil</h1><div id="accueil_c"></div></div>
 
 <div data-onglet="mines" hidden><h1>Mes mines</h1><p class="mut">Tout est enregistré automatiquement. Clique sur le titre d'une section pour la fermer ou l'ouvrir.</p>
-<section id="s_mines"><h2>Nombre et production, par type</h2><p class="mut">Le nombre suffit pour commencer. Ajoute la production totale par heure de chaque type pour un résultat exact ; sans elle, c'est une estimation.<br>Au clavier : <b>flèches</b> pour changer de case, <b>Entrée</b> pour la suivante.</p><div class="mines" id="fm"></div></section></div>
+<section id="s_mines"><h2>Mes mines par type</h2><p class="mut">Indique le nombre et la production totale par heure, le reste est calculé. Sans la production, la page suppose des mines à 100 % de qualité.<br>Au clavier : <b>flèches</b> pour changer de case, <b>Entrée</b> pour la suivante.</p>
+<div class="scroll" id="fm"></div>
+<p style="margin:16px 0 4px"><b>Comment t'en servir :</b> regarde l'état de la mine dans le jeu. S'il est égal ou inférieur au chiffre du tableau, paie l'expert. Sinon, attends. En boss, c'est gratuit : répare à chaque passage.</p>
+<p class="mut" style="margin:0">Les conseils sont des moyennes pour le type, calculées comme si tes mines étaient hors du rayon du QG. Pour une mine précise ou près du QG, utilise « Calcul pour une mine » dans le Simulateur. Rendement : ta production comparée à des mines à 100 % sans bonus, usure comprise. Gain par jour : en vendant tout et en payant toujours l'expert ; tes passages en boss l'augmentent. « ≈ » : production estimée, ou prix de l'expert supposé.</p>
+<h3>Formule du prix de l'expert, par type</h3>
+<div class="scroll" id="formules"></div>
+<p class="mut" style="margin:8px 0 0">80 % s'écrit 0,8. Bonus : 1 sans amélioration. QG : 1 hors de son rayon, 4,6 près d'un QG niveau 4. « ≈ » : supposé, aucun relevé.</p></section>
+<section id="s_suivi"><h2>Mines suivies une par une</h2><p class="mut">Facultatif, pour quelques mines importantes seulement. Elles sont déjà comprises dans le nombre ci-dessus.</p>
+<div class="scroll" id="n_tab"></div>
+<button id="n_ouvre" style="margin-top:12px">Ajouter une mine</button>
+<form class="champs" id="n_form" hidden style="margin-top:12px;align-items:end">
+<label>Type de mine<select id="n_t"></select></label>
+<label>Qualité (%)<input id="n_q" inputmode="decimal" required></label>
+<label>Bonus d'amélioration (0 si aucun)<input id="n_b" inputmode="decimal" value="0"></label>
+<label>Position par rapport à mon QG<select id="n_qg"></select></label>
+<label>État affiché maintenant (%)<input id="n_etat" inputmode="decimal" value="100"></label>
+<button class="main">Enregistrer</button></form><div id="n_msg" role="status"></div></section></div>
 
 <div data-onglet="usines" hidden><h1>Mes usines</h1><p class="mut">Tout est enregistré automatiquement. Clique sur le titre d'une section pour la fermer ou l'ouvrir.</p>
 <section id="s_usines"><h2>Mes niveaux</h2><p class="mut">Laisse à 0 ce que tu n'as pas. Au clavier : <b>flèches</b> pour changer de case, <b>Entrée</b> pour la suivante, <b>+</b> et <b>−</b> pour modifier un niveau d'usine.</p>
@@ -149,6 +165,15 @@ function ordre(V,sens){return V.map((v,i)=>i).sort((i,j)=>{const a=V[i],b=V[j];i
 function conseils(S,R){const par=(a,b)=>a.jours-b.jours,cible=(S.r&&S.r.cible)||365,mine=R.M.filter(m=>m.ok&&m.jours>0&&m.jours<=cible).sort(par)[0];
  return{achats:[...R.F.filter(f=>f.ok&&f.jours<=cible).map(f=>({usine:f,cout:f.cout,gain:f.gain,jours:f.jours})),...(mine?[{mine,cout:mine.cout,gain:mine.rev,jours:mine.jours}]:[])].sort(par).slice(0,3),
   manque:R.B.filter(b=>b.s<-1e-9).sort((a,b)=>b.perte-a.perte)[0],arret:R.F.filter(f=>f.niv&&f.marge<0),vendre:R.B.filter(b=>b.s>0&&b.ec>=3).sort((a,b)=>b.ec-a.ec)[0]}}
+// Conseil moyen par type de mine possédé. rend = production comparée à des mines à 100 % sans bonus, usure comprise ; q = la même sans usure.
+// Le calcul part de q (rythme de réparation supposé, comme dans calc), hors rayon du QG. gain : par jour, pour toutes les mines du type.
+function parGroupe(S){const us=1-.02*Math.min(19,Math.max(1,(S.r&&S.r.n)||5));
+ return D.mines.map(m=>{const u=S.m[m.en]||{},n=u.n||0;if(!n)return{m,n};const est=u.p==null||u.p==='',rend=est?us:u.p/(n*m.max),O=optimal(S,{t:m.en,q:100*rend/us,b:0,qg:0,rep:'pay',n:5});
+  return{m,n,est,rend,q:rend/us,etat:O.etat,prix:O.prix,kit:O.kit,gain:O.net/7*n,ok:O.net>0}})}
+// Mines suivies : {t type, q qualité, b bonus, qg, etat au moment d, d en millisecondes}. Garde seulement les lignes valables.
+const propreSuivi=a=>(Array.isArray(a)?a:[]).filter(x=>x&&IT[x.t]&&D.mines.some(m=>m.en===x.t)&&+x.q>0&&+x.d>0).map(x=>({t:x.t,q:Math.min(100,+x.q),b:Math.min(5.05,+x.b||0),qg:QG[+x.qg]?+x.qg:0,etat:Math.min(100,+x.etat||100),d:+x.d}));
+// État estimé maintenant (−4 % par jour), état où payer l'expert, et jours restants d'ici là (0 ou moins : maintenant)
+function suivre(S,x,t){const O=optimal(S,{...x,rep:'pay',n:5}),etat=Math.max(0,x.etat-4*Math.max(0,t-x.d)/864e5);return{x,etat,cible:O.etat,jours:(etat-O.etat)/4,prix:O.prix,kit:O.kit,gain:O.net/7,ok:O.net>0}}
 // Nombre de jours entre deux dates AAAA-MM-JJ
 const ecartJours=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 //FIN
@@ -156,7 +181,7 @@ const $=i=>document.getElementById(i),KEY='resources-compte-v1',H=new Date();
 const jour=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),frd=s=>s.split('-').reverse().join('/');
 const RD={t:'Clay',aff:null,qg:0,rep:'pied',n:5,tu:0,cible:365,v:2},regl=r=>({...RD,...r,...(r&&r.v!==2&&(r.cible??30)===30?{cible:365}:{}),v:2}),DUR=n=>n===365?'1 an':N(n)+' jour'+(n>1?'s':'');const CD={t:'Clay',q:null,b:0,qg:0,rep:'pay',n:5},CP={q:80,b:0,qg:0,rep:'pay'};let S={r:null,c:null,p:null,t:{},ferme:{},f:{},m:{},plv:null,tax:0,prix:D.prix,dprix:D.date,h:[]};
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x){S={...S,...x};if(D.date>S.dprix){S.prix=D.prix;S.dprix=D.date}}}catch(e){}
-S.r=regl(S.r);S.c={...CD,...S.c};S.p={...CP,...S.p};S.t={...S.t};S.ferme={...S.ferme};if(!S.txok){S.tax=S.tax||15;S.txok=1}
+S.r=regl(S.r);S.c={...CD,...S.c};S.p={...CP,...S.p};S.t={...S.t};S.ferme={...S.ferme};S.suivi=propreSuivi(S.suivi);if(!S.txok){S.tax=S.tax||15;S.txok=1}
 const fr=IT_=>IT[IT_].fr,N=x=>Math.round(x).toLocaleString('fr-FR'),P1=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1});
 const C=x=>{const a=Math.abs(x);for(const[u,l]of[[1e12,' T'],[1e9,' Md'],[1e6,' M'],[1e4,' k']])if(a>=u)return P1(x/(u===1e4?1e3:u))+l;return N(x)};
 const J=x=>x<1?'moins d’un jour':P1(x)+' jours';
@@ -164,7 +189,7 @@ const val=(s,max)=>{const v=parseFloat(String(s).replace(/[\s\u00a0\u202f]/g,'')
 function garde(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('alerte').textContent='Enregistrement impossible dans ce navigateur : télécharge une copie avant de fermer.'}}
 function formulaire(){
  $('fu').innerHTML=D.usines.map((f,i)=>`<div class="row"><span>${f.fr}</span><span class="step"><button tabindex="-1" data-u="${i}" data-d="-1" aria-label="${f.fr} : baisser">−</button><input data-u="${i}" inputmode="numeric" aria-label="Niveau ${f.fr}" value="${S.f[f.en]||0}"><button tabindex="-1" data-u="${i}" data-d="1" aria-label="${f.fr} : monter">+</button></span></div>`).join('');
- $('fm').innerHTML=D.mines.map((m,i)=>{const u=S.m[m.en]||{};return`<div class="mine"><span>${IT[m.en].fr}</span><input data-m="${i}" data-c="n" inputmode="numeric" placeholder="nombre" aria-label="Nombre de mines, ${IT[m.en].fr}" value="${u.n||''}"><input data-m="${i}" data-c="p" inputmode="decimal" placeholder="total /h" aria-label="Production totale par heure, ${IT[m.en].fr}" value="${u.p??''}"></div>`}).join('');
+ tableMines();
  for(const k in CP)$('p_'+k).value=S.p[k]??'';for(const k in CD)$('u_'+k).value=S.c[k]??'';$('u_tax').value=S.tax;
  for(const k of ['t','aff','qg','rep','n','tu','cible'])$('r_'+k).value=S.r[k]??'';
  $('plv').value=S.plv??'';$('tax').value=S.tax}
@@ -212,8 +237,24 @@ function tris(){document.querySelectorAll('[data-tri]').forEach(z=>{const tb=z.q
 function plis(){document.querySelectorAll('[data-onglet]:not([data-onglet=accueil]) section:not(#prix)').forEach(s=>{const h=s.querySelector('h2');let b=h.querySelector('.pli');
  if(!b){b=document.createElement('button');b.className='pli';b.textContent=h.textContent;b.onclick=()=>{const k=b.textContent;if(S.ferme[k])delete S.ferme[k];else S.ferme[k]=1;plis();garde()};h.textContent='';h.append(b)}
  const f=!!S.ferme[b.textContent];s.classList.toggle('ferme',f);b.setAttribute('aria-expanded',!f)})}
+// Onglet « Mes mines ». Le tableau par type est créé une fois ; renduGroupes ne change que les résultats, pour ne pas gêner la saisie.
+function tableMines(){$('fm').innerHTML=`<table><thead><tr><th>Type</th><th>Nombre</th><th>Production<br>totale par heure</th><th>Rendement<br>moyen</th><th>Payer l'expert<br>à partir de</th><th>Prix de l'expert<br>à cet état</th><th>Gain par jour</th></tr></thead><tbody>${D.mines.map((m,i)=>{const u=S.m[m.en]||{},nom=IT[m.en].fr;
+ return`<tr><td>${nom}</td><td><input class="c" data-m="${i}" data-c="n" inputmode="numeric" aria-label="Nombre de mines, ${nom}" value="${u.n||''}"></td><td><input class="c l" data-m="${i}" data-c="p" inputmode="decimal" aria-label="Production totale par heure, ${nom}" value="${u.p??''}"></td>${['rend','etat','prix','gain'].map(k=>`<td id="g_${k}${i}"></td>`).join('')}</tr>`}).join('')}</tbody></table>`}
+function renduGroupes(){parGroupe(S).forEach((g,i)=>{const p=(k,h)=>$('g_'+k+i).innerHTML=h,s=g.est||g.n&&!CMES[g.m.en]?'≈ ':'';
+ if(!g.n){for(const k of ['rend','etat','prix','gain'])p(k,'<span class="mut">–</span>');return}
+ p('rend',(g.est?'≈ ':'')+N(100*g.rend)+' %');p('etat',g.ok?`<b>${s}${g.etat} %</b>`:'<span class="tag ko">Jamais</span>');p('prix',g.ok?s+C(g.prix)+(g.kit?' (kit)':''):'–');p('gain',g.ok?s+C(g.gain):'–')})}
+$('formules').innerHTML=`<table class="gauche"><thead><tr><th>Type</th><th>Prix de l'expert</th></tr></thead><tbody>${D.mines.map(m=>`<tr><td>${IT[m.en].fr}</td><td>${N(PA)} + <b>${CMES[m.en]?'':'≈ '}${N(coefP(m))}</b> ÷ (qualité × bonus × état × QG²)</td></tr>`).join('')}</tbody></table>`;
+const nomMine=x=>`${IT[x.t].fr} ${P1(x.q)} %`;
+function renduSuivi(){const L=S.suivi.map((x,i)=>({...suivre(S,x,Date.now()),i})).sort((a,b)=>a.jours-b.jours);
+ $('n_tab').innerHTML=!L.length?'<p style="margin:0">Aucune mine suivie.</p>':`<table><thead><tr><th>Mine</th><th>État estimé</th><th>Payer l'expert<br>à partir de</th><th>À payer dans</th><th>Prix de l'expert<br>à cet état</th><th>Gain par jour</th><th></th></tr></thead><tbody>${L.map(r=>{const s=CMES[r.x.t]?'':'≈ ',j=r.jours;
+ return`<tr><td>${nomMine(r.x)}<br><small class="mut">${r.x.b>1?'bonus '+r.x.b.toLocaleString('fr-FR'):'sans bonus'}${r.x.qg?', près du QG':''}</small></td><td>${r.etat<=20?'<span class="tag ko">20 % ou moins</span>':N(r.etat)+' %'}</td><td>${r.ok?`<b>${s}${r.cible} %</b>`:'<span class="tag ko">Jamais</span>'}</td><td>${!r.ok?'–':j<=0?'<span class="tag ko">Maintenant</span>':j<1?N(Math.ceil(j*24))+' h':P1(j)+' jour'+(j>=2?'s':'')}</td><td>${r.ok?s+C(r.prix)+(r.kit?' (kit)':''):'–'}</td><td>${r.ok?s+C(r.gain):'–'}</td><td><button data-rep="${r.i}" aria-label="${nomMine(r.x)} : réparée">Réparée</button> <button data-ret="${r.i}" aria-label="${nomMine(r.x)} : retirer">Retirer</button></td></tr>`}).join('')}</tbody></table>`}
+$('n_t').innerHTML=$('r_t').innerHTML;$('n_qg').innerHTML=$('r_qg').innerHTML;
+$('n_ouvre').onclick=()=>{$('n_form').hidden=!$('n_form').hidden;$('n_msg').textContent='';if(!$('n_form').hidden)$('n_t').focus()};
+$('n_form').onsubmit=e=>{e.preventDefault();const q=val($('n_q').value,100),etat=val($('n_etat').value,100);if(!q||!etat){$('n_msg').textContent='Indique une qualité et un état plus grands que 0.';return}
+ S.suivi.push({t:$('n_t').value,q,b:val($('n_b').value,5.05)||0,qg:+$('n_qg').value,etat,d:Date.now()});$('n_q').value='';$('n_form').hidden=true;$('n_msg').textContent='';rendu()};
+$('n_tab').onclick=e=>{const b=e.target.dataset;if(b.rep)S.suivi[b.rep]={...S.suivi[b.rep],etat:100,d:Date.now()};else if(b.ret){if(!confirm(`Ne plus suivre ${nomMine(S.suivi[b.ret])} ?`))return;S.suivi.splice(b.ret,1)}else return;rendu()};
 function rendu(){const r=renduTout();tris();plis();return r}
-function renduTout(){renduMine();renduUne();renduTypes();
+function renduTout(){renduMine();renduUne();renduTypes();renduGroupes();renduSuivi();
  document.querySelectorAll('.date').forEach(e=>e.textContent='Prix du '+frd(S.dprix));const R=calc(S),vide=!R.nb&&!R.F.some(f=>f.niv);
  if(vide){$('accueil_c').innerHTML='<section><h2>Pour commencer</h2><p>Indique le nombre de tes mines dans <a href="#mines">Mes mines</a> et le niveau de tes usines dans <a href="#usines">Mes usines</a>. Les conseils apparaissent ici aussitôt.</p><p style="margin:0">Tu as déjà une sauvegarde ? Va dans <a href="#suivi">Prix et suivi</a>, puis « Restaurer une copie ».</p></section>';$('usines_c').innerHTML=$('suivi_c').innerHTML='';garde();return R}
  const d=jour(H);S.h=S.h.filter(x=>x.d!==d);S.h.push({d,g:R.gain,m:R.nb,u:R.F.reduce((a,f)=>a+f.niv,0)});S.h.sort((a,b)=>a.d<b.d?-1:1);garde();
@@ -226,6 +267,7 @@ function ligneAchat(a){const f=a.usine,m=a.mine,nom=f?`${f.fr} : ${f.niv?'monter
  return`<div class="act"><div><b>${nom}</b><p class="mut">Coûte ${C(a.cout)}, remboursée en ${J(a.jours)}${m?m.une===m.max*etatMoyen()?', à 100 % de qualité et sans compter les réparations':', sans compter les réparations':''}.</p></div><div class="plus">+${C(a.gain*24)} par jour</div></div>`}
 function renduAccueil(R){const c=conseils(S,R),m=c.manque,age=ecartJours(S.dprix,jour(new Date())),V=[];
  if(m)V.push(`<b>${m.fr}</b> : il en manque ${N(-m.s)} par heure, soit ${C(m.perte*24)} d'achats par jour.${m.aj?` ${N(m.aj)} mine${m.aj>1?'s':''} de plus couvrirai${m.aj>1?'en':''}t le besoin.`:''}`);
+ S.suivi.map(x=>suivre(S,x,Date.now())).filter(r=>r.ok&&r.jours<=0).forEach(r=>V.push(`<b>${nomMine(r.x)}</b> : état estimé ${N(r.etat)} %, tu peux payer l'expert. <a href="#mines">Voir</a>`));
  c.arret.forEach(f=>V.push(`<b>${f.fr}</b> : elle perd ${C(-f.marge*24)} par jour aux prix actuels. Arrête-la.`));
  if(c.vendre)V.push(`<b>${c.vendre.fr}</b> : bon moment pour vendre, prix ${P1(c.vendre.ec)} % au-dessus de la moyenne du mois.`);
  if(age>=2)V.push(`<b>Prix du marché</b> : ils ont ${N(age)} jours. <a href="#suivi">Mets-les à jour</a> avant un gros achat.`);
@@ -255,7 +297,7 @@ function coller(t){if(!t.value.trim())return;const r=lirePrix(t.value),man=D.ite
  S.prix={...S.prix,...r};S.dprix=jour(new Date());rendu();$('msg').innerHTML='<span class="tag ok">Prix mis à jour.</span>'+(man.length?' Ancien prix gardé pour : '+man.map(x=>x.fr).join(', ')+'.':'')}
 $('sauve').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='resources-sauvegarde-'+jour(new Date())+'.json';a.click()};
 $('rest').onclick=()=>$('fich').click();
-$('fich').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.f||!x.m||!x.prix||!Array.isArray(x.h))throw 0;S={...S,...x};S.r=regl(S.r);S.c={...CD,...S.c};S.p={...CP,...S.p};S.t={...S.t};S.ferme={...S.ferme};if(!S.txok){S.tax=S.tax||15;S.txok=1}formulaire();rendu()}catch(_){alert('Ce fichier n’est pas une sauvegarde valide. Rien n’a changé.')}e.target.value=''};
+$('fich').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.f||!x.m||!x.prix||!Array.isArray(x.h))throw 0;S={...S,suivi:[],...x};S.r=regl(S.r);S.c={...CD,...S.c};S.p={...CP,...S.p};S.t={...S.t};S.ferme={...S.ferme};S.suivi=propreSuivi(S.suivi);if(!S.txok){S.tax=S.tax||15;S.txok=1}formulaire();rendu()}catch(_){alert('Ce fichier n’est pas une sauvegarde valide. Rien n’a changé.')}e.target.value=''};
 // Onglets : l'adresse finit par #mines, #usines… ; sans rien, c'est l'accueil
 function onglet(){const h=location.hash.slice(1),o=[...document.querySelectorAll('[data-onglet]')].some(x=>x.dataset.onglet===h)?h:'accueil';
  document.querySelectorAll('[data-onglet]').forEach(x=>x.hidden=x.dataset.onglet!==o);

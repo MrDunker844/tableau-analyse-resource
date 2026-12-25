@@ -9,7 +9,7 @@ Décidé le 25/12/2026. Travail sur la branche `site-complet` ; le site en ligne
 | Onglet | Contenu |
 |---|---|
 | Accueil | Gain par jour, actions les plus utiles, alertes |
-| Mes mines | Une ligne par type : nombre, production, conseil de réparation. En dernier, quelques mines suivies une par une (facultatif) |
+| Mes mines | Une ligne par type : nombre, production, conseil de réparation. Puis la formule du prix de l'expert pour chaque type (demandé le 25/12/2026). En dernier, quelques mines suivies une par une (facultatif) |
 | Mes usines | Niveaux, marges, ressources manquantes |
 | Simulateur | Achats selon un budget, « Faut-il construire ? », tableaux actuels |
 | Prix et suivi | Mise à jour des prix, courbes, sauvegarde |
@@ -40,7 +40,7 @@ Une mine suivie est déjà comprise dans le nombre de mines de son type : elle n
 
 1. **Fait le 25/12/2026.** `modele.html` coupé en plusieurs fichiers dans `outils/page/`, page fabriquée identique.
 2. **Fait le 25/12/2026.** Onglets et accueil.
-3. Mines par type avec le conseil « payer l'expert à partir de », puis mines suivies. Contrôle : une ancienne sauvegarde se recharge sans perte.
+3. **Fait le 25/12/2026.** Mines par type avec le conseil « payer l'expert à partir de », puis mines suivies. Contrôle : une ancienne sauvegarde se recharge sans perte.
 4. Simulateur de budget.
 5. Courbes.
 

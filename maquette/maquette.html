@@ -34,6 +34,7 @@ td .c{width:64px;text-align:right;padding:4px 8px}td .c.l{width:96px}
 .verdict{margin-top:16px;padding:14px;border-radius:8px;background:var(--goodbg);color:var(--good)}.verdict b{font-size:19px}.verdict p{margin:4px 0 0;color:var(--ink)}
 svg{display:block;width:100%;height:auto}svg text{fill:var(--mut);font-size:12px}
 @media(max-width:820px){.cadre{display:block}nav{flex-direction:row;overflow-x:auto;padding:8px;border:0;border-bottom:1px solid var(--line)}nav strong,nav .prix{display:none}nav a{white-space:nowrap;gap:6px}main{padding:20px 16px 48px}.deux{grid-template-columns:minmax(0,1fr)}.gain b{font-size:36px}}
+.gauche th,.gauche td{text-align:left}
 </style></head><body>
 <div class="note">Maquette : les chiffres sont des exemples, pas ton compte. Les onglets se cliquent ; le reste est un dessin.</div>
 <div class="cadre"><nav aria-label="Onglets"><strong>Mon compte Resources</strong>
@@ -56,7 +57,26 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--mut);font-size:12px
 <section><h2><span id="tot"></span> mines, par type</h2>
 <div class="scroll"><table><thead><tr><th>Type</th><th>Nombre</th><th>Production<br>par heure</th><th>Rendement<br>moyen</th><th>Payer l'expert<br>à partir de</th><th>Prix de l'expert<br>à cet état</th><th>Gain par jour</th></tr></thead><tbody id="tm"></tbody></table></div>
 <p style="margin:16px 0 4px"><b>Comment t'en servir :</b> regarde l'état de la mine dans le jeu. S'il est égal ou inférieur au chiffre du tableau, paie l'expert. Sinon, attends. En boss, c'est gratuit : répare à chaque passage.</p>
-<p class="mut" style="margin:0">Rendement moyen : ta production comparée à des mines à 100 % sans bonus. Les conseils sont des moyennes pour le type. Gain par jour : en payant toujours l'expert ; tes passages en boss l'augmentent. « ≈ » : prix de l'expert supposé.</p></section>
+<p class="mut" style="margin:0">Rendement moyen : ta production comparée à des mines à 100 % sans bonus. Les conseils sont des moyennes pour le type. Gain par jour : en payant toujours l'expert ; tes passages en boss l'augmentent. « ≈ » : prix de l'expert supposé.</p>
+<h3 style="font-size:15px;margin:20px 0 4px">Formule du prix de l'expert, par type</h3>
+<div class="scroll"><table class="gauche"><thead><tr><th>Type</th><th>Prix de l'expert</th></tr></thead><tbody>
+<tr><td>Argile</td><td>1 538 813 + <b>1 206 313</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Pétrole brut</td><td>1 538 813 + <b>5 463 632</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Calcaire</td><td>1 538 813 + <b>644 234</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Gravier</td><td>1 538 813 + <b>458 106</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Minerai de fer</td><td>1 538 813 + <b>984 929</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Charbon</td><td>1 538 813 + <b>≈ 2 261 426</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Sable de quartz</td><td>1 538 813 + <b>≈ 3 499 704</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Chalcopyrite</td><td>1 538 813 + <b>7 068 029</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Bauxite</td><td>1 538 813 + <b>≈ 4 946 802</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Minerai de lithium</td><td>1 538 813 + <b>≈ 5 416 020</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Ilménite</td><td>1 538 813 + <b>≈ 5 810 412</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Minerai d'argent</td><td>1 538 813 + <b>≈ 6 233 523</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Minerai d'or</td><td>1 538 813 + <b>≈ 6 602 002</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Diamants bruts</td><td>1 538 813 + <b>≈ 7 228 220</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+<tr><td>Wolframite</td><td>1 538 813 + <b>3 938 162</b> ÷ (qualité × bonus × état × QG²)</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin:8px 0 0">80 % s'écrit 0,8. Bonus : 1 sans amélioration. QG : 1 hors de son rayon, 4,6 près d'un QG niveau 4. « ≈ » : supposé, aucun relevé.</p></section>
 <section><div class="barre"><div><h2 style="margin:0">Mines suivies une par une</h2><span class="mut">Facultatif, pour quelques mines importantes seulement.</span></div><button id="aj">Ajouter une mine</button></div>
 <div class="champs" id="form" hidden style="margin-bottom:20px"><label>Type<select><option>Wolframite</option></select></label><label>Qualité (%)<input></label><label>Bonus (0 si aucun)<input value="0"></label><label>Près du QG<select><option>Non</option><option>Oui</option></select></label><label>État aujourd'hui (%)<input value="100"></label><button class="main">Enregistrer</button></div>
 <p class="mut" style="margin:0">Aucune mine suivie.</p></section></div>

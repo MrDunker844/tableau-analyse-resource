@@ -77,3 +77,12 @@ Prix du 22/12/2026, transport 15 %.
 | **Gain net** | **38,8 M** | **47,3 M** |
 
 Accidents, attaques et défense ne sont pas comptés.
+
+## Le conseil par type de mine
+
+Dans l'onglet **Mes mines**, la page cherche l'état auquel payer l'expert rapporte le plus, pour une mine **moyenne** de chaque type.
+
+- Elle part de ta production totale : production ÷ (nombre × production à 100 %).
+- Elle suppose que tes mines sont en moyenne à l'état donné par « Réparée tous les (jours) », soit 90 % pour 5 jours.
+- Elle suppose les mines **hors du rayon du QG**. Près du QG, l'expert coûte beaucoup moins cher : utilise « Calcul pour une mine ».
+- Une mine bien meilleure que la moyenne se répare un peu plus tôt, une mauvaise un peu plus tard.

@@ -8,8 +8,10 @@ La page a cinq onglets, dans le menu à gauche (en haut sur un petit écran).
 |---|---|---|
 | Accueil | Gain par jour | Ton gain par jour, par heure et par semaine, réparations non comptées |
 | Accueil | À faire en premier | Les 3 achats remboursés le plus vite, dans ton objectif de remboursement |
-| Accueil | À surveiller | Ressource manquante, usine à arrêter, ressource à vendre, prix trop anciens |
-| Mes mines | Nombre et production, par type | Ta saisie des mines |
+| Accueil | À surveiller | Mine suivie à réparer, ressource manquante, usine à arrêter, ressource à vendre, prix trop anciens |
+| Mes mines | Mes mines par type | Ta saisie, et à partir de quel état payer l'expert. Voir [05](05-calcul-dune-mine.md) |
+| Mes mines | Formule du prix de l'expert, par type | La formule de chaque type. Voir [06](06-prix-du-payment.md) |
+| Mes mines | Mines suivies une par une | Facultatif : l'état estimé de quelques mines, et quand payer l'expert |
 | Mes usines | Mes niveaux | Ta saisie : niveau de joueur, taxe, usines |
 | Mes usines | Ce que rapportent mes usines | La marge et le délai de remboursement. Voir [08](08-usines.md) |
 | Mes usines | Production et besoins | Ce que tu produis, ce que tes usines consomment, et la différence |

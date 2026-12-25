@@ -32,6 +32,16 @@
  */
 
 /**
+ * @typedef {Object} MineSuivie Une mine suivie en détail (facultatif)
+ * @property {string} t Type (nom anglais)
+ * @property {number} q Qualité en %
+ * @property {number} b Bonus d'amélioration, 0 si aucun
+ * @property {number} qg Niveau du QG si elle est dans son rayon, sinon 0
+ * @property {number} etat État en % au moment d
+ * @property {number} d Moment de la saisie ou de la réparation, en millisecondes
+ */
+
+/**
  * @typedef {Object} Releve Un jour de « Ma progression »
  * @property {string} d Date AAAA-MM-JJ
  * @property {number} g Gain par heure
@@ -43,6 +53,7 @@
  * @typedef {Object} Sauvegarde Tout ce qui est enregistré (clé resources-compte-v1)
  * @property {Object<string, number>} f Niveau de chaque usine
  * @property {Object<string, MesMines>} m Mines de chaque type
+ * @property {MineSuivie[]} suivi Mines suivies une par une
  * @property {number|null} plv Niveau de joueur
  * @property {number} tax Taxe de transport sur les achats, en %
  * @property {Object<string, Prix>} prix Prix du marché

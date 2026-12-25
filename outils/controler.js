@@ -1,5 +1,5 @@
 // Contrôle les calculs, puis que les fichiers livrés et la documentation sont à jour. Usage : node controler.js
-const fs=require('fs'),path=require('path'),{charge,lignes,page,RACINE}=require('./commun.js'),{D,calc,lirePrix,rentab,prixPay,semaine,optimal,parType,valeur,ordre,conseils,ecartJours,PA,CMES}=charge(),REF=require('./reference.json');
+const fs=require('fs'),path=require('path'),{charge,lignes,page,RACINE}=require('./commun.js'),{D,calc,lirePrix,rentab,prixPay,semaine,optimal,parType,valeur,ordre,conseils,ecartJours,parGroupe,propreSuivi,suivre,PA,CMES}=charge(),REF=require('./reference.json');
 const DP=D.prix;D.prix=REF.prix; // prix figés : actualiser les prix ne change pas les résultats attendus
 const K='Maintenance Kit';let bad=0,n=0;
 const eq=(k,a,b,t=1e-6)=>{n++;if(!(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)))){bad++;console.log('ECART',k,a,'attendu',b)}};
@@ -52,6 +52,15 @@ eq('3 achats',c.achats.length,3);c.achats.forEach((a,i)=>{eq('achat '+i,a.jours,
 eq('manque',c.manque.perte,Math.max(...R7.B.map(b=>b.perte)));eq('objectif trop court',conseils({...S7,r:{n:5,cible:1e-9}},R7).achats.length,0);
 const P8={...D.prix,Bricks:[1,1],Clay:[200,100]},S8={f:{'Brick Factory':1},m:{Clay:{n:9}},tax:0,prix:P8},c8=conseils(S8,calc(S8));eq('usine à arrêter',+(c8.arret[0].en==='Brick Factory'),1);eq('à vendre',+(c8.vendre.en==='Clay'),1);
 eq('écart de jours',ecartJours('2026-12-22','2027-01-01'),10)}
+// 7 ter. mines par type et mines suivies
+{const S9={f:{},m:{Clay:{n:90,p:136323},Coal:{n:10},Ilmenite:{n:3}},tax:12,prix:D.prix,r:{n:5}},G=parGroupe(S9),g=e=>G.find(x=>x.m.en===e),a=g('Clay'),qa=136323/90/1530/.9;
+eq('rendement',a.rend,136323/137700);eq('prix au seuil',a.prix,PA+CMES.Clay[0]/(qa*a.etat/100));
+// meilleur état retrouvé par une simulation séparée, pas de 6 h
+{let best=-Infinity,et;for(let k=1;k<80;k++){let pr=0;for(let i=0;i<k;i++)pr+=1530*qa*6*(1-.01*(i+.5));const net=(pr*D.prix.Clay[0]-(PA+CMES.Clay[0]/(qa*(1-.01*k))))/(k/4);if(net>best){best=net;et=100-k}}eq('meilleur état',a.etat,et);eq('gain du type',a.gain,best*90)}
+G.filter(x=>x.n&&x.ok&&!x.kit).forEach(x=>eq('formule affichée '+x.m.en,PA+(CMES[x.m.en]?CMES[x.m.en][0]:659488*(x.m.prix/1e6)**.315)/(x.q*x.etat/100),x.prix));
+eq('sans production',g('Coal').rend,.9);eq('estimé',+g('Coal').est,1);eq('type absent',g('Gravel').n,0);eq('jamais rentable',+(optimal(S9,{t:'Ilmenite',q:5,b:0,qg:0,rep:'pay',n:5}).net>0),0);
+const x={t:'Clay',q:85,b:0,qg:0,etat:100,d:1e12},s=suivre(S9,x,1e12+3*864e5);eq('état après 3 jours',s.etat,88);eq('jours restants',s.jours,(88-s.cible)/4);eq('état jamais négatif',suivre(S9,x,1e12+99*864e5).etat,0);
+eq('suivi invalide',propreSuivi([null,{t:'<b>',q:5,d:1},{t:'Clay',q:0,d:1},x]).length,1);eq('suivi absent',propreSuivi(undefined).length,0)}
 // 8. fichiers livrés et documentation à jour
 D.prix=DP;const vrai=(k,ok)=>{n++;if(!ok){bad++;console.log('ECART',k)}},lire=f=>fs.existsSync(path.join(RACINE,f))?fs.readFileSync(path.join(RACINE,f),'utf8'):'';
 vrai('resource.html diffère de outils/page : lancer node construire.js',lire('resource.html')===page());

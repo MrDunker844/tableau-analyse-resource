@@ -60,6 +60,15 @@ function ordre(V,sens){return V.map((v,i)=>i).sort((i,j)=>{const a=V[i],b=V[j];i
 function conseils(S,R){const par=(a,b)=>a.jours-b.jours,cible=(S.r&&S.r.cible)||365,mine=R.M.filter(m=>m.ok&&m.jours>0&&m.jours<=cible).sort(par)[0];
  return{achats:[...R.F.filter(f=>f.ok&&f.jours<=cible).map(f=>({usine:f,cout:f.cout,gain:f.gain,jours:f.jours})),...(mine?[{mine,cout:mine.cout,gain:mine.rev,jours:mine.jours}]:[])].sort(par).slice(0,3),
   manque:R.B.filter(b=>b.s<-1e-9).sort((a,b)=>b.perte-a.perte)[0],arret:R.F.filter(f=>f.niv&&f.marge<0),vendre:R.B.filter(b=>b.s>0&&b.ec>=3).sort((a,b)=>b.ec-a.ec)[0]}}
+// Conseil moyen par type de mine possédé. rend = production comparée à des mines à 100 % sans bonus, usure comprise ; q = la même sans usure.
+// Le calcul part de q (rythme de réparation supposé, comme dans calc), hors rayon du QG. gain : par jour, pour toutes les mines du type.
+function parGroupe(S){const us=1-.02*Math.min(19,Math.max(1,(S.r&&S.r.n)||5));
+ return D.mines.map(m=>{const u=S.m[m.en]||{},n=u.n||0;if(!n)return{m,n};const est=u.p==null||u.p==='',rend=est?us:u.p/(n*m.max),O=optimal(S,{t:m.en,q:100*rend/us,b:0,qg:0,rep:'pay',n:5});
+  return{m,n,est,rend,q:rend/us,etat:O.etat,prix:O.prix,kit:O.kit,gain:O.net/7*n,ok:O.net>0}})}
+// Mines suivies : {t type, q qualité, b bonus, qg, etat au moment d, d en millisecondes}. Garde seulement les lignes valables.
+const propreSuivi=a=>(Array.isArray(a)?a:[]).filter(x=>x&&IT[x.t]&&D.mines.some(m=>m.en===x.t)&&+x.q>0&&+x.d>0).map(x=>({t:x.t,q:Math.min(100,+x.q),b:Math.min(5.05,+x.b||0),qg:QG[+x.qg]?+x.qg:0,etat:Math.min(100,+x.etat||100),d:+x.d}));
+// État estimé maintenant (−4 % par jour), état où payer l'expert, et jours restants d'ici là (0 ou moins : maintenant)
+function suivre(S,x,t){const O=optimal(S,{...x,rep:'pay',n:5}),etat=Math.max(0,x.etat-4*Math.max(0,t-x.d)/864e5);return{x,etat,cible:O.etat,jours:(etat-O.etat)/4,prix:O.prix,kit:O.kit,gain:O.net/7,ok:O.net>0}}
 // Nombre de jours entre deux dates AAAA-MM-JJ
 const ecartJours=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 //FIN
