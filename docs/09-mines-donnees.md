@@ -24,4 +24,6 @@ Maximum par heure : qualité 100 %, état 100 %, sans bonus. Prix du marché au 
 
 > Prix réel d'une mine = prix de base × (1 + nombre total de mines ÷ 50)
 
-Avec 43 mines : prix de base × 1,86.
+Avec 43 mines : prix de base × 1,86. Avec 300 mines : × 7.
+
+C'est le **total** de tes mines qui compte, tous types confondus. Vérifié le 25/12/2026 avec deux calculateurs de joueurs : Miners' Toolkit (15 types, de 1 à 1 000 mines) et KENTASSO (argile, 0 à 300 mines). Aucune page officielle trouvée.

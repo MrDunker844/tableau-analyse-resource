@@ -64,6 +64,9 @@ ul.liste{margin:0;padding:0;list-style:none}.liste li{padding:10px 0;border-top:
 <div id="usines_c"></div></div>
 
 <div data-onglet="simulateur" hidden><h1>Simulateur</h1><p class="mut">Clique sur le titre d'une section pour la fermer ou l'ouvrir.</p>
+<section id="s_budget"><h2>J'ai un budget, j'achète quoi ?</h2>
+<div class="champs"><label>Mon budget (en milliards)<input id="b_montant" inputmode="decimal"></label></div>
+<div id="b_res" aria-live="polite"></div></section>
 <section id="rent"><h2>Faut-il construire cette mine ?</h2><p class="mut">Remplis ce que tu vois sur place. Le verdict change aussitôt.</p>
 <div class="champs">
 <label>Type de mine<select id="r_t"></select></label>
@@ -178,6 +181,17 @@ const propreGroupes=(g,suivi)=>[...(Array.isArray(g)?g:[]),...(Array.isArray(sui
 function groupe(S,g){const O=optimal(S,{t:g.t,q:g.q,b:g.b,qg:g.qg,rep:'pay',n:5});return{g,etat:O.etat,prix:O.prix,kit:O.kit,gain:O.net/7*g.n,ok:O.net>0}}
 // Types où les groupes contiennent plus de mines que le total saisi
 const groupesEnTrop=S=>D.mines.map(m=>({m,g:S.groupes.reduce((a,x)=>a+(x.t===m.en?x.n:0),0),n:(S.m[m.en]||{}).n||0})).filter(x=>x.g>x.n);
+// Achats pour un budget (en crédits) : prend à chaque tour l'achat payable remboursé le plus vite, dans l'objectif de remboursement, puis recalcule tout.
+// Une usine peut monter de plusieurs niveaux ; une seule mine par type, à la qualité q (%), hors QG, sans amélioration, réparée par l'expert. gain : par jour.
+const TOURS=300;
+function acheter(S0,montant,q){const S={...S0,f:{...S0.f},m:{...S0.m}},cible=(S.r&&S.r.cible)||365,n=(S.r&&S.r.n)||5,us=1-.02*Math.min(19,Math.max(1,n)),L=new Map();let reste=montant,tours=0;
+ for(;tours<TOURS;tours++){const C=[...calc(S).F.filter(f=>f.ok).map(f=>({k:f.en,usine:f,cout:f.cout,gain:f.gain*24,jours:f.jours})),
+   ...rentab(S,{n,cible,qg:0,tu:0,rep:'pay'}).filter(m=>!L.has('mine '+m.en)&&(!S.plv||S.plv>=m.lv)).map(m=>{const a=m.a(q);return{k:'mine '+m.en,mine:m,cout:m.cout,gain:a.g,jours:a.jours}})].filter(a=>a.jours<=cible&&a.cout<=reste);
+  if(!C.length)break;const a=C.reduce((x,y)=>y.jours<x.jours?y:x),l=L.get(a.k)||{usine:a.usine,mine:a.mine,de:a.usine?a.usine.niv:0,a:a.usine?a.usine.niv:0,cout:0,gain:0};
+  l.a++;l.cout+=a.cout;l.gain+=a.gain;l.jours=l.cout/l.gain;L.set(a.k,l);reste-=a.cout;
+  if(a.usine)S.f[a.k]=(S.f[a.k]||0)+1;else{const e=a.mine.en,u=S.m[e]||{};S.m[e]={...u,n:(u.n||0)+1,...(u.p!=null&&u.p!==''?{p:+u.p+a.mine.max*q/100*us}:{})}}}
+ const achats=[...L.values()].sort((x,y)=>x.jours-y.jours);
+ return{achats,reste,cout:montant-reste,gain:achats.reduce((s,a)=>s+a.gain,0),plein:tours===TOURS,fin:S}}
 // Nombre de jours entre deux dates AAAA-MM-JJ
 const ecartJours=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 //FIN
@@ -188,7 +202,7 @@ try{const x=JSON.parse(localStorage.getItem(KEY));if(x){S={...S,...x};if(D.date>
 S.r=regl(S.r);S.c={...CD,...S.c};S.p={...CP,...S.p};S.t={...S.t};S.ferme={...S.ferme};S.groupes=propreGroupes(S.groupes,S.suivi);delete S.suivi;if(!S.txok){S.tax=S.tax||15;S.txok=1}
 const fr=IT_=>IT[IT_].fr,N=x=>Math.round(x).toLocaleString('fr-FR'),P1=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1});
 const C=x=>{const a=Math.abs(x);for(const[u,l]of[[1e12,' T'],[1e9,' Md'],[1e6,' M'],[1e4,' k']])if(a>=u)return P1(x/(u===1e4?1e3:u))+l;return N(x)};
-const J=x=>x<1?'moins d’un jour':P1(x)+' jours';
+const J=x=>x<1?'moins d’un jour':P1(x)+' jour'+(x>=2?'s':'');
 const val=(s,max)=>{const v=parseFloat(String(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.'));return v>=0?Math.min(v,max||1e15):null};
 function garde(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('alerte').textContent='Enregistrement impossible dans ce navigateur : télécharge une copie avant de fermer.'}}
 function formulaire(){
@@ -196,7 +210,7 @@ function formulaire(){
  tableMines();
  for(const k in CP)$('p_'+k).value=S.p[k]??'';for(const k in CD)$('u_'+k).value=S.c[k]??'';$('u_tax').value=S.tax;
  for(const k of ['t','aff','qg','rep','n','tu','cible'])$('r_'+k).value=S.r[k]??'';
- $('plv').value=S.plv??'';$('tax').value=S.tax}
+ $('b_montant').value=S.budget?String(S.budget).replace('.',','):'';$('plv').value=S.plv??'';$('tax').value=S.tax}
 $('r_t').innerHTML=D.mines.map(m=>`<option value="${m.en}">${IT[m.en].fr}</option>`).join('');
 $('u_t').innerHTML=$('r_t').innerHTML;
 $('p_qg').innerHTML=$('u_qg').innerHTML=$('r_qg').innerHTML=QG.map((x,i)=>`<option value="${i}">${i?`Dans son rayon, QG niveau ${i} (×${P1(x)})`:'Hors de son rayon'}</option>`).join('');
@@ -241,6 +255,14 @@ function tris(){document.querySelectorAll('[data-tri]').forEach(z=>{const tb=z.q
 function plis(){document.querySelectorAll('[data-onglet]:not([data-onglet=accueil]) section:not(#prix)').forEach(s=>{const h=s.querySelector('h2');let b=h.querySelector('.pli');
  if(!b){b=document.createElement('button');b.className='pli';b.textContent=h.textContent;b.onclick=()=>{const k=b.textContent;if(S.ferme[k])delete S.ferme[k];else S.ferme[k]=1;plis();garde()};h.textContent='';h.append(b)}
  const f=!!S.ferme[b.textContent];s.classList.toggle('ferme',f);b.setAttribute('aria-expanded',!f)})}
+// Simulateur « J'ai un budget, j'achète quoi ? »
+const QMINE=70;
+function renduBudget(){if(!S.budget){$('b_res').innerHTML='<p class="mut" style="margin:12px 0 0">Indique ton budget pour voir les achats conseillés.</p>';return}
+ const r=acheter(S,S.budget*1e9,QMINE),niv=a=>a.de?a.a-a.de>1?`du niveau ${N(a.de)} au niveau ${N(a.a)}`:`monter au niveau ${N(a.a)}`:a.a>1?`construire, puis monter au niveau ${N(a.a)}`:'construire';
+ if(!r.achats.length){$('b_res').innerHTML=`<div class="verdict"><b>Aucun achat à ce prix</b><p>Rien n'est à la fois dans ton budget et remboursé en ${DUR(S.r.cible)}.</p></div>`;return}
+ $('b_res').innerHTML=`<div class="scroll" style="margin-top:16px"><table><thead><tr><th>Achat, du plus vite remboursé au plus lent</th><th>Prix</th><th>Gain par jour</th><th>Remboursé en</th></tr></thead><tbody>${r.achats.map(a=>`<tr><td>${a.usine?`${a.usine.fr} : ${niv(a)}`:`${IT[a.mine.en].fr} : 1 mine<br><small class="mut">si le scanner affiche ${QMINE} %</small>`}</td><td>${C(a.cout)}</td><td>${a.mine&&!CMES[a.mine.en]?'≈ ':''}+${C(a.gain)}</td><td>${J(a.jours)}</td></tr>`).join('')}</tbody></table></div>
+ <div class="verdict ok"><b>+${C(r.gain)} par jour pour ${C(r.cout)}</b><p>Il te reste ${C(r.reste)}.${r.plein?` La liste s'arrête à ${TOURS} achats.`:''}</p></div>
+ <p class="mut" style="margin:12px 0 0">Seulement ce qui est remboursé en ${DUR(S.r.cible)}, avec les prix actuels. Une seule mine par type, réparée par l'expert tous les ${N(S.r.n||5)} jours. « ≈ » : prix de l'expert supposé.</p>`}
 // Onglet « Mes mines ». Le tableau par type est créé une fois ; renduGroupes ne change que les résultats, pour ne pas gêner la saisie.
 function tableMines(){$('fm').innerHTML=`<table><thead><tr><th>Type</th><th>Nombre</th><th>Production<br>totale par heure</th><th>Rendement<br>moyen</th><th>Payer l'expert<br>à partir de</th><th>Prix de l'expert<br>à cet état</th><th>Gain par jour</th></tr></thead><tbody>${D.mines.map((m,i)=>{const u=S.m[m.en]||{},nom=IT[m.en].fr;
  return`<tr><td>${nom}</td><td><input class="c" data-m="${i}" data-c="n" inputmode="numeric" aria-label="Nombre de mines, ${nom}" value="${u.n||''}"></td><td><input class="c l" data-m="${i}" data-c="p" inputmode="decimal" aria-label="Production totale par heure, ${nom}" value="${u.p??''}"></td>${['rend','etat','prix','gain'].map(k=>`<td id="g_${k}${i}"></td>`).join('')}</tr>`}).join('')}</tbody></table>`}
@@ -263,7 +285,7 @@ $('n_form').onsubmit=e=>{e.preventDefault();const g=propreGroupes([{n:val($('n_n
  if(!g){$('n_msg').textContent='Indique un nombre de mines et une qualité plus grands que 0.';return}
  if(modif===null)S.groupes.push(g);else S.groupes[modif]=g;fermeGroupe();rendu()};
 function rendu(){const r=renduTout();tris();plis();return r}
-function renduTout(){renduMine();renduUne();renduTypes();renduGroupes();renduGroupesMines();
+function renduTout(){renduMine();renduUne();renduTypes();renduGroupes();renduGroupesMines();renduBudget();
  document.querySelectorAll('.date').forEach(e=>e.textContent='Prix du '+frd(S.dprix));const R=calc(S),vide=!R.nb&&!R.F.some(f=>f.niv);
  if(vide){$('accueil_c').innerHTML='<section><h2>Pour commencer</h2><p>Indique le nombre de tes mines dans <a href="#mines">Mes mines</a> et le niveau de tes usines dans <a href="#usines">Mes usines</a>. Les conseils apparaissent ici aussitôt.</p><p style="margin:0">Tu as déjà une sauvegarde ? Va dans <a href="#suivi">Prix et suivi</a>, puis « Restaurer une copie ».</p></section>';$('usines_c').innerHTML=$('suivi_c').innerHTML='';garde();return R}
  const d=jour(H);S.h=S.h.filter(x=>x.d!==d);S.h.push({d,g:R.gain,m:R.nb,u:R.F.reduce((a,f)=>a+f.niv,0)});S.h.sort((a,b)=>a.d<b.d?-1:1);garde();
@@ -284,7 +306,7 @@ function renduAccueil(R){const c=conseils(S,R),m=c.manque,age=ecartJours(S.dprix
  <div class="deux"><section><h2>À faire en premier</h2>${c.achats.map(ligneAchat).join('')||`<p style="margin:0">Aucun achat n'est remboursé en ${DUR(S.r.cible)}.</p>`}</section>
  <section><h2>À surveiller</h2><ul class="liste">${V.map(x=>`<li>${x}</li>`).join('')||'<li>Rien à signaler.</li>'}</ul></section></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-u]');if(!b)return;const f=D.usines[b.dataset.u];S.f[f.en]=Math.max(0,(S.f[f.en]||0)+ +b.dataset.d);b.parentNode.querySelector('input').value=S.f[f.en];rendu()});
-document.addEventListener('input',e=>{const t=e.target,x=t.dataset;if(x.u)S.f[D.usines[x.u].en]=Math.floor(val(t.value,9999)||0);else if(x.m){const k=D.mines[x.m].en,v=val(t.value);S.m[k]={...S.m[k],[x.c]:x.c==='n'?Math.floor(v||0):v}}else if(t.id==='u_tax'||t.id==='tax'){S.tax=val(t.value,100)||0;const a=$(t.id==='tax'?'u_tax':'tax');a.value=S.tax}else if(t.id.startsWith('p_')){const k=t.id.slice(2);S.p[k]=k==='rep'?t.value:k==='q'?val(t.value,100):k==='b'?val(t.value,5.05)||0:+t.value}else if(t.id.startsWith('u_')){const k=t.id.slice(2);S.c[k]=k==='t'||k==='rep'?t.value:k==='q'?val(t.value,100):k==='b'?val(t.value,5.05)||0:k==='n'?Math.min(19,Math.max(1,Math.floor(val(t.value)||5))):+t.value}else if(t.id.startsWith('r_')){const k=t.id.slice(2);S.r[k]=k==='t'||k==='rep'?t.value:k==='aff'?val(t.value,100):k==='n'?Math.min(19,Math.max(1,Math.floor(val(t.value)||5))):k==='cible'?Math.max(1,Math.floor(val(t.value)||365)):+t.value}else if(t.id==='plv')S.plv=val(t.value);else if(t.id==='colle'){coller(t);return}else return;rendu()});
+document.addEventListener('input',e=>{const t=e.target,x=t.dataset;if(x.u)S.f[D.usines[x.u].en]=Math.floor(val(t.value,9999)||0);else if(x.m){const k=D.mines[x.m].en,v=val(t.value);S.m[k]={...S.m[k],[x.c]:x.c==='n'?Math.floor(v||0):v}}else if(t.id==='u_tax'||t.id==='tax'){S.tax=val(t.value,100)||0;const a=$(t.id==='tax'?'u_tax':'tax');a.value=S.tax}else if(t.id.startsWith('p_')){const k=t.id.slice(2);S.p[k]=k==='rep'?t.value:k==='q'?val(t.value,100):k==='b'?val(t.value,5.05)||0:+t.value}else if(t.id.startsWith('u_')){const k=t.id.slice(2);S.c[k]=k==='t'||k==='rep'?t.value:k==='q'?val(t.value,100):k==='b'?val(t.value,5.05)||0:k==='n'?Math.min(19,Math.max(1,Math.floor(val(t.value)||5))):+t.value}else if(t.id.startsWith('r_')){const k=t.id.slice(2);S.r[k]=k==='t'||k==='rep'?t.value:k==='aff'?val(t.value,100):k==='n'?Math.min(19,Math.max(1,Math.floor(val(t.value)||5))):k==='cible'?Math.max(1,Math.floor(val(t.value)||365)):+t.value}else if(t.id==='b_montant')S.budget=val(t.value,1e6);else if(t.id==='plv')S.plv=val(t.value);else if(t.id==='colle'){coller(t);return}else return;rendu()});
 // Navigation au clavier dans la saisie
 const cases=t=>[...t.closest('section').querySelectorAll('input')];
 function voisine(t,k){const T=cases(t),i=T.indexOf(t);if(k==='Enter')return T[i+1];
@@ -292,7 +314,7 @@ function voisine(t,k){const T=cases(t),i=T.indexOf(t);if(k==='Enter')return T[i+
  if(k==='ArrowUp'||k==='ArrowDown'){const s=k==='ArrowDown'?1:-1,B=A.filter(a=>(a.y-o.y)*s>8);if(!B.length)return;
   const y=pres(B,a=>Math.abs(a.y-o.y)).y;return pres(B.filter(a=>Math.abs(a.y-y)<8),a=>Math.abs(a.x-o.x)).e}
  const s=k==='ArrowRight'?1:-1,B=A.filter(a=>Math.abs(a.y-o.y)<8&&(a.x-o.x)*s>0);return B.length?pres(B,a=>Math.abs(a.x-o.x)).e:T[i+s]}
-for(const z of ['s_mines','s_groupes','s_usines','rent','une','types'])$(z).addEventListener('keydown',e=>{const t=e.target;if(t.tagName!=='INPUT'||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey&&e.key!=='+')return;
+for(const z of ['s_budget','s_mines','s_groupes','s_usines','rent','une','types'])$(z).addEventListener('keydown',e=>{const t=e.target;if(t.tagName!=='INPUT'||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey&&e.key!=='+')return;
  if(t.dataset.u&&(e.key==='+'||e.key==='-')){e.preventDefault();t.parentNode.querySelector(`button[data-d="${e.key==='+'?1:-1}"]`).click();t.select();return}
  if(e.key==='Enter'&&t.form)return; // Entrée enregistre le groupe
  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter'].includes(e.key))return;
@@ -300,13 +322,13 @@ for(const z of ['s_mines','s_groupes','s_usines','rent','une','types'])$(z).addE
  const a=t.selectionStart,b=t.selectionEnd,L=t.value.length,tout=a===0&&b===L;
  if(!tout&&(e.key==='ArrowLeft'&&(a>0||a!==b)||e.key==='ArrowRight'&&(b<L||a!==b)))return;
  e.preventDefault();const n=voisine(t,e.key);if(n){n.focus();n.select();n.scrollIntoView({block:'nearest'})}});
-for(const z of ['s_mines','s_groupes','s_usines','rent','une','types'])$(z).addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()});
+for(const z of ['s_budget','s_mines','s_groupes','s_usines','rent','une','types'])$(z).addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()});
 function coller(t){if(!t.value.trim())return;const r=lirePrix(t.value),man=D.items.filter(x=>!r[x.en]);t.value='';
  if(man.length>5){$('msg').innerHTML='<span class="tag ko">Prix non reconnus, rien n’a changé. Copie bien toute la page avec Ctrl+A.</span>';return}
  S.prix={...S.prix,...r};S.dprix=jour(new Date());rendu();$('msg').innerHTML='<span class="tag ok">Prix mis à jour.</span>'+(man.length?' Ancien prix gardé pour : '+man.map(x=>x.fr).join(', ')+'.':'')}
 $('sauve').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='resources-sauvegarde-'+jour(new Date())+'.json';a.click()};
 $('rest').onclick=()=>$('fich').click();
-$('fich').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.f||!x.m||!x.prix||!Array.isArray(x.h))throw 0;S={...S,groupes:[],...x};S.r=regl(S.r);S.c={...CD,...S.c};S.p={...CP,...S.p};S.t={...S.t};S.ferme={...S.ferme};S.groupes=propreGroupes(S.groupes,S.suivi);delete S.suivi;if(!S.txok){S.tax=S.tax||15;S.txok=1}fermeGroupe();formulaire();rendu()}catch(_){alert('Ce fichier n’est pas une sauvegarde valide. Rien n’a changé.')}e.target.value=''};
+$('fich').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.f||!x.m||!x.prix||!Array.isArray(x.h))throw 0;S={...S,groupes:[],budget:null,...x};S.r=regl(S.r);S.c={...CD,...S.c};S.p={...CP,...S.p};S.t={...S.t};S.ferme={...S.ferme};S.groupes=propreGroupes(S.groupes,S.suivi);delete S.suivi;if(!S.txok){S.tax=S.tax||15;S.txok=1}fermeGroupe();formulaire();rendu()}catch(_){alert('Ce fichier n’est pas une sauvegarde valide. Rien n’a changé.')}e.target.value=''};
 // Onglets : l'adresse finit par #mines, #usines… ; sans rien, c'est l'accueil
 function onglet(){const h=location.hash.slice(1),o=[...document.querySelectorAll('[data-onglet]')].some(x=>x.dataset.onglet===h)?h:'accueil';
  document.querySelectorAll('[data-onglet]').forEach(x=>x.hidden=x.dataset.onglet!==o);

@@ -1,5 +1,5 @@
 function rendu(){const r=renduTout();tris();plis();return r}
-function renduTout(){renduMine();renduUne();renduTypes();renduGroupes();renduGroupesMines();
+function renduTout(){renduMine();renduUne();renduTypes();renduGroupes();renduGroupesMines();renduBudget();
  document.querySelectorAll('.date').forEach(e=>e.textContent='Prix du '+frd(S.dprix));const R=calc(S),vide=!R.nb&&!R.F.some(f=>f.niv);
  if(vide){$('accueil_c').innerHTML='<section><h2>Pour commencer</h2><p>Indique le nombre de tes mines dans <a href="#mines">Mes mines</a> et le niveau de tes usines dans <a href="#usines">Mes usines</a>. Les conseils apparaissent ici aussitôt.</p><p style="margin:0">Tu as déjà une sauvegarde ? Va dans <a href="#suivi">Prix et suivi</a>, puis « Restaurer une copie ».</p></section>';$('usines_c').innerHTML=$('suivi_c').innerHTML='';garde();return R}
  const d=jour(H);S.h=S.h.filter(x=>x.d!==d);S.h.push({d,g:R.gain,m:R.nb,u:R.F.reduce((a,f)=>a+f.niv,0)});S.h.sort((a,b)=>a.d<b.d?-1:1);garde();

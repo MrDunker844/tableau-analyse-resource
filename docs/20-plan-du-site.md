@@ -41,7 +41,7 @@ Un groupe est déjà compris dans le nombre de mines de son type : il n'est jama
 1. **Fait le 25/12/2026.** `modele.html` coupé en plusieurs fichiers dans `outils/page/`, page fabriquée identique.
 2. **Fait le 25/12/2026.** Onglets et accueil.
 3. **Fait le 25/12/2026.** Mines par type avec le conseil « payer l'expert à partir de », puis groupes de mines (à la place des mines suivies une par une). Contrôle : une ancienne sauvegarde se recharge sans perte.
-4. Simulateur de budget.
+4. **Fait le 25/12/2026.** Simulateur de budget.
 5. Courbes.
 
 À chaque étape : 0 écart, puis essai dans un vrai navigateur.

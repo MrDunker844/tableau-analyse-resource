@@ -15,6 +15,8 @@
 ## Joueurs
 
 - [Miners' Toolkit : prix du marché](https://r.jakumo.org/resource/market)
+- [Miners' Toolkit : prix des mines](https://r.jakumo.org/mine)
+- [KENTASSO : prix des mines](https://kentasso.ru/en/resources-game/tools/mines-cost/)
 - [Miners' Toolkit : centre technique](https://r.jakumo.org/building/116-tech-center)
 - [KENTASSO : centre technique](https://kentasso.ru/en/resources-game/base/specialbuildings/tech-center/)
 - [Guide EVA](https://resources-game.ch/userDocs/EVA_en.pdf), en partie périmé

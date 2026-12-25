@@ -38,6 +38,9 @@
 <div id="usines_c"></div></div>
 
 <div data-onglet="simulateur" hidden><h1>Simulateur</h1><p class="mut">Clique sur le titre d'une section pour la fermer ou l'ouvrir.</p>
+<section id="s_budget"><h2>J'ai un budget, j'achète quoi ?</h2>
+<div class="champs"><label>Mon budget (en milliards)<input id="b_montant" inputmode="decimal"></label></div>
+<div id="b_res" aria-live="polite"></div></section>
 <section id="rent"><h2>Faut-il construire cette mine ?</h2><p class="mut">Remplis ce que tu vois sur place. Le verdict change aussitôt.</p>
 <div class="champs">
 <label>Type de mine<select id="r_t"></select></label>
@@ -83,6 +86,7 @@ const D=/*DATA*/;
 /*INCLUS formulaire.js*/
 /*INCLUS simulateur.js*/
 /*INCLUS tableaux.js*/
+/*INCLUS budget.js*/
 /*INCLUS mines.js*/
 /*INCLUS bilan.js*/
 /*INCLUS saisie.js*/

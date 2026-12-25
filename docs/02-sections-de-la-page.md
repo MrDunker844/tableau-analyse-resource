@@ -15,6 +15,7 @@ La page a cinq onglets, dans le menu à gauche (en haut sur un petit écran).
 | Mes usines | Mes niveaux | Ta saisie : niveau de joueur, taxe, usines |
 | Mes usines | Ce que rapportent mes usines | La marge et le délai de remboursement. Voir [08](08-usines.md) |
 | Mes usines | Production et besoins | Ce que tu produis, ce que tes usines consomment, et la différence |
+| Simulateur | J'ai un budget, j'achète quoi ? | Les achats à faire avec ton budget, du plus vite remboursé au plus lent, et le gain total |
 | Simulateur | Faut-il construire cette mine ? | Oui ou non, selon le % du scanner. Voir [07](07-pourcentage-minimum.md) |
 | Simulateur | Pourcentage minimum par type de mine | Le % à atteindre en boss, payment, kit, ou moitié payment moitié boss |
 | Simulateur | Calcul pour une mine | Le bilan d'une mine par semaine, et quand payer l'expert. Voir [05](05-calcul-dune-mine.md) |

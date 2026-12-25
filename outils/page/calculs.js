@@ -72,6 +72,17 @@ const propreGroupes=(g,suivi)=>[...(Array.isArray(g)?g:[]),...(Array.isArray(sui
 function groupe(S,g){const O=optimal(S,{t:g.t,q:g.q,b:g.b,qg:g.qg,rep:'pay',n:5});return{g,etat:O.etat,prix:O.prix,kit:O.kit,gain:O.net/7*g.n,ok:O.net>0}}
 // Types où les groupes contiennent plus de mines que le total saisi
 const groupesEnTrop=S=>D.mines.map(m=>({m,g:S.groupes.reduce((a,x)=>a+(x.t===m.en?x.n:0),0),n:(S.m[m.en]||{}).n||0})).filter(x=>x.g>x.n);
+// Achats pour un budget (en crédits) : prend à chaque tour l'achat payable remboursé le plus vite, dans l'objectif de remboursement, puis recalcule tout.
+// Une usine peut monter de plusieurs niveaux ; une seule mine par type, à la qualité q (%), hors QG, sans amélioration, réparée par l'expert. gain : par jour.
+const TOURS=300;
+function acheter(S0,montant,q){const S={...S0,f:{...S0.f},m:{...S0.m}},cible=(S.r&&S.r.cible)||365,n=(S.r&&S.r.n)||5,us=1-.02*Math.min(19,Math.max(1,n)),L=new Map();let reste=montant,tours=0;
+ for(;tours<TOURS;tours++){const C=[...calc(S).F.filter(f=>f.ok).map(f=>({k:f.en,usine:f,cout:f.cout,gain:f.gain*24,jours:f.jours})),
+   ...rentab(S,{n,cible,qg:0,tu:0,rep:'pay'}).filter(m=>!L.has('mine '+m.en)&&(!S.plv||S.plv>=m.lv)).map(m=>{const a=m.a(q);return{k:'mine '+m.en,mine:m,cout:m.cout,gain:a.g,jours:a.jours}})].filter(a=>a.jours<=cible&&a.cout<=reste);
+  if(!C.length)break;const a=C.reduce((x,y)=>y.jours<x.jours?y:x),l=L.get(a.k)||{usine:a.usine,mine:a.mine,de:a.usine?a.usine.niv:0,a:a.usine?a.usine.niv:0,cout:0,gain:0};
+  l.a++;l.cout+=a.cout;l.gain+=a.gain;l.jours=l.cout/l.gain;L.set(a.k,l);reste-=a.cout;
+  if(a.usine)S.f[a.k]=(S.f[a.k]||0)+1;else{const e=a.mine.en,u=S.m[e]||{};S.m[e]={...u,n:(u.n||0)+1,...(u.p!=null&&u.p!==''?{p:+u.p+a.mine.max*q/100*us}:{})}}}
+ const achats=[...L.values()].sort((x,y)=>x.jours-y.jours);
+ return{achats,reste,cout:montant-reste,gain:achats.reduce((s,a)=>s+a.gain,0),plein:tours===TOURS,fin:S}}
 // Nombre de jours entre deux dates AAAA-MM-JJ
 const ecartJours=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 //FIN

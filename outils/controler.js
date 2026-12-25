@@ -1,5 +1,5 @@
 // Contrôle les calculs, puis que les fichiers livrés et la documentation sont à jour. Usage : node controler.js
-const fs=require('fs'),path=require('path'),{charge,lignes,page,RACINE}=require('./commun.js'),{D,calc,lirePrix,rentab,prixPay,semaine,optimal,parType,valeur,ordre,conseils,ecartJours,parGroupe,propreGroupes,groupe,groupesEnTrop,PA,CMES}=charge(),REF=require('./reference.json');
+const fs=require('fs'),path=require('path'),{charge,lignes,page,RACINE}=require('./commun.js'),{D,calc,lirePrix,rentab,prixPay,semaine,optimal,parType,valeur,ordre,conseils,ecartJours,parGroupe,propreGroupes,groupe,groupesEnTrop,acheter,PA,CMES}=charge(),REF=require('./reference.json');
 const DP=D.prix;D.prix=REF.prix; // prix figés : actualiser les prix ne change pas les résultats attendus
 const K='Maintenance Kit';let bad=0,n=0;
 const eq=(k,a,b,t=1e-6)=>{n++;if(!(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)))){bad++;console.log('ECART',k,a,'attendu',b)}};
@@ -65,9 +65,19 @@ eq('groupe = calcul du simulateur',r.gain/8*7,optimal(S9,{t:'Iron Ore',q:90,b:0,
 for(const t in CMES){const Q=[60,65,70,75,80,85,90],c=q=>({t,q,b:0,qg:0,rep:'pay',n:5}),O=optimal(S9,c(75)),som=f=>Q.reduce((a,q)=>a+f(q),0);n++;if(!(som(q=>semaine(S9,{...c(q),libre:1,n:O.jours}).netV)>=.995*som(q=>optimal(S9,c(q)).net))){bad++;console.log('ECART qualité moyenne',t)}}
 eq('groupes invalides',propreGroupes([null,{t:'<b>',q:5,n:1},{t:'Clay',q:0,n:1},{t:'Clay',q:5,n:0},fe]).length,1);eq('groupes absents',propreGroupes().length,0);eq('mine suivie reprise',propreGroupes(undefined,[{t:'Clay',q:85,b:0,qg:0,etat:100,d:1e12}])[0].n,1);
 eq('groupes en trop',groupesEnTrop({m:{Clay:{n:5}},groupes:[{t:'Clay',n:4},{t:'Clay',n:2}]})[0].g,6);eq('groupes sans excès',groupesEnTrop({m:{Clay:{n:6}},groupes:[{t:'Clay',n:4},{t:'Clay',n:2}]}).length,0)}
+// 7 quater. simulateur de budget
+{const B={f:{'Brick Factory':20,'Concrete Factory':15,'Oil Refinery':5},m:{Clay:{n:90,p:136323},Limestone:{n:70,p:25704},'Iron Ore':{n:60}},tax:12,plv:60,prix:D.prix,r:{n:5,cible:365}},avant=JSON.stringify(B);
+for(const M of [1e6,3e8,5.5e9,4e10]){const r=acheter(B,M,80);eq('budget respecté '+M,+(r.reste>=0&&r.cout<=M),1);eq('compte juste '+M,r.cout+r.reste,M);eq('somme des prix '+M,r.achats.reduce((s,a)=>s+a.cout,0),r.cout);
+ // gain total comparé au gain du compte avant et après, réparations des nouvelles mines retirées
+ const rep=r.achats.filter(a=>a.mine).reduce((s,a)=>s+a.mine.pay(80)/5,0),vrai=(calc(r.fin).gain-calc(B).gain)*24-rep;eq('gain du budget '+M,r.gain,vrai,.05);
+ eq('tri '+M,+r.achats.every((a,i,L)=>!i||L[i-1].jours<=a.jours),1);eq('objectif '+M,+r.achats.every(a=>a.jours<=365),1)}
+eq('compte non modifié',+(JSON.stringify(B)===avant),1);eq('budget nul',acheter(B,0,80).achats.length,0);
+// à la main : une seule usine possible, prix du niveau 21 puis 22 de la briqueterie
+{const s={f:{'Brick Factory':20},m:{},tax:0,plv:.5,prix:D.prix,r:{n:5,cible:365}},p=n=>(5e5+200*D.prix.Clay[0])*n*n,r=acheter(s,p(21)+p(22)+1,80);eq('deux niveaux',r.achats[0].a,22);eq('prix de deux niveaux',r.cout,p(21)+p(22));eq('une seule ligne',r.achats.length,1)}}
 // 8. fichiers livrés et documentation à jour
 D.prix=DP;const vrai=(k,ok)=>{n++;if(!ok){bad++;console.log('ECART',k)}},lire=f=>fs.existsSync(path.join(RACINE,f))?fs.readFileSync(path.join(RACINE,f),'utf8'):'';
 vrai('resource.html diffère de outils/page : lancer node construire.js',lire('resource.html')===page());
+{let faute='';const t=page();try{new Function(t.slice(t.lastIndexOf('<script>')+8,t.lastIndexOf('</script>')))}catch(e){faute=e.message}vrai('la page contient une erreur de code : '+faute,!faute)}
 {const p=lire('outils/page/page.html');for(const f of fs.readdirSync(path.join(__dirname,'page')))if(f!=='page.html'&&f!=='types.js')vrai('fichier oublié dans page.html : '+f,p.split(`/*INCLUS ${f}*/`).length===2);vrai('INCLUS mal écrit dans page.html',!page().includes('INCLUS'))}
 vrai('mes-mines.csv à refaire : lancer node csv.js',lire('mes-mines.csv')===require('./csv.js'));
 const chiffres=s=>s.replace(/(\d)[ \u00a0\u202f](?=\d{3})/g,'$1'),d6=chiffres(lire('docs/06-prix-du-payment.md')),RL=lignes('releves.txt');
