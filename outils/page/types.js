@@ -53,6 +53,8 @@
  * @property {Object<string, number>} f Niveau de chaque usine
  * @property {Object<string, MesMines>} m Mines de chaque type
  * @property {number|null} [budget] Budget du simulateur, en milliards
+ * @property {{d:string,p:Object<string,number>}[]} hprix Historique des prix : date, prix de chaque ressource
+ * @property {string} res Ressource choisie pour la courbe des prix
  * @property {Groupe[]} groupes Groupes de mines
  * @property {number|null} plv Niveau de joueur
  * @property {number} tax Taxe de transport sur les achats, en %

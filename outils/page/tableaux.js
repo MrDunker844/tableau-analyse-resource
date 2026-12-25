@@ -6,5 +6,5 @@ function tris(){document.querySelectorAll('[data-tri]').forEach(z=>{const tb=z.q
  const V=a&&R.map(r=>{const c=r.cells[a[0]];return a[0]?valeur(c.textContent):c.firstChild.textContent});tb.append(...(a?ordre(V,a[1]).map(i=>R[i]):R))})}
 // Sections refermables : un clic sur le titre. S.ferme garde les titres fermés. L'accueil et les prix restent ouverts.
 function plis(){document.querySelectorAll('[data-onglet]:not([data-onglet=accueil]) section:not(#prix)').forEach(s=>{const h=s.querySelector('h2');let b=h.querySelector('.pli');
- if(!b){b=document.createElement('button');b.className='pli';b.textContent=h.textContent;b.onclick=()=>{const k=b.textContent;if(S.ferme[k])delete S.ferme[k];else S.ferme[k]=1;plis();garde()};h.textContent='';h.append(b)}
+ if(!b){b=document.createElement('button');b.className='pli';b.textContent=h.textContent;b.onclick=()=>{const k=b.textContent;if(S.ferme[k])delete S.ferme[k];else S.ferme[k]=1;plis();renduCourbes();garde()};h.textContent='';h.append(b)}
  const f=!!S.ferme[b.textContent];s.classList.toggle('ferme',f);b.setAttribute('aria-expanded',!f)})}

@@ -1,5 +1,5 @@
 // Contrôle les calculs, puis que les fichiers livrés et la documentation sont à jour. Usage : node controler.js
-const fs=require('fs'),path=require('path'),{charge,lignes,page,RACINE}=require('./commun.js'),{D,calc,lirePrix,rentab,prixPay,semaine,optimal,parType,valeur,ordre,conseils,ecartJours,parGroupe,propreGroupes,groupe,groupesEnTrop,acheter,PA,CMES}=charge(),REF=require('./reference.json');
+const fs=require('fs'),path=require('path'),{charge,lignes,page,RACINE}=require('./commun.js'),{D,calc,lirePrix,rentab,prixPay,semaine,optimal,parType,valeur,ordre,conseils,ecartJours,parGroupe,propreGroupes,groupe,groupesEnTrop,acheter,noterPrix,placer,PA,CMES}=charge(),REF=require('./reference.json');
 const DP=D.prix;D.prix=REF.prix; // prix figés : actualiser les prix ne change pas les résultats attendus
 const K='Maintenance Kit';let bad=0,n=0;
 const eq=(k,a,b,t=1e-6)=>{n++;if(!(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)))){bad++;console.log('ECART',k,a,'attendu',b)}};
@@ -74,6 +74,10 @@ for(const M of [1e6,3e8,5.5e9,4e10]){const r=acheter(B,M,80);eq('budget respect�
 eq('compte non modifié',+(JSON.stringify(B)===avant),1);eq('budget nul',acheter(B,0,80).achats.length,0);
 // à la main : une seule usine possible, prix du niveau 21 puis 22 de la briqueterie
 {const s={f:{'Brick Factory':20},m:{},tax:0,plv:.5,prix:D.prix,r:{n:5,cible:365}},p=n=>(5e5+200*D.prix.Clay[0])*n*n,r=acheter(s,p(21)+p(22)+1,80);eq('deux niveaux',r.achats[0].a,22);eq('prix de deux niveaux',r.cout,p(21)+p(22));eq('une seule ligne',r.achats.length,1)}}
+// 7 quinquies. courbes et historique des prix
+{let h=noterPrix(undefined,'2026-12-22',{Clay:[354,351]});h=noterPrix(h,'2026-12-20',{Clay:[300,351]});h=noterPrix(h,'2026-12-22',{Clay:[360,351]});eq('un relevé par date',h.length,2);eq('ordre des dates',h[0].p.Clay,300);eq('dernier prix gardé',h[1].p.Clay,360);
+eq('historique abîmé',noterPrix([null,{d:'x',p:{}},{d:'2026-01-01'}],'2026-12-22',{}).length,1);let g=[];for(let i=0;i<400;i++)g.push({d:new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10),p:{}});eq('365 relevés au maximum',noterPrix(g,'2026-12-22',{}).length,365);
+const c={g:0,d:100,h:0,b:50},r=placer([{d:'2026-12-01',v:10},{d:'2026-12-02',v:30},{d:'2026-12-05',v:20}],c);eq('x selon la date',r.P[1].x,25);eq('y du plus haut',r.P[1].y,0);eq('y du plus bas',r.P[0].y,50);eq('y du milieu',r.P[2].y,25);eq('valeurs égales',placer([{d:'2026-12-01',v:5},{d:'2026-12-02',v:5}],c).P[0].y,25)}
 // 8. fichiers livrés et documentation à jour
 D.prix=DP;const vrai=(k,ok)=>{n++;if(!ok){bad++;console.log('ECART',k)}},lire=f=>fs.existsSync(path.join(RACINE,f))?fs.readFileSync(path.join(RACINE,f),'utf8'):'';
 vrai('resource.html diffère de outils/page : lancer node construire.js',lire('resource.html')===page());

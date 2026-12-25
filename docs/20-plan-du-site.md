@@ -2,7 +2,7 @@
 
 # Plan du site complet
 
-Décidé le 25/12/2026. Travail sur la branche `site-complet` ; le site en ligne ne change pas avant accord. Maquette validée le 25/12/2026 : `maquette/maquette.html` (chiffres d'exemple).
+Décidé, réalisé et mis en ligne le 25/12/2026. Maquette validée le 25/12/2026 : `maquette/maquette.html` (chiffres d'exemple).
 
 ## Les onglets
 
@@ -42,7 +42,7 @@ Un groupe est déjà compris dans le nombre de mines de son type : il n'est jama
 2. **Fait le 25/12/2026.** Onglets et accueil.
 3. **Fait le 25/12/2026.** Mines par type avec le conseil « payer l'expert à partir de », puis groupes de mines (à la place des mines suivies une par une). Contrôle : une ancienne sauvegarde se recharge sans perte.
 4. **Fait le 25/12/2026.** Simulateur de budget.
-5. Courbes.
+5. **Fait le 25/12/2026.** Courbes.
 
 À chaque étape : 0 écart, puis essai dans un vrai navigateur.
 

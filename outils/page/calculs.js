@@ -83,6 +83,11 @@ function acheter(S0,montant,q){const S={...S0,f:{...S0.f},m:{...S0.m}},cible=(S.
   if(a.usine)S.f[a.k]=(S.f[a.k]||0)+1;else{const e=a.mine.en,u=S.m[e]||{};S.m[e]={...u,n:(u.n||0)+1,...(u.p!=null&&u.p!==''?{p:+u.p+a.mine.max*q/100*us}:{})}}}
  const achats=[...L.values()].sort((x,y)=>x.jours-y.jours);
  return{achats,reste,cout:montant-reste,gain:achats.reduce((s,a)=>s+a.gain,0),plein:tours===TOURS,fin:S}}
+// Historique des prix : [{d date, p {ressource: prix}}], un relevé par date, du plus ancien au plus récent, 365 au maximum
+const noterPrix=(h,d,prix)=>[...(Array.isArray(h)?h:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&x.p&&typeof x.p==='object'&&x.d!==d),{d,p:Object.fromEntries(Object.entries(prix).map(([e,v])=>[e,v[0]]))}].sort((a,b)=>a.d<b.d?-1:1).slice(-365);
+// Place des points d'une courbe : x selon la date, y selon la valeur, dans le cadre {g gauche, d droite, h haut, b bas}
+function placer(pts,c){const T=pts.map(p=>Date.parse(p.d)),V=pts.map(p=>p.v),t0=T[0],dt=T[T.length-1]-t0,a=Math.min(...V),b=Math.max(...V);
+ return{min:a,max:b,P:pts.map((p,i)=>({...p,x:dt?c.g+(T[i]-t0)/dt*(c.d-c.g):(c.g+c.d)/2,y:b>a?c.b-(p.v-a)/(b-a)*(c.b-c.h):(c.h+c.b)/2}))}}
 // Nombre de jours entre deux dates AAAA-MM-JJ
 const ecartJours=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 //FIN

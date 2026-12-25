@@ -3,7 +3,7 @@ function formulaire(){
  tableMines();
  for(const k in CP)$('p_'+k).value=S.p[k]??'';for(const k in CD)$('u_'+k).value=S.c[k]??'';$('u_tax').value=S.tax;
  for(const k of ['t','aff','qg','rep','n','tu','cible'])$('r_'+k).value=S.r[k]??'';
- $('b_montant').value=S.budget?String(S.budget).replace('.',','):'';$('plv').value=S.plv??'';$('tax').value=S.tax}
+ $('h_res').value=S.res;$('b_montant').value=S.budget?String(S.budget).replace('.',','):'';$('plv').value=S.plv??'';$('tax').value=S.tax}
 $('r_t').innerHTML=D.mines.map(m=>`<option value="${m.en}">${IT[m.en].fr}</option>`).join('');
 $('u_t').innerHTML=$('r_t').innerHTML;
 $('p_qg').innerHTML=$('u_qg').innerHTML=$('r_qg').innerHTML=QG.map((x,i)=>`<option value="${i}">${i?`Dans son rayon, QG niveau ${i} (×${P1(x)})`:'Hors de son rayon'}</option>`).join('');

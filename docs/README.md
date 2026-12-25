@@ -25,7 +25,7 @@ Analyse d'un compte du jeu mobile **Resources**, avec une seule page à ouvrir :
 | [17-sources.md](17-sources.md) | Les sites consultés |
 | [18-glossaire.md](18-glossaire.md) | Les mots du jeu et de la page |
 | [19-mise-en-ligne.md](19-mise-en-ligne.md) | GitHub, Vercel et tes données |
-| [20-plan-du-site.md](20-plan-du-site.md) | Le futur site à onglets : contenu et étapes |
+| [20-plan-du-site.md](20-plan-du-site.md) | Le site à onglets : contenu, choix et étapes |
 
 ## Fichiers du projet
 

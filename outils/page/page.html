@@ -76,6 +76,7 @@
 <section id="prix"><h2>Mettre à jour les prix</h2>
 <ol><li><a href="https://r.jakumo.org/resource/market" target="_blank" rel="noopener">Ouvrir la page des prix</a></li><li>Tout copier : <b>Ctrl+A</b>, puis <b>Ctrl+C</b></li><li>Revenir ici, cliquer dans la case et coller : <b>Ctrl+V</b></li></ol>
 <textarea id="colle" rows="2" aria-label="Coller la page des prix ici" placeholder="Coller ici"></textarea><div id="msg" role="status"></div></section>
+<section id="s_prix"><h2>Prix d'une ressource</h2><div class="champs"><label>Ressource<select id="h_res"></select></label></div><div class="courbe" id="h_prix"></div><p class="mut" style="margin:8px 0 0">Un point à chaque mise à jour des prix.</p></section>
 <div id="suivi_c"></div>
 <section><h2>Sauvegarde</h2><p class="mut">Tes données restent dans ce navigateur. Garde une copie si tu changes d'ordinateur ou déplaces ce fichier.</p><button id="sauve">Télécharger une copie</button> <button id="rest">Restaurer une copie</button><input type="file" id="fich" accept=".json" hidden></section>
 <p class="mut" style="margin-top:20px">Recettes et productions de base : site officiel du jeu, 22/12/2026. Prix : Miners' Toolkit. Calculs sans bonus. Page non officielle.</p></div>
@@ -88,6 +89,7 @@ const D=/*DATA*/;
 /*INCLUS tableaux.js*/
 /*INCLUS budget.js*/
 /*INCLUS mines.js*/
+/*INCLUS courbes.js*/
 /*INCLUS bilan.js*/
 /*INCLUS saisie.js*/
 /*INCLUS prix-sauvegarde.js*/

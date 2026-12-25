@@ -1,4 +1,4 @@
-function rendu(){const r=renduTout();tris();plis();return r}
+function rendu(){const r=renduTout();tris();plis();renduCourbes();return r}
 function renduTout(){renduMine();renduUne();renduTypes();renduGroupes();renduGroupesMines();renduBudget();
  document.querySelectorAll('.date').forEach(e=>e.textContent='Prix du '+frd(S.dprix));const R=calc(S),vide=!R.nb&&!R.F.some(f=>f.niv);
  if(vide){$('accueil_c').innerHTML='<section><h2>Pour commencer</h2><p>Indique le nombre de tes mines dans <a href="#mines">Mes mines</a> et le niveau de tes usines dans <a href="#usines">Mes usines</a>. Les conseils apparaissent ici aussitôt.</p><p style="margin:0">Tu as déjà une sauvegarde ? Va dans <a href="#suivi">Prix et suivi</a>, puis « Restaurer une copie ».</p></section>';$('usines_c').innerHTML=$('suivi_c').innerHTML='';garde();return R}
@@ -18,4 +18,5 @@ function renduAccueil(R){const c=conseils(S,R),m=c.manque,age=ecartJours(S.dprix
  $('accueil_c').innerHTML=`<div class="gain"><b>${C(R.gain*24)}</b><span>de gain par jour<br><span class="mut">soit ${C(R.gain)} par heure et ${C(R.gain*168)} par semaine</span></span></div>
  <p class="mut" style="margin:8px 0 0">Si tout tourne en continu, que le surplus est vendu et que le manque est acheté. Réparations non comptées.${R.M.some(m=>m.est)?' Contient des productions de mines estimées : 100 % de qualité, usure comprise.':''}</p>
  <div class="deux"><section><h2>À faire en premier</h2>${c.achats.map(ligneAchat).join('')||`<p style="margin:0">Aucun achat n'est remboursé en ${DUR(S.r.cible)}.</p>`}</section>
- <section><h2>À surveiller</h2><ul class="liste">${V.map(x=>`<li>${x}</li>`).join('')||'<li>Rien à signaler.</li>'}</ul></section></div>`}
+ <section><h2>À surveiller</h2><ul class="liste">${V.map(x=>`<li>${x}</li>`).join('')||'<li>Rien à signaler.</li>'}</ul></section></div>
+ <section><h2>Mon gain par jour</h2><div class="courbe" id="g_gain"></div></section>`}
