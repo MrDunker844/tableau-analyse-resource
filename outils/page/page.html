@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon compte Resources</title>
+<style>
+/*INCLUS style.css*/
+</style></head><body><main>
+<div class="top"><div><h1>Mon compte Resources</h1><div class="mut" id="date"></div><div class="mut">Clique sur le titre d'une section pour la fermer ou l'ouvrir.</div></div><button id="bprix">Mettre à jour les prix</button></div>
+<section id="prix" hidden><h2>Mettre à jour les prix</h2>
+<ol><li><a href="https://r.jakumo.org/resource/market" target="_blank" rel="noopener">Ouvrir la page des prix</a></li><li>Tout copier : <b>Ctrl+A</b>, puis <b>Ctrl+C</b></li><li>Revenir ici, cliquer dans la case et coller : <b>Ctrl+V</b></li></ol>
+<textarea id="colle" rows="2" aria-label="Coller la page des prix ici" placeholder="Coller ici"></textarea><div id="msg" role="status"></div></section>
+<details class="box" id="saisie"><summary>Mes usines et mes mines</summary>
+<p class="mut">Tout est enregistré automatiquement. Laisse à 0 ce que tu n'as pas.<br>Au clavier : <b>flèches</b> pour changer de case, <b>Entrée</b> pour la suivante, <b>+</b> et <b>−</b> pour modifier un niveau d'usine.</p>
+<div class="grid"><label class="row">Mon niveau de joueur <span class="step"><input id="plv" inputmode="numeric"></span></label><label class="row">Taxe sur mes achats (%)<br><small class="mut">15 moins le niveau de l'entreprise de transport</small> <span class="step"><input id="tax" inputmode="decimal"></span></label></div>
+<h3>Niveau de mes usines</h3><div class="grid" id="fu"></div>
+<h3>Mes mines</h3><p class="mut">Le nombre suffit pour commencer. Ajoute la production totale par heure de chaque type pour un résultat exact ; sans elle, c'est une estimation.</p><div class="mines" id="fm"></div></details>
+<section id="rent"><h2>Faut-il construire cette mine ?</h2><p class="mut">Remplis ce que tu vois sur place. Le verdict change aussitôt.</p>
+<div class="champs">
+<label>Type de mine<select id="r_t"></select></label>
+<label>% affiché par le scanner<input id="r_aff" inputmode="decimal"></label>
+<label>Position par rapport à mon QG<select id="r_qg"></select></label>
+<label>Comment je la réparerai<select id="r_rep"><option value="pied">Boss : sur place, gratuit</option><option value="pay">Payment : experts payés</option><option value="kit">Kit d'entretien</option><option value="moit">Moitié payment, moitié boss</option></select></label>
+<label>Réparée tous les (jours)<input id="r_n" inputmode="numeric"></label>
+<label>Améliorations<select id="r_tu"><option value="0">Aucune</option><option value="1">Maximum (×5,05)</option></select></label>
+<label>Je veux être remboursé en (jours)<input id="r_cible" inputmode="numeric"></label>
+</div><div id="verdict" class="verdict" aria-live="polite"></div>
+<h3>Pourcentage minimum par type de mine</h3><p class="mut" id="r_expl"></p><p class="mut">Le scanner doit afficher au moins ce pourcentage. « Non » : pas remboursée à temps, même à 100 %.</p><p class="mut">Clique sur un titre de colonne pour trier.</p><div class="scroll" id="seuils" data-tri="seuils"></div>
+<p class="mut" style="margin-top:12px"><b>Prix d'un payment = 1,54 M + C ÷ (qualité × améliorations × état × bonus du QG²).</b> C mesuré sur tes relevés : argile 1,21 M, calcaire 0,64 M, gravier 0,46 M, fer 0,98 M, chalcopyrite 7,07 M, wolframite 3,94 M et pétrole 5,46 M (un seul relevé pour le pétrole). « ≈ » : aucun relevé, C supposé. Effet du QG vérifié au niveau 4 seulement. Le fer n'a été relevé que près du QG : ailleurs, son prix est déduit. Défense non comptée. Si un kit coûte moins cher, c'est lui qui est compté.</p>
+<p class="mut" style="margin-top:12px">Hors accidents, épidémies et attaques. Une mine perd 4 % d'état par jour et disparaît à 20 %. L'usure vient du wiki des joueurs ; les améliorations sont comptées 13,5 Md, prix du 22/12/2026.</p></section>
+<section id="une"><h2>Calcul pour une mine</h2><p class="mut">Pour une mine que tu as déjà ou que tu envisages. Tout est par semaine.</p>
+<div class="champs">
+<label>Type de mine<select id="u_t"></select></label>
+<label>Qualité (%)<input id="u_q" inputmode="decimal"></label>
+<label>Bonus d'amélioration (0 si aucun)<input id="u_b" inputmode="decimal"></label>
+<label>Position par rapport à mon QG<select id="u_qg"></select></label>
+<label>Comment je la répare<select id="u_rep"><option value="pied">Boss : sur place, gratuit</option><option value="pay">Payment : experts payés</option><option value="kit">Kit d'entretien</option><option value="moit">Moitié payment, moitié boss</option></select></label>
+<label>Réparée tous les (jours)<input id="u_n" inputmode="numeric"></label>
+<label>Transport sur les achats (%)<input id="u_tax" inputmode="decimal"></label>
+</div><div class="verdict" id="u_v" aria-live="polite"></div><div class="verdict" id="u_opt" aria-live="polite"></div><div class="scroll" id="u_tab"></div><p class="mut" id="u_txt" style="margin-top:12px"></p></section>
+<section id="types"><h2>Ce que rapporte chaque type de mine</h2><p class="mut">Pour une seule mine, aux prix du marché. Change les réglages pour comparer, et clique sur un titre de colonne pour trier.</p>
+<div class="champs">
+<label>Qualité (%)<input id="p_q" inputmode="decimal"></label>
+<label>Bonus d'amélioration (0 si aucun)<input id="p_b" inputmode="decimal"></label>
+<label>Position par rapport à mon QG<select id="p_qg"></select></label>
+<label>Comment je la répare<select id="p_rep"><option value="pied">Boss : sur place, gratuit</option><option value="pay">Payment : experts payés</option><option value="kit">Kit d'entretien</option><option value="moit">Moitié payment, moitié boss</option></select></label>
+</div><div class="scroll" id="p_tab" data-tri="types" style="margin-top:12px"></div><p class="mut" id="p_txt" style="margin-top:12px"></p></section>
+<div id="res" aria-live="polite"></div>
+<section><h2>Sauvegarde</h2><p class="mut">Tes données restent dans ce navigateur. Garde une copie si tu changes d'ordinateur ou déplaces ce fichier.</p><button id="sauve">Télécharger une copie</button> <button id="rest">Restaurer une copie</button><input type="file" id="fich" accept=".json" hidden></section>
+<p class="mut" style="margin-top:20px">Recettes et productions de base : site officiel du jeu, 22/12/2026. Prix : Miners' Toolkit. Calculs sans bonus. Page non officielle.</p>
+</main><script>
+const D=/*DATA*/;
+/*INCLUS calculs.js*/
+/*INCLUS etat.js*/
+/*INCLUS formulaire.js*/
+/*INCLUS simulateur.js*/
+/*INCLUS tableaux.js*/
+/*INCLUS bilan.js*/
+/*INCLUS saisie.js*/
+/*INCLUS prix-sauvegarde.js*/
+/*INCLUS demarrage.js*/
+</script></body></html>

@@ -18,7 +18,7 @@ Outil personnel pour le jeu mobile GPS **Resources**. Le produit est **une seule
 |---|---|
 | `resource.html` | Page livrée. **Fabriquée : ne pas modifier à la main** |
 | `mes-mines.csv` | Bilan des mines. **Fabriqué : ne pas modifier à la main** |
-| `outils/modele.html` | **Source de la page** : style, saisie, calculs |
+| `outils/page/` | **Source de la page**, en plusieurs fichiers. `page.html` les assemble dans l'ordre. Détail : `docs/14-technique.md` |
 | `outils/donnees.json` | Ressources, mines, usines, prix du marché |
 | `outils/releves.txt` | Prix de payment relevés dans le jeu |
 | `outils/mines.txt` | Mines de l'utilisateur, source du CSV |
@@ -31,7 +31,7 @@ Outil personnel pour le jeu mobile GPS **Resources**. Le produit est **une seule
 Node suffit, rien à installer.
 
 ```bash
-node outils/construire.js   # modele.html + donnees.json -> resource.html
+node outils/construire.js   # page/ + donnees.json -> resource.html
 node outils/csv.js          # mines.txt -> mes-mines.csv
 node outils/controler.js    # tous les contrôles ; code de sortie 1 si écart
 node outils/ajuster.js      # recalcule la formule du payment, n'écrit rien
@@ -40,7 +40,7 @@ node outils/prix.js FICHIER AAAA-MM-JJ   # prix du marché copiés -> donnees.js
 
 ## Modifier la page
 
-1. Modifier `outils/modele.html`. Les calculs sont entre `//CORE` et `//FIN`, sans accès à l'affichage.
+1. Modifier les fichiers de `outils/page/`. Les calculs sont dans `calculs.js`, sans accès à l'affichage. Si une donnée change de forme, corriger aussi `types.js`.
 2. Ajouter un contrôle dans `outils/controler.js` pour tout nouveau calcul.
 3. Lancer `construire.js`, `csv.js`, puis `controler.js` : il faut **0 écart**.
 4. Ouvrir la page dans un vrai navigateur : aucune erreur JavaScript, aucun `NaN`, pas de débordement à 500 px de large. `controler.js` ne teste pas l'affichage.
@@ -60,7 +60,7 @@ Ne pas changer la clé `resources-compte-v1` ni le format enregistré sans repre
 
 1. Tester d'abord la formule actuelle sur les nouveaux prix, **sans réajuster**.
 2. Les ajouter à `outils/releves.txt`, puis lancer `ajuster.js`.
-3. Reporter `PA`, `CMES` (valeur et nombre de relevés) dans `outils/modele.html`, y compris dans la phrase affichée sous le tableau.
+3. Reporter `PA`, `CMES` (valeur et nombre de relevés) dans `outils/page/calculs.js`, et corriger la phrase affichée sous le tableau dans `outils/page/page.html`.
 4. Mettre à jour `outils/mines.txt` : une même mine relevée deux fois reste une seule ligne, avec son dernier état et son dernier prix.
 5. Mettre à jour `docs/06`, `docs/11`, `docs/12` et `docs/13`, puis suivre les étapes 3 et 4 ci-dessus.
 

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette – Mon compte Resources</title>
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--ink:#1c2b2a;--mut:#5d6d6b;--line:#dce3e1;--acc:#0f6b5c;--good:#1d6b34;--bad:#a83a12;--goodbg:#e1f1e4;--badbg:#fbe6dc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#131a1a;--card:#1d2726;--ink:#e6edeb;--mut:#9fb0ad;--line:#33403e;--acc:#58c4ae;--good:#8fd6a0;--bad:#ffab88;--goodbg:#1d3a27;--badbg:#46271b;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+.note{background:var(--ink);color:var(--bg);padding:8px 24px;font-size:14px}
+.cadre{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:calc(100vh - 38px)}
+nav{border-right:1px solid var(--line);background:var(--card);padding:24px 12px;display:flex;flex-direction:column;gap:4px}
+nav strong{padding:0 12px 16px;font-size:18px;line-height:1.3}
+nav a{color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:7px;display:flex;justify-content:space-between;align-items:center}
+nav a:hover{background:var(--bg)}nav a[aria-current]{background:var(--acc);color:var(--card);font-weight:600}
+nav .prix{margin-top:auto;padding:16px 12px 0;font-size:14px;color:var(--mut)}
+main{padding:28px 32px 64px;max-width:1160px;width:100%}
+h1{font-size:26px;margin:0 0 4px;line-height:1.25}h2{font-size:19px;margin:0 0 8px}p{margin:0 0 12px}.mut{color:var(--mut);font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:20px}
+.gain{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;margin-top:16px}.gain b{font-size:46px;line-height:1.1;font-variant-numeric:tabular-nums}
+.deux{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.act{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.act:first-of-type{border:0;padding-top:4px}.act p{margin:0}
+.act .plus{font-weight:600;color:var(--good);font-variant-numeric:tabular-nums;text-align:right}
+ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid var(--line)}li:first-child{border:0;padding-top:0}
+.barre{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:12px}
+button{font:inherit;color:var(--acc);background:none;border:1px solid var(--acc);border-radius:7px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+button.main{background:var(--acc);color:var(--card)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:100%}
+label{font-size:14px;color:var(--mut)}label input,label select{display:block;margin-top:3px;font-size:16px;color:var(--ink)}
+.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{color:var(--mut);font-weight:600;font-size:13px}th:first-child,td:first-child{text-align:left;padding-left:0}td small{display:block;color:var(--mut);font-size:13px}
+.tag{padding:2px 8px;border-radius:5px;font-size:14px}.ok{background:var(--goodbg);color:var(--good)}.ko{background:var(--badbg);color:var(--bad)}
+td .c{width:64px;text-align:right;padding:4px 8px}td .c.l{width:96px}
+.verdict{margin-top:16px;padding:14px;border-radius:8px;background:var(--goodbg);color:var(--good)}.verdict b{font-size:19px}.verdict p{margin:4px 0 0;color:var(--ink)}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--mut);font-size:12px}
+@media(max-width:820px){.cadre{display:block}nav{flex-direction:row;overflow-x:auto;padding:8px;border:0;border-bottom:1px solid var(--line)}nav strong,nav .prix{display:none}nav a{white-space:nowrap;gap:6px}main{padding:20px 16px 48px}.deux{grid-template-columns:minmax(0,1fr)}.gain b{font-size:36px}}
+</style></head><body>
+<div class="note">Maquette : les chiffres sont des exemples, pas ton compte. Les onglets se cliquent ; le reste est un dessin.</div>
+<div class="cadre"><nav aria-label="Onglets"><strong>Mon compte Resources</strong>
+<a href="#accueil">Accueil</a><a href="#mines">Mes mines</a><a href="#usines">Mes usines</a><a href="#simulateur">Simulateur</a><a href="#suivi">Prix et suivi</a>
+<div class="prix">Prix du 22/12/2026<br><a href="#suivi" style="padding:0;color:var(--acc);display:inline;text-decoration:underline">Mettre à jour</a></div></nav>
+<main>
+
+<div data-o="accueil"><h1>Accueil</h1>
+<div class="gain"><b>9,9 Md</b><span>de gain par jour<br><span class="mut">soit 412 M par heure et 69,2 Md par semaine</span></span></div>
+<div class="deux"><section><h2>À faire en premier</h2>
+<div class="act"><div><b>Monter l'usine de béton au niveau 16</b><p class="mut">Coûte 1,2 Md, remboursée en 6 jours</p></div><div class="plus">+190 M par jour</div></div>
+<div class="act"><div><b>Monter la briqueterie au niveau 21</b><p class="mut">Coûte 251 M, remboursée en 9 jours</p></div><div class="plus">+28 M par jour</div></div>
+<div class="act"><div><b>Monter la raffinerie de pétrole au niveau 6</b><p class="mut">Coûte 3,7 Md, remboursée en 9 jours</p></div><div class="plus">+396 M par jour</div></div>
+</section><section><h2>À surveiller</h2><ul>
+<li><b>Charbon</b> : il en manque 32 328 par heure, tu l'achètes.</li>
+<li><b>Prix</b> : ils ont 3 jours. Mets-les à jour avant un gros achat.</li></ul></section></div>
+<section><h2>Mon gain par jour</h2><div class="courbe" data-v="8.6,8.6,8.8,8.7,9.0,9.1,9.1,9.5,9.4,9.6,9.8,9.9" data-u=" Md"></div></section></div>
+
+<div data-o="mines" hidden><h1>Mes mines</h1><p class="mut">Une ligne par type : tu indiques le nombre et la production totale par heure, le reste est calculé.</p>
+<section><h2><span id="tot"></span> mines, par type</h2>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Nombre</th><th>Production<br>par heure</th><th>Rendement<br>moyen</th><th>Payer l'expert<br>à partir de</th><th>Prix de l'expert<br>à cet état</th><th>Gain par jour</th></tr></thead><tbody id="tm"></tbody></table></div>
+<p style="margin:16px 0 4px"><b>Comment t'en servir :</b> regarde l'état de la mine dans le jeu. S'il est égal ou inférieur au chiffre du tableau, paie l'expert. Sinon, attends. En boss, c'est gratuit : répare à chaque passage.</p>
+<p class="mut" style="margin:0">Rendement moyen : ta production comparée à des mines à 100 % sans bonus. Les conseils sont des moyennes pour le type. Gain par jour : en payant toujours l'expert ; tes passages en boss l'augmentent. « ≈ » : prix de l'expert supposé.</p></section>
+<section><div class="barre"><div><h2 style="margin:0">Mines suivies une par une</h2><span class="mut">Facultatif, pour quelques mines importantes seulement.</span></div><button id="aj">Ajouter une mine</button></div>
+<div class="champs" id="form" hidden style="margin-bottom:20px"><label>Type<select><option>Wolframite</option></select></label><label>Qualité (%)<input></label><label>Bonus (0 si aucun)<input value="0"></label><label>Près du QG<select><option>Non</option><option>Oui</option></select></label><label>État aujourd'hui (%)<input value="100"></label><button class="main">Enregistrer</button></div>
+<p class="mut" style="margin:0">Aucune mine suivie.</p></section></div>
+
+<div data-o="usines" hidden><h1>Mes usines</h1><p class="mut">Change un niveau : tout se recalcule.</p>
+<section><div class="scroll"><table><thead><tr><th>Usine</th><th>Niveau</th><th>Marge par jour</th><th>Prix du niveau suivant</th><th>Remboursé en</th></tr></thead><tbody>
+<tr><td>Usine de béton</td><td>15</td><td><span class="tag ok">2,9 Md</span></td><td>1,2 Md</td><td>6 jours</td></tr>
+<tr><td>Raffinerie de pétrole</td><td>5</td><td><span class="tag ok">2 Md</span></td><td>3,7 Md</td><td>9 jours</td></tr>
+<tr><td>Aciérie</td><td>8</td><td><span class="tag ok">672 M</span></td><td>3,9 Md</td><td>46 jours</td></tr>
+<tr><td>Briqueterie</td><td>20</td><td><span class="tag ok">559 M</span></td><td>251 M</td><td>9 jours</td></tr>
+<tr><td>Usine d'engrais</td><td>12</td><td><span class="tag ok">547 M</span></td><td>4,9 Md</td><td>107 jours</td></tr></tbody></table></div></section>
+<section><h2>Ce qu'il te manque</h2><div class="scroll"><table><thead><tr><th>Ressource</th><th>Produit par heure</th><th>Consommé par heure</th><th>Manque</th></tr></thead><tbody>
+<tr><td>Charbon</td><td>3 672</td><td>36 000</td><td><span class="tag ko">32 328</span></td></tr><tr><td>Minerai de fer</td><td>19 622</td><td>25 200</td><td><span class="tag ko">5 578</span></td></tr><tr><td>Pétrole brut</td><td>936</td><td>3 200</td><td><span class="tag ko">2 264</span></td></tr></tbody></table></div></section></div>
+
+<div data-o="simulateur" hidden><h1>Simulateur</h1>
+<section><h2>J'ai un budget, j'achète quoi ?</h2><div class="champs" style="max-width:380px"><label>Mon budget (en milliards)<input value="5,5"></label></div>
+<div class="scroll" style="margin-top:16px"><table><thead><tr><th>Achat, du plus vite remboursé au plus lent</th><th>Prix</th><th>Gain par jour</th><th>Remboursé en</th></tr></thead><tbody>
+<tr><td>1 mine d'argile<small>si le scanner affiche 80 %</small></td><td>7 M</td><td>+8,7 M</td><td>moins d’un jour</td></tr>
+<tr><td>1 mine de calcaire<small>si le scanner affiche 80 %</small></td><td>18 M</td><td>+3,7 M</td><td>5 jours</td></tr>
+<tr><td>Usine de béton, niveau 16</td><td>1,2 Md</td><td>+190 M</td><td>6 jours</td></tr>
+<tr><td>Briqueterie, niveau 21</td><td>251 M</td><td>+28 M</td><td>9 jours</td></tr>
+<tr><td>Raffinerie de pétrole, niveau 6</td><td>3,7 Md</td><td>+396 M</td><td>9 jours</td></tr>
+</tbody></table></div>
+<div class="verdict"><b>+626 M par jour pour 5,2 Md</b><p>Il te reste 332 M.</p></div></section>
+<section><h2>Faut-il construire cette mine ?</h2><div class="champs"><label>Type de mine<select><option>Argile</option></select></label><label>% affiché par le scanner<input value="80"></label><label>Position<select><option>Hors du rayon du QG</option></select></label><label>Réparation<select><option>Payment</option></select></label></div>
+<div class="verdict"><b>Oui, construis-la</b><p>Elle rapporte 8,7 M par jour et coûte 7 M.</p></div>
+<p class="mut" style="margin:12px 0 0">En dessous, les tableaux actuels : pourcentage minimum, calcul pour une mine, gain par type.</p></section></div>
+
+<div data-o="suivi" hidden><h1>Prix et suivi</h1>
+<section><h2>Mettre à jour les prix</h2><p class="mut">Ouvre la page des prix, fais Ctrl+A puis Ctrl+C, et colle ici.</p><div class="champs" style="grid-template-columns:auto 1fr;max-width:640px"><button>Ouvrir la page des prix</button><input placeholder="Coller ici" aria-label="Coller les prix ici"></div></section>
+<section><div class="barre"><h2 style="margin:0">Prix d'une ressource</h2><label>Ressource<select><option>Wolframite</option></select></label></div><div class="courbe" data-v="104,101,103,108,107,112,110,115,113,118" data-u=""></div><p class="mut" style="margin:8px 0 0">Un point à chaque mise à jour des prix. L'historique commencera le jour où cette version sera en service.</p></section>
+<section><h2>Sauvegarde</h2><p class="mut">Tes données restent dans ce navigateur.</p><button>Télécharger une copie</button> <button>Restaurer une copie</button></section></div>
+</main></div>
+<script>
+// Exemples calculés avec les formules actuelles : [type, nombre, production/h, rendement %, payer l'expert à %, prix expert (M), gain/jour (M), prix supposé]
+const M=[['Argile',90,136323,99,87,2.94,1001.5],['Wolframite',4,2938,144,95,4.42,645.9],['Minerai de fer',60,19622,85,84,2.91,387.4],['Calcaire',70,25704,72,79,2.67,229.4],['Charbon',10,3672,72,86,5.19,161.8,1],['Chalcopyrite',25,6885,68,69,16.71,113.6],['Gravier',40,13658,63,78,2.47,110.4],['Pétrole brut',1,936,306,93,3.46,47.6]];
+const n=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1}),$=i=>document.getElementById(i),som=x=>x>=1000?n(x/1000)+' Md':n(x)+' M';
+$('tot').textContent=n(M.reduce((a,m)=>a+m[1],0));
+$('tm').innerHTML=M.map(m=>{const s=m[7]?'≈ ':'';return`<tr><td>${m[0]}</td><td><input class="c" value="${m[1]}" aria-label="Nombre, ${m[0]}"></td><td><input class="c l" value="${n(m[2])}" aria-label="Production par heure, ${m[0]}"></td><td>${m[3]} %</td><td><b>${s}${m[4]} %</b></td><td>${s}${som(m[5])}</td><td>${s}${som(m[6])}</td></tr>`}).join('');
+$('aj').onclick=()=>$('form').hidden=!$('form').hidden;
+document.querySelectorAll('.courbe').forEach(c=>{const V=c.dataset.v.split(',').map(Number),a=Math.min(...V),b=Math.max(...V),X=i=>56+i*(784/(V.length-1)),Y=v=>150-(v-a)/(b-a)*120;
+ c.innerHTML=`<svg viewBox="0 0 920 180" role="img" aria-label="Courbe d'exemple, de ${n(V[0])} à ${n(V.at(-1))}${c.dataset.u}">${[a,b].map(v=>`<line x1="56" x2="840" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="48" y="${Y(v)+4}" text-anchor="end">${n(v)}</text>`).join('')}<polyline points="${V.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="840" cy="${Y(V.at(-1))}" r="4.5" fill="var(--acc)"/><text x="852" y="${Y(V.at(-1))+4}" style="fill:var(--ink);font-weight:600">${n(V.at(-1))}${c.dataset.u}</text></svg>`});
+function va(){const h=location.hash.slice(1),o=document.querySelector(`[data-o="${h}"]`)?h:'accueil';document.querySelectorAll('[data-o]').forEach(x=>x.hidden=x.dataset.o!==o);document.querySelectorAll('nav>a').forEach(a=>a.hash==='#'+o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',va);va();
+</script></body></html>

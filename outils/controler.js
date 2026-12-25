@@ -48,7 +48,8 @@ T.forEach((y,i)=>{eq('types : net '+y.m.en,y.net,y.vente-y.cout);if(i)eq('types 
 {const r=lirePrix(fs.readFileSync(path.join(__dirname,'prix-copie.txt'),'utf8'));for(const e in REF.prix){eq('prix '+e,r[e]?r[e][0]:NaN,REF.prix[e][0]);eq('moyenne '+e,r[e]?r[e][1]:NaN,REF.prix[e][1])}}
 // 8. fichiers livrés et documentation à jour
 D.prix=DP;const vrai=(k,ok)=>{n++;if(!ok){bad++;console.log('ECART',k)}},lire=f=>fs.existsSync(path.join(RACINE,f))?fs.readFileSync(path.join(RACINE,f),'utf8'):'';
-vrai('resource.html diffère du modèle : lancer node construire.js',lire('resource.html')===page());
+vrai('resource.html diffère de outils/page : lancer node construire.js',lire('resource.html')===page());
+{const p=lire('outils/page/page.html');for(const f of fs.readdirSync(path.join(__dirname,'page')))if(f!=='page.html'&&f!=='types.js')vrai('fichier oublié dans page.html : '+f,p.split(`/*INCLUS ${f}*/`).length===2);vrai('INCLUS mal écrit dans page.html',!page().includes('INCLUS'))}
 vrai('mes-mines.csv à refaire : lancer node csv.js',lire('mes-mines.csv')===require('./csv.js'));
 const chiffres=s=>s.replace(/(\d)[ \u00a0\u202f](?=\d{3})/g,'$1'),d6=chiffres(lire('docs/06-prix-du-payment.md')),RL=lignes('releves.txt');
 for(const e in CMES){vrai('docs/06 : C de '+e,d6.includes(`| ${CMES[e][0]} | ${CMES[e][1]} |`));vrai('nombre de relevés de '+e,RL.filter(l=>l.startsWith(e+'\t')).length===CMES[e][1])}

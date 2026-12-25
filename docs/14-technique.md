@@ -10,7 +10,7 @@
 
 | Fichier | Rôle |
 |---|---|
-| `modele.html` | La source de la page |
+| `page/` | La source de la page, en plusieurs fichiers |
 | `donnees.json` | Ressources, mines, usines, prix |
 | `releves.txt` | Prix de payment relevés |
 | `mines.txt` | Tes mines, pour le CSV |
@@ -24,11 +24,22 @@
 
 ## Structure
 
-| Repère | Contenu |
+`construire.js` remplace chaque ligne `/*INCLUS fichier*/` de `page.html` par le fichier indiqué. **L'ordre compte** : un fichier utilise ceux qui le précèdent.
+
+| Fichier de `outils/page` | Contenu |
 |---|---|
-| `const D=` | Données : ressources, mines, usines, prix |
-| `//CORE` à `//FIN` | Calculs, sans affichage |
-| Après `//FIN` | Affichage, saisie, sauvegarde |
+| `page.html` | Les textes et les cases, la liste des fichiers à assembler |
+| `style.css` | Couleurs et mise en forme |
+| `calculs.js` | Tous les calculs, sans affichage |
+| `etat.js` | Données enregistrées, écriture des nombres |
+| `formulaire.js` | Remplissage des cases |
+| `simulateur.js` | « Faut-il construire ? », calcul pour une mine, gain par type |
+| `tableaux.js` | Tri des tableaux, sections refermables |
+| `bilan.js` | À faire, gain, besoins, usines, progression |
+| `saisie.js` | Réaction à la saisie et au clavier |
+| `prix-sauvegarde.js` | Prix collés, copie et restauration |
+| `demarrage.js` | Premier affichage |
+| `types.js` | Description des données pour l'éditeur. **N'est pas mis dans la page** |
 
 ## Fonctions principales
 
@@ -46,7 +57,7 @@
 | `lirePrix(t)` | Lecture des prix collés |
 | `renduMine()`, `renduUne()`, `renduTypes()`, `rendu()` | Affichage |
 
-## Valeurs à modifier dans `modele.html`
+## Valeurs à modifier dans `calculs.js`
 
 | Constante | Sens |
 |---|---|
@@ -63,4 +74,4 @@ Clé `resources-compte-v1` du `localStorage`, en JSON : `f` usines, `m` mines, `
 
 ## Contrôles
 
-`node outils/controler.js`, dernier passage le 24/12/2026 : **1190 contrôles, 0 écart**. Ils comparent les marges des 24 usines à Miners' Toolkit, les payments à tes relevés, l'usure à une simulation par pas de 6 h, et plusieurs cas faits à la main. Ils vérifient aussi que la page, le CSV et la formule écrite dans la documentation sont à jour.
+`node outils/controler.js`, dernier passage le 25/12/2026 : **1203 contrôles, 0 écart**. Ils comparent les marges des 24 usines à Miners' Toolkit, les payments à tes relevés, l'usure à une simulation par pas de 6 h, et plusieurs cas faits à la main. Ils vérifient aussi que la page, le CSV et la formule écrite dans la documentation sont à jour.

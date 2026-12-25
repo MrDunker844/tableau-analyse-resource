@@ -1,0 +1,58 @@
+//CORE
+const IT={};D.items.forEach(x=>IT[x.en]=x);
+const KIT='Maintenance Kit',QG=[1,1.9,2.8,3.7,4.6,5.5,6.4,7.3,8.2,9.1,10],TU=13.5e9;
+// Prix d'un payment = PA + C / (qualité × améliorations × état × bonusQG²), relevés de décembre 2026, écart max 0,6 %.
+// C mesuré : [valeur, nombre de relevés]. Autres types : interpolé sur le prix de base de la mine, erreur typique d'un facteur 2,5 sur C.
+// Effet du QG vérifié au niveau 4 seulement (14 relevés, diviseur mesuré 21,27 pour 4,6² = 21,16). Fer : relevé seulement près du QG.
+const PA=1538813,CMES={Clay:[1206313,24],Limestone:[644234,6],Gravel:[458106,5],Chalcopyrite:[7068029,8],Wolframite:[3938162,10],'Crude Oil':[5463632,1],'Iron Ore':[984929,6]};
+const coefP=m=>CMES[m.en]?CMES[m.en][0]:659488*(m.prix/1e6)**.315,prixPay=(m,q,tu,etat,qg)=>PA+coefP(m)/(q/100*tu*QG[qg||0]**2*etat);
+function lirePrix(t){const L=t.split(/[\n\t]/).map(s=>s.replace(/[\u00a0\u202f]/g,' ').trim()).filter(Boolean),r={};
+ const num=s=>/^\d{1,3}( \d{3})*$|^\d+$/.test(s)?+s.replace(/ /g,''):null;
+ L.forEach((s,i)=>{if(!(IT[s]||s===KIT)||r[s])return;const n=[];for(let j=i+1;j<L.length&&n.length<6;j++){if(IT[L[j]]||/^[A-Za-z]/.test(L[j])&&!/^vs /.test(L[j]))break;const v=num(L[j]);if(v!==null)n.push(v)}
+  if(n.length===6&&n[2]>0)r[s]=[n[2],n[5]]});return r}
+function calc(S){const px=e=>S.prix[e]?S.prix[e][0]:null,tx=1+(S.tax||0)/100,flux={},R={F:[],B:[],M:[]},us=S.r?1-.02*Math.min(19,Math.max(1,S.r.n||5)):1; // us = état moyen entre deux réparations
+
+ D.items.forEach(x=>flux[x.en]={p:0,b:0});let frais=0;
+ const nb=D.mines.reduce((a,m)=>a+((S.m[m.en]||{}).n||0),0);
+ D.mines.forEach(m=>{const u=S.m[m.en]||{},n=u.n||0,ex=u.p!=null&&u.p!=='';const p=ex?+u.p:n*m.max*us;flux[m.en].p+=p;
+  const une=ex&&n>0&&p>0?p/n:m.max*us,cout=m.prix*(1+nb/50),rev=une*px(m.en);R.M.push({...m,n,p,une,est:!ex&&n>0,cout,rev,jours:cout/(rev*24),ok:!S.plv||S.plv>=m.lv})});
+ D.usines.forEach(f=>{const q=f.rate*(S.f[f.en]||0);flux[f.prod].p+=q;f.ing.forEach(([e,k])=>flux[e].b+=k*q/f.lot);frais+=f.cost*q/f.lot});
+ // un intrant en surplus vaut son prix de vente ; sinon il faut l'acheter, taxe comprise
+ const pi=e=>px(e)*(flux[e].p-flux[e].b>1e-9?1:tx);
+ D.usines.forEach(f=>{const lv=S.f[f.en]||0,q=f.rate*lv,c=f.ing.reduce((a,[e,k])=>a+k*pi(e),f.cost)/f.lot,mu=px(f.prod)-c;
+  const cout=(f.cr+f.mats.reduce((a,[e,k])=>a+k*pi(e),0))*(lv+1)**2,gain=mu*f.rate;
+  R.F.push({...f,niv:lv,marge:mu*q,cout,gain,jours:gain>0?cout/(gain*24):Infinity,ok:lv>0||!S.plv||S.plv>=f.lv})});
+ let g=-frais;D.items.forEach(x=>{const z=flux[x.en],s=z.p-z.b;g+=s*px(x.en)*(s<0?tx:1);
+  if(z.p||z.b){const m=R.M.find(m=>m.en===x.en);R.B.push({...x,p:z.p,b:z.b,s,perte:s<0?-s*px(x.en)*tx:0,aj:s<-1e-9&&m?Math.ceil(-s/m.une-1e-9):0,mine:!!m,est:m&&m.est,ec:(px(x.en)/S.prix[x.en][1]-1)*100})}});
+ R.gain=g;R.nb=nb;return R}
+// Rentabilité d'une nouvelle mine. q = qualité réelle en %. Modes : pied (boss), pay, kit, moit (une réparation payée sur deux)
+function rentab(S,o){const nb=D.mines.reduce((a,m)=>a+((S.m[m.en]||{}).n||0),0),n=Math.min(19,Math.max(1,o.n||5)),b=QG[o.qg||0]*(o.tu?5.05:1),etat=1-.02*n,pk=(S.prix[KIT]||D.prix[KIT])[0]*(1+(S.tax||0)/100);
+ return D.mines.map(m=>{const cout=m.prix*(1+nb/50)+(o.tu?TU:0),plein=m.max*24*S.prix[m.en][0]*b*etat;
+  const fin=1-.04*n,pay=q=>Math.min(q>0?prixPay(m,q,o.tu?5.05:1,fin,o.qg):Infinity,pk);
+  const mode=rep=>{const f=rep==='pay'?1:rep==='moit'?.5:0,rj=q=>rep==='kit'?pk/n:f*pay(q)/n;
+   const a=q=>{const g=plein*q/100-rj(q);return{g,jours:g>0?cout/g:Infinity}};
+   // seuil : plein·q = objectif + réparations ; le payment dépend lui-même de q, d'où l'équation du second degré
+   const k=cout/o.cible,sk=(k+(rep==='kit'?1:f)*pk/n)/plein,K=k+f*PA/n,sp=(K+Math.sqrt(K*K+4*plein*f*coefP(m)/((o.tu?5.05:1)*QG[o.qg||0]**2*fin*n)))/(2*plein);
+   return{a,seuil:100*(rep==='pied'?k/plein:rep==='kit'?sk:Math.min(sk,sp))}};
+  return{...m,cout,mode,pay,...mode(o.rep)}})}
+// Bilan d'une seule mine sur 7 jours. q en %, b = bonus (0 si aucun)
+function semaine(S,c){const m=D.mines.find(m=>m.en===c.t),b=c.b>1?c.b:1,n=c.libre?c.n:Math.min(19,Math.max(1,c.n||5)),px=S.prix[m.en][0],tx=(S.tax||0)/100,pk=(S.prix[KIT]||D.prix[KIT])[0]*(1+tx),nb=D.mines.reduce((a,m)=>a+((S.m[m.en]||{}).n||0),0);
+ const bil=q=>{const unit=c.rep==='pied'?0:c.rep==='kit'?pk:Math.min(prixPay(m,q,b,1-.04*n,c.qg),pk)*(c.rep==='moit'?.5:1),prod=m.max*q/100*b*QG[c.qg||0]*(1-.02*n)*168,rep=unit*7/n,vente=prod*px;return{prod,unit,rep,vente,transport:vente*tx,netV:vente-rep,netU:vente*(1+tx)-rep}};
+ const zero=k=>{let lo=.01,hi=1000;if(bil(lo)[k]>=0)return 0;for(let i=0;i<60;i++){const x=(lo+hi)/2;bil(x)[k]>=0?hi=x:lo=x}return hi};
+ return{m,...bil(c.q),n,minV:zero('netV'),minU:zero('netU'),achat:m.prix*(1+nb/50)}}
+// Meilleur moment pour réparer : essaie chaque état de 99 à 21 % (−1 % toutes les 6 h) et garde le gain net le plus haut, en vendant.
+// prix : une réparation à cet état ; prod, vente : production d'une réparation à l'autre ; kit : un kit coûte moins cher que l'expert.
+// de/a : états où le gain reste à moins de 1 % du meilleur. g88 : gain en réparant à 88 %.
+function optimal(S,c){if(c.rep==='pied')return null;const G=[];for(let k=1;k<80;k++)G[k]=semaine(S,{...c,libre:1,n:k/4}).netV;
+ let b=1;for(let k=2;k<80;k++)if(G[k]>G[b])b=k;const ok=k=>G[k]>=G[b]-.01*Math.abs(G[b]);let i=b,j=b;while(i>1&&ok(i-1))i--;while(j<79&&ok(j+1))j++;
+ const w=semaine(S,{...c,libre:1,n:b/4}),pk=(S.prix[KIT]||D.prix[KIT])[0]*(1+(S.tax||0)/100),prix=w.unit*(c.rep==='moit'?2:1);
+ return{prix,prod:w.prod*b/28,vente:w.vente*b/28,kit:c.rep!=='kit'&&prix>=pk,etat:100-b,jours:b/4,net:G[b],a:100-i,de:100-j,g88:G[12]}}
+// Argent produit et coût des réparations par semaine, pour chaque type, au meilleur rythme (boss : tous les 5 jours). Trié par gain net.
+function parType(S,o){return D.mines.map(m=>{const c={t:m.en,q:o.q,b:o.b,qg:o.qg,rep:o.rep,n:5},O=optimal(S,c),w=semaine(S,O?{...c,libre:1,n:O.jours}:c);
+ return{m,vente:w.vente,cout:w.rep,net:w.netV,etat:O&&O.etat}}).sort((a,b)=>b.net-a.net)}
+// Valeur d'une case affichée, pour trier : « ≈ 23 % » → 23, « 1,2 Md » → 1,2e9. null si la case n'a pas de nombre (« Non », « – »).
+function valeur(t){t=t.replace(/[\s\u00a0\u202f]/g,' ').replace(/−/g,'-').trim();if(/^moins d.un jour/.test(t))return .5;
+ const m=t.match(/^[≈+ ]*(-?\d[\d ]*(?:,\d+)?) ?(T|Md|M|k)?(?![a-zé])/);return m?parseFloat(m[1].replace(/ /g,'').replace(',','.'))*({T:1e12,Md:1e9,M:1e6,k:1e3}[m[2]]||1):null}
+// Ordre des lignes : sens 1 = du plus petit au plus grand, -1 = l'inverse. Les cases sans nombre restent à la fin.
+function ordre(V,sens){return V.map((v,i)=>i).sort((i,j)=>{const a=V[i],b=V[j];if(a===null||b===null)return a===b?i-j:a===null?1:-1;return(typeof a==='string'?a.localeCompare(b,'fr'):a-b)*sens||i-j})}
+//FIN
