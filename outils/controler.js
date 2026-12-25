@@ -1,5 +1,5 @@
 // Contrôle les calculs, puis que les fichiers livrés et la documentation sont à jour. Usage : node controler.js
-const fs=require('fs'),path=require('path'),{charge,lignes,page,RACINE}=require('./commun.js'),{D,calc,lirePrix,rentab,prixPay,semaine,optimal,parType,valeur,ordre,PA,CMES}=charge(),REF=require('./reference.json');
+const fs=require('fs'),path=require('path'),{charge,lignes,page,RACINE}=require('./commun.js'),{D,calc,lirePrix,rentab,prixPay,semaine,optimal,parType,valeur,ordre,conseils,ecartJours,PA,CMES}=charge(),REF=require('./reference.json');
 const DP=D.prix;D.prix=REF.prix; // prix figés : actualiser les prix ne change pas les résultats attendus
 const K='Maintenance Kit';let bad=0,n=0;
 const eq=(k,a,b,t=1e-6)=>{n++;if(!(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)))){bad++;console.log('ECART',k,a,'attendu',b)}};
@@ -46,6 +46,12 @@ T.forEach((y,i)=>{eq('types : net '+y.m.en,y.net,y.vente-y.cout);if(i)eq('types 
 [[[3,null,1,2],-1,'0,3,2,1'],[[3,null,1,2],1,'2,3,0,1'],[[1,1,2],-1,'2,0,1'],[['Or','Émeri','Argile'],1,'2,1,0']].forEach(([v,s,r])=>eq('ordre '+r,+(ordre(v,s).join()===r),1));
 // 7. lecture d'une page de prix copiée
 {const r=lirePrix(fs.readFileSync(path.join(__dirname,'prix-copie.txt'),'utf8'));for(const e in REF.prix){eq('prix '+e,r[e]?r[e][0]:NaN,REF.prix[e][0]);eq('moyenne '+e,r[e]?r[e][1]:NaN,REF.prix[e][1])}}
+// 7 bis. conseils de l'accueil
+{const S7={f:{'Brick Factory':5,'Concrete Factory':3},m:{Clay:{n:4}},tax:10,plv:10,prix:D.prix,r:{n:5,cible:365}},R7=calc(S7),c=conseils(S7,R7),tous=[...R7.F.filter(f=>f.ok).map(f=>f.jours),Math.min(...R7.M.filter(m=>m.ok).map(m=>m.jours))].sort((a,b)=>a-b);
+eq('3 achats',c.achats.length,3);c.achats.forEach((a,i)=>{eq('achat '+i,a.jours,tous[i]);eq('délai achat '+i,a.cout/(a.gain*24),a.jours)});eq('une seule mine',+(c.achats.filter(a=>a.mine).length<=1),1);
+eq('manque',c.manque.perte,Math.max(...R7.B.map(b=>b.perte)));eq('objectif trop court',conseils({...S7,r:{n:5,cible:1e-9}},R7).achats.length,0);
+const P8={...D.prix,Bricks:[1,1],Clay:[200,100]},S8={f:{'Brick Factory':1},m:{Clay:{n:9}},tax:0,prix:P8},c8=conseils(S8,calc(S8));eq('usine à arrêter',+(c8.arret[0].en==='Brick Factory'),1);eq('à vendre',+(c8.vendre.en==='Clay'),1);
+eq('écart de jours',ecartJours('2026-12-22','2027-01-01'),10)}
 // 8. fichiers livrés et documentation à jour
 D.prix=DP;const vrai=(k,ok)=>{n++;if(!ok){bad++;console.log('ECART',k)}},lire=f=>fs.existsSync(path.join(RACINE,f))?fs.readFileSync(path.join(RACINE,f),'utf8'):'';
 vrai('resource.html diffère de outils/page : lancer node construire.js',lire('resource.html')===page());

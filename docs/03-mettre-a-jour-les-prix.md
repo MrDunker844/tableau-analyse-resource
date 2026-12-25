@@ -2,11 +2,11 @@
 
 # Mettre à jour les prix
 
-1. Clique sur **Mettre à jour les prix**, puis sur **Ouvrir la page des prix**.
+1. Dans l'onglet **Prix et suivi**, clique sur **Ouvrir la page des prix**.
 2. Sur cette page : **Ctrl+A**, puis **Ctrl+C**.
 3. Reviens, clique dans la case et colle : **Ctrl+V**.
 
-La page affiche « Prix mis à jour » et la date change en haut.
+La page affiche « Prix mis à jour » et la date change dans le menu.
 
 - **Copie toute la page**, pas seulement le tableau.
 - S'il manque quelques prix, les anciens sont gardés et la page dit lesquels.

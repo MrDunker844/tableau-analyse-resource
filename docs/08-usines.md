@@ -14,7 +14,7 @@
 - Sinon, il est compté à son prix d'achat, **transport compris**.
 - Remboursement = coût du niveau suivant ÷ gain ajouté par ce niveau.
 
-Une usine à marge négative apparaît dans « À faire » avec « Arrête ».
+Une usine à marge négative apparaît sur l'accueil, dans « À surveiller ».
 
 ## Recettes
 

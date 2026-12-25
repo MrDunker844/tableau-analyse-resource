@@ -6,7 +6,7 @@ Tes données restent **dans ton navigateur, sur ton ordinateur**. La page n'envo
 
 ## Faire une copie
 
-En bas de la page, **Télécharger une copie** crée un fichier `resources-sauvegarde-DATE.json`. **Restaurer une copie** le recharge et remplace les données affichées.
+Dans l'onglet **Prix et suivi**, **Télécharger une copie** crée un fichier `resources-sauvegarde-DATE.json`. **Restaurer une copie** le recharge et remplace les données affichées.
 
 ## Fais une copie avant de :
 

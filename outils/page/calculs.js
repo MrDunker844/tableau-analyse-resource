@@ -55,4 +55,11 @@ function valeur(t){t=t.replace(/[\s\u00a0\u202f]/g,' ').replace(/−/g,'-').trim
  const m=t.match(/^[≈+ ]*(-?\d[\d ]*(?:,\d+)?) ?(T|Md|M|k)?(?![a-zé])/);return m?parseFloat(m[1].replace(/ /g,'').replace(',','.'))*({T:1e12,Md:1e9,M:1e6,k:1e3}[m[2]]||1):null}
 // Ordre des lignes : sens 1 = du plus petit au plus grand, -1 = l'inverse. Les cases sans nombre restent à la fin.
 function ordre(V,sens){return V.map((v,i)=>i).sort((i,j)=>{const a=V[i],b=V[j];if(a===null||b===null)return a===b?i-j:a===null?1:-1;return(typeof a==='string'?a.localeCompare(b,'fr'):a-b)*sens||i-j})}
+// Conseils de l'accueil. R = résultat de calc(S). achats : 3 au plus, du plus vite remboursé au plus lent, dans l'objectif de remboursement.
+// Une seule mine est proposée, la meilleure : son délai ne compte pas les réparations.
+function conseils(S,R){const par=(a,b)=>a.jours-b.jours,cible=(S.r&&S.r.cible)||365,mine=R.M.filter(m=>m.ok&&m.jours>0&&m.jours<=cible).sort(par)[0];
+ return{achats:[...R.F.filter(f=>f.ok&&f.jours<=cible).map(f=>({usine:f,cout:f.cout,gain:f.gain,jours:f.jours})),...(mine?[{mine,cout:mine.cout,gain:mine.rev,jours:mine.jours}]:[])].sort(par).slice(0,3),
+  manque:R.B.filter(b=>b.s<-1e-9).sort((a,b)=>b.perte-a.perte)[0],arret:R.F.filter(f=>f.niv&&f.marge<0),vendre:R.B.filter(b=>b.s>0&&b.ec>=3).sort((a,b)=>b.ec-a.ec)[0]}}
+// Nombre de jours entre deux dates AAAA-MM-JJ
+const ecartJours=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 //FIN

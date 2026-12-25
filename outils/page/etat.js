@@ -7,4 +7,4 @@ const fr=IT_=>IT[IT_].fr,N=x=>Math.round(x).toLocaleString('fr-FR'),P1=x=>x.toLo
 const C=x=>{const a=Math.abs(x);for(const[u,l]of[[1e12,' T'],[1e9,' Md'],[1e6,' M'],[1e4,' k']])if(a>=u)return P1(x/(u===1e4?1e3:u))+l;return N(x)};
 const J=x=>x<1?'moins d’un jour':P1(x)+' jours';
 const val=(s,max)=>{const v=parseFloat(String(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.'));return v>=0?Math.min(v,max||1e15):null};
-function garde(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('msg').textContent='Enregistrement impossible dans ce navigateur : télécharge une copie avant de fermer.'}}
+function garde(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('alerte').textContent='Enregistrement impossible dans ce navigateur : télécharge une copie avant de fermer.'}}

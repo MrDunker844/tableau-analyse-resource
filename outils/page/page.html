@@ -3,16 +3,24 @@
 <title>Mon compte Resources</title>
 <style>
 /*INCLUS style.css*/
-</style></head><body><main>
-<div class="top"><div><h1>Mon compte Resources</h1><div class="mut" id="date"></div><div class="mut">Clique sur le titre d'une section pour la fermer ou l'ouvrir.</div></div><button id="bprix">Mettre à jour les prix</button></div>
-<section id="prix" hidden><h2>Mettre à jour les prix</h2>
-<ol><li><a href="https://r.jakumo.org/resource/market" target="_blank" rel="noopener">Ouvrir la page des prix</a></li><li>Tout copier : <b>Ctrl+A</b>, puis <b>Ctrl+C</b></li><li>Revenir ici, cliquer dans la case et coller : <b>Ctrl+V</b></li></ol>
-<textarea id="colle" rows="2" aria-label="Coller la page des prix ici" placeholder="Coller ici"></textarea><div id="msg" role="status"></div></section>
-<details class="box" id="saisie"><summary>Mes usines et mes mines</summary>
-<p class="mut">Tout est enregistré automatiquement. Laisse à 0 ce que tu n'as pas.<br>Au clavier : <b>flèches</b> pour changer de case, <b>Entrée</b> pour la suivante, <b>+</b> et <b>−</b> pour modifier un niveau d'usine.</p>
+</style></head><body><div class="cadre">
+<nav aria-label="Onglets"><strong>Mon compte Resources</strong>
+<a href="#accueil">Accueil</a><a href="#mines">Mes mines</a><a href="#usines">Mes usines</a><a href="#simulateur">Simulateur</a><a href="#suivi">Prix et suivi</a>
+<div class="prix"><span class="date"></span><br><a href="#suivi">Mettre à jour</a></div></nav>
+<main><div id="alerte" class="tag ko" role="alert"></div>
+
+<div data-onglet="accueil"><h1>Accueil</h1><div id="accueil_c"></div></div>
+
+<div data-onglet="mines" hidden><h1>Mes mines</h1><p class="mut">Tout est enregistré automatiquement. Clique sur le titre d'une section pour la fermer ou l'ouvrir.</p>
+<section id="s_mines"><h2>Nombre et production, par type</h2><p class="mut">Le nombre suffit pour commencer. Ajoute la production totale par heure de chaque type pour un résultat exact ; sans elle, c'est une estimation.<br>Au clavier : <b>flèches</b> pour changer de case, <b>Entrée</b> pour la suivante.</p><div class="mines" id="fm"></div></section></div>
+
+<div data-onglet="usines" hidden><h1>Mes usines</h1><p class="mut">Tout est enregistré automatiquement. Clique sur le titre d'une section pour la fermer ou l'ouvrir.</p>
+<section id="s_usines"><h2>Mes niveaux</h2><p class="mut">Laisse à 0 ce que tu n'as pas. Au clavier : <b>flèches</b> pour changer de case, <b>Entrée</b> pour la suivante, <b>+</b> et <b>−</b> pour modifier un niveau d'usine.</p>
 <div class="grid"><label class="row">Mon niveau de joueur <span class="step"><input id="plv" inputmode="numeric"></span></label><label class="row">Taxe sur mes achats (%)<br><small class="mut">15 moins le niveau de l'entreprise de transport</small> <span class="step"><input id="tax" inputmode="decimal"></span></label></div>
-<h3>Niveau de mes usines</h3><div class="grid" id="fu"></div>
-<h3>Mes mines</h3><p class="mut">Le nombre suffit pour commencer. Ajoute la production totale par heure de chaque type pour un résultat exact ; sans elle, c'est une estimation.</p><div class="mines" id="fm"></div></details>
+<h3>Niveau de mes usines</h3><div class="grid" id="fu"></div></section>
+<div id="usines_c"></div></div>
+
+<div data-onglet="simulateur" hidden><h1>Simulateur</h1><p class="mut">Clique sur le titre d'une section pour la fermer ou l'ouvrir.</p>
 <section id="rent"><h2>Faut-il construire cette mine ?</h2><p class="mut">Remplis ce que tu vois sur place. Le verdict change aussitôt.</p>
 <div class="champs">
 <label>Type de mine<select id="r_t"></select></label>
@@ -42,11 +50,16 @@
 <label>Bonus d'amélioration (0 si aucun)<input id="p_b" inputmode="decimal"></label>
 <label>Position par rapport à mon QG<select id="p_qg"></select></label>
 <label>Comment je la répare<select id="p_rep"><option value="pied">Boss : sur place, gratuit</option><option value="pay">Payment : experts payés</option><option value="kit">Kit d'entretien</option><option value="moit">Moitié payment, moitié boss</option></select></label>
-</div><div class="scroll" id="p_tab" data-tri="types" style="margin-top:12px"></div><p class="mut" id="p_txt" style="margin-top:12px"></p></section>
-<div id="res" aria-live="polite"></div>
+</div><div class="scroll" id="p_tab" data-tri="types" style="margin-top:12px"></div><p class="mut" id="p_txt" style="margin-top:12px"></p></section></div>
+
+<div data-onglet="suivi" hidden><h1>Prix et suivi</h1><p class="mut date"></p>
+<section id="prix"><h2>Mettre à jour les prix</h2>
+<ol><li><a href="https://r.jakumo.org/resource/market" target="_blank" rel="noopener">Ouvrir la page des prix</a></li><li>Tout copier : <b>Ctrl+A</b>, puis <b>Ctrl+C</b></li><li>Revenir ici, cliquer dans la case et coller : <b>Ctrl+V</b></li></ol>
+<textarea id="colle" rows="2" aria-label="Coller la page des prix ici" placeholder="Coller ici"></textarea><div id="msg" role="status"></div></section>
+<div id="suivi_c"></div>
 <section><h2>Sauvegarde</h2><p class="mut">Tes données restent dans ce navigateur. Garde une copie si tu changes d'ordinateur ou déplaces ce fichier.</p><button id="sauve">Télécharger une copie</button> <button id="rest">Restaurer une copie</button><input type="file" id="fich" accept=".json" hidden></section>
-<p class="mut" style="margin-top:20px">Recettes et productions de base : site officiel du jeu, 22/12/2026. Prix : Miners' Toolkit. Calculs sans bonus. Page non officielle.</p>
-</main><script>
+<p class="mut" style="margin-top:20px">Recettes et productions de base : site officiel du jeu, 22/12/2026. Prix : Miners' Toolkit. Calculs sans bonus. Page non officielle.</p></div>
+</main></div><script>
 const D=/*DATA*/;
 /*INCLUS calculs.js*/
 /*INCLUS etat.js*/
@@ -56,5 +69,6 @@ const D=/*DATA*/;
 /*INCLUS bilan.js*/
 /*INCLUS saisie.js*/
 /*INCLUS prix-sauvegarde.js*/
+/*INCLUS onglets.js*/
 /*INCLUS demarrage.js*/
 </script></body></html>

@@ -4,7 +4,7 @@ function tris(){document.querySelectorAll('[data-tri]').forEach(z=>{const tb=z.q
   const b=th.firstChild,a=S.t[k],on=a&&a[0]===i;b.innerHTML=b.dataset.nom+(on?a[1]<0?' ▼':' ▲':'');b.classList.toggle('on',!!on);on?th.setAttribute('aria-sort',a[1]<0?'descending':'ascending'):th.removeAttribute('aria-sort')});
  R.forEach((r,i)=>r.dataset.o??=i);R.sort((a,b)=>a.dataset.o-b.dataset.o);const a=S.t[k];
  const V=a&&R.map(r=>{const c=r.cells[a[0]];return a[0]?valeur(c.textContent):c.firstChild.textContent});tb.append(...(a?ordre(V,a[1]).map(i=>R[i]):R))})}
-// Sections refermables : un clic sur le titre. S.ferme garde les titres fermés, S.saisie l'état de « Mes usines et mes mines ».
-function plis(){document.querySelectorAll('main section:not(#prix)').forEach(s=>{const h=s.querySelector('h2');let b=h.querySelector('.pli');
+// Sections refermables : un clic sur le titre. S.ferme garde les titres fermés. L'accueil et les prix restent ouverts.
+function plis(){document.querySelectorAll('[data-onglet]:not([data-onglet=accueil]) section:not(#prix)').forEach(s=>{const h=s.querySelector('h2');let b=h.querySelector('.pli');
  if(!b){b=document.createElement('button');b.className='pli';b.textContent=h.textContent;b.onclick=()=>{const k=b.textContent;if(S.ferme[k])delete S.ferme[k];else S.ferme[k]=1;plis();garde()};h.textContent='';h.append(b)}
  const f=!!S.ferme[b.textContent];s.classList.toggle('ferme',f);b.setAttribute('aria-expanded',!f)})}

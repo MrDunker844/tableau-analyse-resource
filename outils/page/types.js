@@ -53,6 +53,6 @@
  * @property {Object} p Réglages de « Ce que rapporte chaque type »
  * @property {Object<string, [number, number]|null>} t Tri de chaque tableau : colonne, sens
  * @property {Object<string, number>} ferme Titres des sections fermées
- * @property {boolean} [saisie] « Mes usines et mes mines » ouverte
+ * @property {boolean} [saisie] Ancien réglage, plus utilisé
  * @property {number} [txok] Taxe par défaut déjà appliquée
  */

@@ -39,7 +39,7 @@ Une mine suivie est déjà comprise dans le nombre de mines de son type : elle n
 ## Étapes
 
 1. **Fait le 25/12/2026.** `modele.html` coupé en plusieurs fichiers dans `outils/page/`, page fabriquée identique.
-2. Onglets et accueil.
+2. **Fait le 25/12/2026.** Onglets et accueil.
 3. Mines par type avec le conseil « payer l'expert à partir de », puis mines suivies. Contrôle : une ancienne sauvegarde se recharge sans perte.
 4. Simulateur de budget.
 5. Courbes.
